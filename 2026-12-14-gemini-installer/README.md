@@ -170,6 +170,24 @@ next start. Four cards were cut, then started again:
 The first three tests of this fix said nothing: an edit of the card images had failed without a word, and they
 still held the old script. The formatting step itself ran in Gemian, on a file.
 
+## The choice of boot partition
+
+The Gemini starts `boot`, `boot2` or `boot3` by the keys held
+([LK](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/lk.md#choosing-boot-boot2-or-boot3)).
+The installer had always written `boot2`, where a Gemini with Android in `boot` may keep the Gemian that the
+installer runs from. [It now asks](https://github.com/ixoo/gemini-pda-arch/commit/3881a7e) for `boot2` or
+`boot3`, and compares the kernel version in each image with the running one.
+
+| Test | Result |
+| --- | --- |
+| Recognition, on this Gemini's own images | Gemian, its recovery as another system, ours, an empty and an unreadable one: all right, with dash and busybox |
+| Nine combinations of contents and answers, on stand-in files | It went on, or refused, as it should. It refuses the only copy of the running Gemian, and an unreadable partition when Gemian was not found |
+| Saving, writing and `restore`, on stand-in files with a stand-in writer | Both partitions came back byte for byte. `restore` left alone a partition that had been given another image since |
+| A card for `boot3` in the emulated Gemini | The setup names its keys; `gemini-boot` wrote `boot3` and left `boot` and `boot2` as they were |
+
+A start from `boot3` has not been tried on a real Gemini. The boot image stays in its shell if a key is held while
+it starts, and `boot3` needs Esc held; whether the kernel then reports Esc is not known.
+
 ## Limits and next step
 
 One Gemini, and one run of most tests. A power cut while `pacman` replaces itself or the C library may still
