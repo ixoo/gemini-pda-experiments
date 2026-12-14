@@ -61,6 +61,38 @@ A mistake of the test itself: ending QEMU with a kill signal loses writes that i
 reported as done, and damages the card's file system in a way that no power cut does. The cut above is QEMU's
 `quit` command, which keeps them.
 
+## Addition, the same day: signatures
+
+[gemini-pda-arch](https://github.com/ixoo/gemini-pda-arch) at `3ded177`, released as v2.0.0, with the same boot
+image. The package list has an Ed25519 signature for `pacman` and an ML-DSA-87 one, post-quantum, for
+`verify-list`. Each forged repository differs from the good one in one way. "Broken" stands for an Ed25519 key
+that somebody has worked out: a test key that the system was told to trust.
+
+| Repository | `gemini-install` in Gemian | `pacman` in the installed system |
+| --- | --- | --- |
+| Good | Installs. The card wants signatures from then on | Installs; the hook runs first |
+| One byte of a package changed | Refused, checksum | Refused, checksum |
+| The list's signature missing | Refused | Refused |
+| Signed by another key of the same name | Not tried | Refused, unknown key |
+| Broken key, the list and a package changed | Refused by the ML-DSA check | Refused by the ML-DSA check |
+| Broken key, only the package changed | Refused, size | Refused, checksum |
+
+The second and third rows' tests in Gemian ran just before the ML-DSA check was added; `pacman` refuses those before it.
+After each refusal in Gemian, `boot2` had the sum it had before. Gemian's own GnuPG 2.1 accepted the installer's signature,
+and refused a changed installer. The signing script refused to work with a key missing or wrong.
+
+The published v2.0.0, downloaded from GitHub in Gemian as the README says, verified and installed in 6 minutes.
+
+The first start of the signed card reached the desktop. The test typed the password before `passwd` asked for it,
+so its setup questions were answered in a second start, after the test was stopped; `try-root.py` waits longer
+now. That start's only unexpected message was about the journal of the one that was stopped.
+
+A system with the first release's gemini-base 91 and `SigLevel = Never` updated to 92, got the key and the
+setting, and checked its next update both ways.
+
+A refused list stays on the disk, and the hook then stops every installation, also of other packages, until
+`pacman -Sy` has fetched a good one.
+
 ## Limits and next step
 
 One run of each, on one Gemian. A power cut while pacman replaces itself or the C library can still leave a card
