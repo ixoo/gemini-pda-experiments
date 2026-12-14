@@ -189,6 +189,20 @@ installer runs from. [It now asks](https://github.com/ixoo/gemini-pda-arch/commi
 A start from `boot3` has not been tried on a real Gemini. The boot image stays in its shell if a key is held while
 it starts, and `boot3` needs Esc held; whether the kernel then reports Esc is not known.
 
+## v2.1.0, as published
+
+Tag `v2.1.0` is gemini-pda-arch commit `495da7d`, built by [this run](https://github.com/ixoo/gemini-pda-arch/actions/runs/49417459575).
+
+- **Before the tag:** a card with the packages of GitHub's [trial build](https://github.com/ixoo/gemini-pda-arch/actions/runs/49412090117)
+  and its boot image (SHA-256 `2902bb69b319...`) went through the first start in the emulated Gemini, to the desktop.
+  None of 1,446 programs was empty, the file system was clean, and `gemini-boot` changed `boot2` only.
+- **The release build** has the same boot image, byte for byte, and the same files in all nine packages.
+- **After publishing,** from the public addresses: the Ed25519 signatures of the installer, the checksums, the list and
+  all nine packages, the ML-DSA signatures of the installer and the list, and each package's checksum in the list are
+  right. `verify-list` refused a list with one byte changed. The installer's three scripts are those of the tag.
+
+The published files have not been installed on a real Gemini yet.
+
 ## Limits and next step
 
 One Gemini, and one run of most tests. A power cut while `pacman` replaces itself or the C library may still
