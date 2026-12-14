@@ -42,7 +42,7 @@ that preceded this table is preserved at
 
 | Date | Record | Status | Title |
 | --- | --- | --- | --- |
-| 2026-12-14 | [gemini-installer](2026-12-14-gemini-installer/README.md) | `completed` | the public installer, from Gemian to the desktop, without a Gemini |
+| 2026-12-14 | [gemini-installer](2026-12-14-gemini-installer/README.md) | `completed` | the public installer, from Gemian to the desktop |
 | 2026-12-13 | [gemini-wasm](2026-12-13-gemini-wasm/README.md) | `running` | the emulated Gemini in a web page |
 | 2026-12-12 | [gemini-qemu](2026-12-12-gemini-qemu/README.md) | `running` | a QEMU model of the Gemini PDA |
 | 2026-12-10 | [linux-7.3.8-rebase](2026-12-10-linux-7.3.8-rebase/README.md) | `running` | rebase the station series onto Linux 7.3.8 |
