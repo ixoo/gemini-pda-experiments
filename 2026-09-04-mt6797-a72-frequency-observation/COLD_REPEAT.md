@@ -84,7 +84,7 @@ Success establishes two-boot reproducibility only for this exact finite
 protocol. Any missing field, reused identity, budget increase, frequency change,
 thermal anomaly, workload/cleanup failure or incomplete USB frame rejects the
 repeatability claim; retain the evidence and select analysis through the
-[roadmap](../../docs/ROADMAP.md). Do not trigger again or widen the load.
+[roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). Do not trigger again or widen the load.
 cpufreq/OPP, broader hotplug, idle, suspend, longer stress and default-profile
 integration remain closed.
 

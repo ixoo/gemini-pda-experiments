@@ -61,7 +61,7 @@ family resemblance. FAN49101-specific selector encodings, enable/control/reset
 semantics, board rail ownership and constraints remain required. Neither a
 buck/boost label nor these output specifications prove a USB VBUS connection.
 
-[Patch 0055](../../patches/v7.1.3/0055-regulator-add-FAN49101-buck-boost-driver-and-Gemini-node.patch)
+[Patch 0055](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0055-regulator-add-FAN49101-buck-boost-driver-and-Gemini-node.patch)
 copies the unsupported voltage formula into its driver and binding. Its
 historical compile/schema results do not validate that electrical contract.
 The earlier claim that its probe is read-only is also withdrawn: the probe

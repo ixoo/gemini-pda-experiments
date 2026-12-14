@@ -8,7 +8,7 @@ no patch is needed for those two operations. It clears the secondary request
 before the primary one, however. There is no evidence that the two request
 orders are interchangeable for this island.
 
-The [one-change patch](../../patches/proposals/0015-pmdomain-mediatek-clear-mt6797-conn-primary-first.patch)
+The [one-change patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0015-pmdomain-mediatek-clear-mt6797-conn-primary-first.patch)
 selects primary-first clearing only for MT6797 CONN. Its selected OFF path
 checks the isolation, clock-disable, reset and both request writes. A failed
 write stops the remaining sequence and reaches the existing retained-fault

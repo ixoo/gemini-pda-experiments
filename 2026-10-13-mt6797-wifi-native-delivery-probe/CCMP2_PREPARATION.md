@@ -3,7 +3,7 @@
 ROOT approved exact three-addition successor source, parent9b7bad2, MAC SHA256
 `a140b36a170a8608f48ca1dbb014b98181e337a2df58c768c37239b5f3ada746`:
 static CCMP-only suite array and pointer/count in the new-mode branch. Source
-commit `0fcdc1ee65d588a2fc9cdbfc61cd39761cb71e01`; [0192 patch](../../patches/proposals/0192-wifi-mt6797-declare-ccmp-suite-for-stable-monitor-registration.patch)
+commit `0fcdc1ee65d588a2fc9cdbfc61cd39761cb71e01`; [0192 patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0192-wifi-mt6797-declare-ccmp-suite-for-stable-monitor-registration.patch)
 SHA256 `b9c1c1d99ebc43856c6098dce3e07e5ca8e38fe390d40a3ec1369a9b284da470`.
 The observed need is [CCMP1's core registration refusal](CCMP1_RESULT.md), not a
 parser/crypto result. No protocol/API executable change beyond those3 additions.
@@ -31,7 +31,7 @@ New series SHA256 `7e6455e7e2532ecd67b7b88a001e068de9aebf3979e116c1f86973d373eed
 Old CCMP1 input83/source9b/toolsca7/receipt725/raw94a/full418 and consumed claims
 remain reproducible and immutable. Do not rebuild or repeat CCMP1.
 
-[Cipher-admission host fixture](tests/ccmp-cipher-admission-test.py) extracts exact
+[Cipher-admission host fixture](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp-cipher-admission-test.py) extracts exact
 7.1.3 `ieee80211_init_cipher_suites` and actual parent/fixed registration blocks:
 parent-EINVAL reproduced, static CCMP-only list admitted, both hardware flags
 unchanged, normal-mode defaults and FIPS refusal preserved. ASan/UBSan PASS.
@@ -44,14 +44,14 @@ zero warnings/checks; internal synthetic non-certifying archive, not submission-
 preparation for a genuinely never-started helper, rather than installing C2 leaf
 export prerequisites. It neither starts a helper nor fabricates safe/quiescent
 state; started/uncertain child state refuses this shortcut, leaving the real
-child-group guards unchanged. [Actual function host tests](tests/ccmp-no-scan-test.py)
+child-group guards unchanged. [Actual function host tests](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp-no-scan-test.py)
 cover that failure route and all started/proc/PGID/unknown-start refusals. Fresh
 CCMP2 host binding must route its no-scan branch here; these isolated tests are
 not a private64/device execution or a completed runtime-binding receipt.
 
 The [fresh host binding](passive-host-ccmp2.py) now routes its actual failure main
 through that function and rebinds every evidence namespace to capture-ccmp2/
-session-ccmp2/runtime-ccmp2. [Actual host-main tests](tests/ccmp2-no-scan-host-test.py)
+session-ccmp2/runtime-ccmp2. [Actual host-main tests](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp2-no-scan-host-test.py)
 pass the enabled-but-never-started helper case without phantom exports, keep
 recovered failed compatibility false and reject a real started-helper shortcut.
 Only the underlying private preparation/executor is mocked; no device action.
@@ -85,10 +85,10 @@ config-input digest `9fb8d1761ad9acf158e03da36a294af72f878e803ca83594c2fa1ffba11
 All actual built driver files equal exact approved source0fcdc1; MACa140b36a.
 Compilation/fetch is not registration/runtime success.
 
-[CCMP2 compositor](build-ccmp-candidate-2.py) reuses frozen CCMP1/C32 whole-parent/
+[CCMP2 compositor](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-candidate-2.py) reuses frozen CCMP1/C32 whole-parent/
 64-member RAM/config/board/clock/PSCI/container/padding gates. Only real kernel/
 profile/source/patchset/image/687-series pins differ; expected config/RAM release
-gate change from C32 remains the same. [Focused oracle](tests/ccmp2-composition-test.py)
+gate change from C32 remains the same. [Focused oracle](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp2-composition-test.py)
 reuses the actual C32-hash/real resolved-config and mutation refusals, PASS.
 ROOT may compose directly, no extra assembly permission or binding-only rebuild:
 

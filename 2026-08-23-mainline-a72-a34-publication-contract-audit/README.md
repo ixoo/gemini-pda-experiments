@@ -127,4 +127,4 @@ owner closed and both CPU vetoes unchanged.
 
 [`DESIGN.md`](DESIGN.md) freezes the exact rejected substitutions, input
 ownership, lock order, interlock, and fail-closed rules. The authoritative
-execution order remains in [Roadmap Gate 7](../../docs/ROADMAP.md#7-bring-up-cpu8).
+execution order remains in [Roadmap Gate 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8).

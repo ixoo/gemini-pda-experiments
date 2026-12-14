@@ -36,7 +36,7 @@ P29 rollback remain intentionally unimplemented.
 
 ## Provenance
 
-- Patch: [0167](../../patches/v7.1.3/0167-arm64-model-dormant-A72-provider-acquire.patch)
+- Patch: [0167](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0167-arm64-model-dormant-A72-provider-acquire.patch)
 - Prepared source commit: `7201af73e` (`arm64: model dormant A72 provider acquire`)
 - Parent: [P27 preparation ledger](../2026-08-05-a72-p27-preparation-ledger/README.md)
 - Contract: [provider rows](../2026-08-05-a72-membership-admission-contract/results/provider-contract.tsv)

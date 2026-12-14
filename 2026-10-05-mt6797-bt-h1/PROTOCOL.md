@@ -67,4 +67,4 @@ in the private log.
 - **BT on fails.** Bluetooth function-on needs the patched image; H1 is false
   and Bluetooth waits for common init.
 - Unexpected heat, power or recovery behaviour: follow the stop rules in
-  [SAFETY.md](../../docs/SAFETY.md).
+  [SAFETY.md](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md).

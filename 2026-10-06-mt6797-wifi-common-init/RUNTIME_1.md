@@ -37,7 +37,7 @@ result says nothing about the ROM's response to common init.
 
 ## Fix
 
-- Patch [0120](../../patches/proposals/0120-soc-mediatek-correct-the-MT6797-ROM-patch-1_0-digest.patch)
+- Patch [0120](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0120-soc-mediatek-correct-the-MT6797-ROM-patch-1_0-digest.patch)
   corrects the array. It is selected in the common-init, Phase A and Bluetooth
   HCI profiles; the Phase A series applies, and its common-init source now
   passes the digest test.

@@ -182,4 +182,4 @@ Stop incremental DT-property derivatives. Reassess the post-LK final-DTB and
 pre-mainline-USB observation boundary offline, then choose an independent
 decision-changing path that distinguishes loader handoff, Image entry, and
 early watchdog expiry. The ordered action is maintained in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

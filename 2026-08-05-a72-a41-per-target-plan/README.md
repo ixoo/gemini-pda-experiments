@@ -31,7 +31,7 @@ existing admission vetoes?
   `47133d89119afe60e38057c8ac39840665a1f142`, diff SHA-256
   `a4927f805364a0cace03dd1c0326c59f33479b9d47e3db2600541969e52a5d1f`.
 - Format-patch:
-  [0153](../../patches/v7.1.3/0153-arm64-preserve-per-target-late-CPU-capability-state.patch),
+  [0153](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0153-arm64-preserve-per-target-late-CPU-capability-state.patch),
   SHA-256
   `c89fa4c00ee56fbf259f3ddbc19d7434fb08d7bac91530db5f8d5f5d54e3caa7`.
   It uses a synthetic, non-certifying experiment author, has no
@@ -128,5 +128,5 @@ unavailable.
 
 ## Roadmap boundary
 
-[The roadmap](../../docs/ROADMAP.md) alone owns the ordered next action and
+[The roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) alone owns the ordered next action and
 exit criteria.

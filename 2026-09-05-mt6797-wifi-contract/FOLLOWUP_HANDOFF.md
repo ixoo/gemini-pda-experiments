@@ -68,5 +68,5 @@ The exact shared-memory and register requirements above constrain any future
 driver implementation. One authenticated A53 serviceability pass with
 independent recovery remains the baseline dependency for an active radio
 experiment. Implementation order belongs solely to
-[the roadmap](../../docs/ROADMAP.md); this packet changes no physical
+[the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md); this packet changes no physical
 readiness claim and needs no device slot.

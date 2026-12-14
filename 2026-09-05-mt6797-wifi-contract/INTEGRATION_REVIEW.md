@@ -74,7 +74,7 @@ source audit and its stated limits remain in the [follow-up](FOLLOWUP_HANDOFF.md
 This model handles already delimited records. It supplies no transport, loader,
 PDA payload parser, device action or new readiness claim. The corrected core and
 presence helpers, original receipts and consumed packet are preserved during
-integration. Ordered work remains in the [roadmap](../../docs/ROADMAP.md).
+integration. Ordered work remains in the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 ## Separate calibration follow-up review
 

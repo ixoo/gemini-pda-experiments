@@ -7,7 +7,7 @@ Inputs:
 - The public Planet Android device tree
   `planet-community/android_device_planetcom_geminipda`, commit
   `8f7cd432feb3252497497a5259c7e4e326407a4f`.
-- Existing ELF audits in [vendor userspace](../../../docs/hardware/vendor-userspace.md)
+- Existing ELF audits in [vendor userspace](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/vendor-userspace.md)
   and [thermal management](../../2026-10-31-mt6797-thermal-management/README.md).
 
 This is a static string/interface audit. No vendor binary was executed.

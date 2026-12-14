@@ -322,7 +322,7 @@ deployment, or device boot is authorized by this experiment.
 ## Follow-up
 
 Follow the work ordered only in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md). Use this experiment's A41, P30, and
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). Use this experiment's A41, P30, and
 P32 closures as the source-review inputs while retaining the existing CPU boot
 veto. This source-only result does not authorize a Buildbox build or device
 cycle.

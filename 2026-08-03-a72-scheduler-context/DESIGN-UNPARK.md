@@ -20,7 +20,7 @@ The single hypothesis is that replacing the two intended activation calls with
 existing ready/start/work/done lifecycle. This contract does not build a
 kernel, construct a boot container, authorize a device write, or reinterpret
 the rejected runtime result. Ordered successor work remains owned by
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 ## Finite transformation
 

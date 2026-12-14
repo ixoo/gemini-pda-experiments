@@ -35,7 +35,7 @@ PSCI/CPU_ON operation.
 
 ## Provenance
 
-- Patch: [0168](../../patches/v7.1.3/0168-arm64-model-dormant-A72-provider-refusal-rollback.patch)
+- Patch: [0168](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0168-arm64-model-dormant-A72-provider-refusal-rollback.patch)
 - Prepared source commit: `847682ea4`
 - Parent: [R01/R02 provider ledger](../2026-08-05-a72-provider-acquire-ledger/README.md)
 - Contract rows: [R03 and P29 provider rows](../2026-08-05-a72-membership-admission-contract/results/provider-contract.tsv)

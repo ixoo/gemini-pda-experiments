@@ -21,7 +21,7 @@ IRQs and 1 s fallback; charger control stays in the charger driver.
 ## 2. Current behaviour
 
 `mt6351_fg_get_property()` in
-[0370](../../patches/proposals/0370-power-supply-add-the-MediaTek-MT6351-fuel-gauge.patch)
+[0370](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0370-power-supply-add-the-MediaTek-MT6351-fuel-gauge.patch)
 does the work per property:
 
 - `CURRENT_NOW`, `CHARGE_COUNTER`, `STATUS` and `CAPACITY` each run

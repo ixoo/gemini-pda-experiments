@@ -130,5 +130,5 @@ focused self-test rejects noncanonical, reordered, duplicated, missing, and
 unsafe inputs and pins the unchanged default and Gauss board-contract profile
 definitions.
 
-[Roadmap gate 0](../../docs/ROADMAP.md#0-repair-the-profile-series-invariant)
+[Roadmap gate 0](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#0-repair-the-profile-series-invariant)
 records the completed gate and the next ordered work.

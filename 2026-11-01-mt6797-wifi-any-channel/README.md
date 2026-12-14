@@ -14,9 +14,9 @@
 
 ## Question or hypothesis
 
-Phase 3 of the [daily-use plan](../../docs/WIFI_DAILY_USE_PLAN.md#3-any-network-any-channel)
+Phase 3 of the [daily-use plan](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/WIFI_DAILY_USE_PLAN.md#3-any-network-any-channel)
 removes the channel 40 pins. The first step listens only:
-[0410](../../patches/proposals/0410-wifi-mt6797-scan-many-channels-in-one-request.patch)
+[0410](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0410-wifi-mt6797-scan-many-channels-in-one-request.patch)
 lets one scan cover every channel the request lists, in as many firmware
 requests as it takes (at most 32 channels each), with 130 ms per channel.
 
@@ -102,8 +102,8 @@ These explanations come from the log and a source read; neither has been run.
 ## Second test
 
 Patches:
-- [0412](../../patches/proposals/0412-wifi-mt6797-scan-both-bands-in-one-hardware-scan.patch) sets `SINGLE_SCAN_ON_ALL_BANDS`.
-- [0413](../../patches/proposals/0413-wifi-mt6797-send-the-regulatory-state-on-a-re-attach.patch) sends the domain and power on a re-attach and records them.
+- [0412](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0412-wifi-mt6797-scan-both-bands-in-one-hardware-scan.patch) sets `SINGLE_SCAN_ON_ALL_BANDS`.
+- [0413](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0413-wifi-mt6797-send-the-regulatory-state-on-a-re-attach.patch) sends the domain and power on a re-attach and records them.
 
 Hypothesis: a full scan takes about 5 s and lists BSSes on both bands, and a
 join after a `mac`-only reload and idle scans completes.
@@ -177,7 +177,7 @@ Limits:
   injection, which each need their own approval.
 - **Budget per channel.** One join, DHCP, a gateway ping, ten reconnects and a
   60 s transfer each way. Active scan: at most ten scans in a session.
-- **Stop conditions.** Those of [safety](../../docs/SAFETY.md#stop-conditions),
+- **Stop conditions.** Those of [safety](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md#stop-conditions),
   plus any firmware fault or a join that fails twice: stop, recover with a full
   module reload, and read the log before any retry.
 
@@ -186,7 +186,7 @@ the lifetime until a module reload, so test access points should advertise US.
 
 ## Stage 1: join on other 5 GHz channels
 
-[0414](../../patches/proposals/0414-wifi-mt6797-join-any-non-DFS-5-GHz-channel.patch) takes the channel from mac80211's
+[0414](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0414-wifi-mt6797-join-any-non-DFS-5-GHz-channel.patch) takes the channel from mac80211's
 operating channel in the join commands and on every receive path, and adds HT40
 with the secondary channel above. `mac` still refuses 2.4 GHz and channels
 marked no-IR or radar, before any command reaches the firmware.
@@ -286,7 +286,7 @@ a join with no frequency pin that picks among access points of one name.
 
 ## Stage 2: join on 2.4 GHz
 
-[0420](../../patches/proposals/0420-wifi-mt6797-join-2.4-GHz-channels-at-20-MHz.patch) admits 2.4 GHz channels at 20 MHz. Channel
+[0420](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0420-wifi-mt6797-join-2.4-GHz-channels-at-20-MHz.patch) admits 2.4 GHz channels at 20 MHz. Channel
 and BSS records carry the band, the records carry the ERP PHY type, and the CCK
 rates map to the firmware's own positions, following the public vendor source.
 `mac` still refuses no-IR and radar channels.
@@ -319,7 +319,7 @@ ten reconnects, 60 s transfer each way.
 
 ## Stage 3: active scan
 
-[0423](../../patches/proposals/0423-wifi-mt6797-scan-actively-with-SSIDs-where-probing-i.patch) sends probe requests on channels cfg80211
+[0423](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0423-wifi-mt6797-scan-actively-with-SSIDs-where-probing-i.patch) sends probe requests on channels cfg80211
 marks usable, for the wildcard or up to four named SSIDs. Channels marked no-IR or
 radar stay in passive requests of their own, enforced in `mac`.
 
@@ -343,7 +343,7 @@ request list in the kernel log and the firmware honouring the passive type.
 
 ## Scan while connected (phase 4, predeclared)
 
-[0430](../../patches/proposals/0430-wifi-mt6797-scan-while-connected.patch) lets a scan run during a connection. This is the
+[0430](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0430-wifi-mt6797-scan-while-connected.patch) lets a scan run during a connection. This is the
 first half of roaming; reassociation is not written. Compile-checked only. It
 follows stage 3, and a scan counts against that stage's budget.
 
@@ -408,9 +408,9 @@ Analysis, from the log and source:
   acknowledged. Either the driver never submitted one, or the access point heard it and
   rejected it. A message 2 with a wrong MIC gives exactly this pattern. The same key
   works on channels 40 and 161, but those are other access points.
-- The log has no line for message 2 at all. [0433](../../patches/proposals/0433-wifi-mt6797-log-the-transmit-status-of-join-frames.patch)
+- The log has no line for message 2 at all. [0433](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0433-wifi-mt6797-log-the-transmit-status-of-join-frames.patch)
   adds its status, attempts and rate.
-- [0434](../../patches/proposals/0434-wifi-mt6797-survive-a-frame-the-air-lost.patch)
+- [0434](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0434-wifi-mt6797-survive-a-frame-the-air-lost.patch)
   stops a lost frame from ending the lifetime, the cause of the `-ENOLINK` here.
 
 Next: one join on channel 11, the access point the owner chose on 2026-11-01, with
@@ -459,13 +459,13 @@ Analysis:
   (`nic_tx.h`).
   On a busy channel three attempts can fail within tens of milliseconds. That fits
   every lost frame here, and may fit channel 6 too, although channel 6's message 2
-  frames were not seen. [0436](../../patches/proposals/0436-wifi-mt6797-retry-frames-as-the-vendor-does.patch)
+  frames were not seen. [0436](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0436-wifi-mt6797-retry-frames-as-the-vendor-does.patch)
   raises it, also for data at the fixed rate, so channel 40's throughput
   needs a fresh control. This is inference until tested.
 - **mac80211 makes three association tries; the driver admitted two.** The third
   closed the lifetime. 0436 admits three.
 - **`max_scan_ssids`.** 0423 did not raise it, so its active path has never run.
-  [0437](../../patches/proposals/0437-wifi-mt6797-advertise-the-scan-SSIDs.patch)
+  [0437](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0437-wifi-mt6797-advertise-the-scan-SSIDs.patch)
   does. My earlier belief that mac80211 sets it was wrong.
 
 Still open: a lifetime that does end this way needs a module reload.
@@ -488,7 +488,7 @@ and 9.5 Mbit/s. That hit the predeclared stop, under about 15 Mbit/s. The harnes
 and spacing are newer than station 24's and not yet separated from the driver: `mac`
 `4218fbd8…`, with data at 3 attempts, read 1.3 and then 21.4 on a first use of it.
 
-[0438](../../patches/proposals/0438-wifi-mt6797-keep-data-at-three-transmit-attempts.patch) takes the predeclared fallback: 30 attempts for
+[0438](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0438-wifi-mt6797-keep-data-at-three-transmit-attempts.patch) takes the predeclared fallback: 30 attempts for
 management and EAPOL, 3 for data. A same-harness run of `4218fbd8…` is requested as the
 control for that.
 
@@ -543,7 +543,7 @@ The two predeclared rows conflicted: "slow only after a receive" and "settled be
 15 Mbit/s". Run 1 shows the second was not its intended case, so channel 11 and active
 scan went ahead.
 
-[0440](../../patches/proposals/0440-wifi-mt6797-log-the-receive-reorder-counters.patch) logs each TID's holes, expiries, duplicates and frames
+[0440](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0440-wifi-mt6797-log-the-receive-reorder-counters.patch) logs each TID's holes, expiries, duplicates and frames
 behind the window. Next, once it is loaded: the same runs, each ended by a reconnect so the
 counters print.
 
@@ -580,7 +580,7 @@ control has not been tried here.
 Active scan, wildcard: exit 0 in 3.91 s, `channels=36 probing=20 ssids=1`, 24 BSSes
 against 20 for the passive scan. This is the first active scan on this driver. A second
 scan-done event 24 ms later (`-EPROTO`) then closed the lifetime, so the two named scans
-and the supplicant join did not run. [0441](../../patches/proposals/0441-wifi-mt6797-ignore-a-scan-done-event-nothing-waits-f.patch)
+and the supplicant join did not run. [0441](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0441-wifi-mt6797-ignore-a-scan-done-event-nothing-waits-f.patch)
 ignores that event.
 
 ### Teardown faults after heavy traffic
@@ -597,10 +597,10 @@ In the second, WHISR bit 6 is the abnormal interrupt; the vendor
 (`nic.c`)
 reads WASR and resets the chip on it. The causes of these faults are not understood.
 
-[0443](../../patches/proposals/0443-wifi-mt6797-restart-the-firmware-after-a-fault.patch)
+[0443](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0443-wifi-mt6797-restart-the-firmware-after-a-fault.patch)
 does what the reload did, from inside the driver, without explaining them. It covers every
 fault that reaches the join's stop path, or any scan on a closed lifetime.
-[0442](../../patches/proposals/0442-wifi-mt6797-create-wlan0-by-itself.patch) makes `wlan0`
+[0442](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0442-wifi-mt6797-create-wlan0-by-itself.patch) makes `wlan0`
 appear by itself, which the restart and any plain system need.
 
 Next, compile-checked only, predeclared:
@@ -670,7 +670,7 @@ actually stops when the test kills `wget`. Queued data may still arrive.
 On the two evidence logs read, a `status=-5` stop came 1-16 ms after `mask-control
 submission: enable=0`, with WHISR's abnormal bit set. The log's order is mask off, PM abort,
 fault, all before the deauthentication goes out, so the access point is still sending.
-[0444](../../patches/proposals/0444-wifi-mt6797-leave-the-monitor-mask-until-the-next-sc.patch) leaves the mask until the next scan. This is a correlation
+[0444](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0444-wifi-mt6797-leave-the-monitor-mask-until-the-next-sc.patch) leaves the mask until the next scan. This is a correlation
 in a few samples, not an explanation.
 
 Hypothesis: 5 of the same cycles (60 s transmit, 60 s receive, stop) give few or no
@@ -697,7 +697,7 @@ Invalid, because a download was running during them:
 - the reasoning that followed: the reorder hypothesis had no real basis, and the
   restart cycles' first transmit windows may overlap a download.
 
-[0438](../../patches/proposals/0438-wifi-mt6797-keep-data-at-three-transmit-attempts.patch)
+[0438](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0438-wifi-mt6797-keep-data-at-three-transmit-attempts.patch)
 rested on those figures, so its commit message overstates the case. Whether data should
 keep 3 attempts or take 30 is open and needs a clean comparison.
 

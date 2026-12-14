@@ -201,7 +201,7 @@ publish a mainline READY token or establish production/default A72 support.
 
 ## Follow-up
 
-Follow only the ordered step in [`docs/ROADMAP.md`](../../docs/ROADMAP.md): use
+Follow only the ordered step in [`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md): use
 the exact complete CPU8/CPU9 target values to define the mainline attestation
 schema, enumerate the still-missing system and policy observations, and define
 the architecture-owned capability commit/finalization path. Do not make

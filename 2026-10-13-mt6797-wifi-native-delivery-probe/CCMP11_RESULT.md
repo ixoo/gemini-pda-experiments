@@ -102,7 +102,7 @@ That observer calls the unchanged `mt6797_data_rx()` decoder, whose status gate
 requires exactly `0xc000`. Thus the observed eligible group class is not the
 `0xc200` LLC-mismatch discard class. This is a source-conditioned inference from
 the sealed counters, not a newly acquired per-frame status trace. The expanded
-[actual-source regression](tests/group-pn-observe-test.c) distinguishes both
+[actual-source regression](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/group-pn-observe-test.c) distinguishes both
 statuses, keeps PN bytes poisoned, and confirms that the strict PTK-only checker
 still rejects a clean group without changing replay state. Removing the LLC
 status gate alone is therefore not an explanation or a safe GTK delivery fix.

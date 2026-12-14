@@ -9,8 +9,8 @@ SoC and why a bare table entry would power CONN during provider registration.
 
 Two internal proposal patches add power-domain ID 12 and the corresponding
 data to pinned Linux `4d7d9486c04d917265f64c55bd23b2cc4fe7749c`:
-[the binding ID](../../patches/proposals/0004-dt-bindings-power-add-mt6797-conn-domain-id.patch)
-and [the SCPSYS entry](../../patches/proposals/0005-pmdomain-mediatek-describe-mt6797-conn-island.patch).
+[the binding ID](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0004-dt-bindings-power-add-mt6797-conn-domain-id.patch)
+and [the SCPSYS entry](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0005-pmdomain-mediatek-describe-mt6797-conn-island.patch).
 The latter selects the already compiled initially-off, clock-before-reset OFF
 and failure-retention capabilities. Registration must see both CONN power
 status bits off before publishing the domain; it performs no CONN power-on.

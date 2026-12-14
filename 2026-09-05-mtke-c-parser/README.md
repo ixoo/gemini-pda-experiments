@@ -125,7 +125,7 @@ submission, and has no fabricated author certification. Kernel integration owns
 adaptation to its image eligibility and ordinary HIF interface; views do not
 imply EMI permission. Replace this experiment implementation when a reviewed
 upstream loader owns the equivalent contract. Ordered work remains in the
-[roadmap](../../docs/ROADMAP.md).
+[roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 ## Integration review
 

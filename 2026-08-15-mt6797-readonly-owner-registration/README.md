@@ -198,6 +198,6 @@ registration, a provider, a boot candidate, or CPU8/CPU9 support.
 ## Follow-up
 
 Continue from the single ordered next gate in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md). Do not repeat the completed
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). Do not repeat the completed
 provenance observer or treat this compile/KUnit result as authorization for a
 device boot. Setters, hardware writes, and CPU8/CPU9 admission remain closed.

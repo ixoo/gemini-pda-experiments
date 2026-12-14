@@ -16,7 +16,7 @@ at lines 3637–3688, and `common/wlan_lib.c` SHA-256
 at lines 3775–3789. The source shows a separate port-1 reply path; it does
 not identify the pending port-0 packet or prove firmware will reply here.
 
-[Patch 0056](../../patches/proposals/0056-wifi-mediatek-admit-capability-with-port0-pending.patch)
+[Patch 0056](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0056-wifi-mediatek-admit-capability-with-port0-pending.patch)
 therefore refuses a pre-existing port-1 packet but leaves port 0 untouched.
 After submission it waits only for a port-1 reply and preserves the full
 WRPLR word in the trace. It retains the one-attempt limit, deadline, strict

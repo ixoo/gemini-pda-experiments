@@ -17,7 +17,7 @@ Read-only ioctls on tty1 found Unicode keyboard mode and N_TTY line discipline.
 Table 0 maps keycode 2 to `0x0031` and keycode 57 to `0x0020`. Shift maps 1 to
 `!`. The sampled Fn/keycode-125 entries are holes, unlike our explicit VT AltGr
 policy; Gemian's desktop Fn behavior belongs to the retained XKB layout.
-See the [durable keyboard comparison](../../../docs/hardware/keyboard.md).
+See the [durable keyboard comparison](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/keyboard.md).
 
 A newly allocated private PTY, set to raw nonblocking input with VMIN=0 and
 VTIME=0, returned exactly `31201b5b5b4161` after those seven bytes were written

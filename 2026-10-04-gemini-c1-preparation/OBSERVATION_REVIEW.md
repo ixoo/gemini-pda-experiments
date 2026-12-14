@@ -3,7 +3,7 @@
 Offline review of the exact MFD-integrated build input `c2eeeb8a`, 2026-10-04.
 The [receipt](results/observation-review.json) pins inspected sources. This is a
 protocol draft with unresolved admission gates, not a candidate or device script.
-The [roadmap](../../docs/ROADMAP.md) owns implementation order. No device was
+The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) owns implementation order. No device was
 accessed and no new kernel build was performed for this review.
 
 ## PMIC baseline: transport and register semantics are separate

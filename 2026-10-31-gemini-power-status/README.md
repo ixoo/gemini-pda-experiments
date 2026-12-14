@@ -117,7 +117,7 @@ power state on the console or behind a hotkey. That is not part of S1.
   read.
 - The owner keeps an independent way to remove power (the cable, and the
   power key).
-- Heat or swelling stops the session, as [SAFETY](../../docs/SAFETY.md)
+- Heat or swelling stops the session, as [SAFETY](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md)
   requires.
 
 ## Implementation (S1)

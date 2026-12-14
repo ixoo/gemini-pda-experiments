@@ -767,7 +767,7 @@ readback was removed, and clean shutdown was confirmed. See
 [`results/completion-lock-repair-deployment-20260902.txt`](results/completion-lock-repair-deployment-20260902.txt).
 No boot selection or trigger occurred during deployment. The ordered next
 action and result map remain in
-[Roadmap gate 8](../../docs/ROADMAP.md#8-validate-cpu9-and-the-complete-cluster).
+[Roadmap gate 8](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#8-validate-cpu9-and-the-complete-cluster).
 
 The first attempt to arm the pristine observer failed locally before device
 contact because the new remote probe had been committed as mode `100644` while
@@ -969,7 +969,7 @@ See
 exact package, composed DT, Android container, and pristine runtime tooling
 before any `boot2` write.
 The ordered device action and its exit criteria remain owned by
-[Roadmap gate 8](../../docs/ROADMAP.md#8-validate-cpu9-and-the-complete-cluster).
+[Roadmap gate 8](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#8-validate-cpu9-and-the-complete-cluster).
 CPU_OFF, retry, sustained load, hotplug, thermal, and suspend remain outside
 this diagnostic.
 
@@ -990,7 +990,7 @@ and generic CPU boot all returned. The independent recovery classifier reports
 [`results/completion-lock-repair-runtime-attempt-1-20260902.txt`](results/completion-lock-repair-runtime-attempt-1-20260902.txt).
 This confirms the completion-lock repair and both A72 online paths for one
 exact boot. Repeatability and the remaining cluster acceptance work stay
-owned by [Roadmap gate 8](../../docs/ROADMAP.md#8-validate-cpu9-and-the-complete-cluster).
+owned by [Roadmap gate 8](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#8-validate-cpu9-and-the-complete-cluster).
 
 The repeatability runtime path is now separately source-pinned. It derives
 the proven collector and executor without changing their candidate, pristine,

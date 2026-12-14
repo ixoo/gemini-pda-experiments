@@ -2,7 +2,7 @@
 
 Detailed per-block plan derived from the eleven `2026-10-04-gemini-*-re`
 source reviews. Moved here from `docs/ROADMAP.md` on 2026-10-05 so the
-[roadmap](../../docs/ROADMAP.md) can state the order in one line per block.
+[roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) can state the order in one line per block.
 This file keeps the reasoning, the shared-dependency table and the grouped
 device tests. Each record named below owns its facts (F) and hypotheses (H).
 Nothing here admits a device test.
@@ -372,7 +372,7 @@ settled from source are dropped here; what remains:
 
 - **Two panel/touch variants are likely.** bsg100 reports I2C4 `0x53`
   answering with nothing at `0x62` on its unit, while the retained 2019
-  `novatek_ts_fw.bin` (see the [firmware boundary](../../docs/hardware/firmware.md)) is a
+  `novatek_ts_fw.bin` (see the [firmware boundary](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md)) is a
   Novatek NT36xxx-layout image. Make the touch probe read both addresses with
   touch reset released, and plan the board description for both variants.
 - **Panel bias.** The TPS65132 datasheet gives fixed address `0x3e`, VPOS/VNEG

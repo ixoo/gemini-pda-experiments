@@ -1,6 +1,6 @@
 # ND4 diagnostic successor — source review only
 
-Proposal [0187](../../patches/proposals/0187-wifi-mt6797-count-native-rx-eligibility-and-name-hif-refusals.patch)
+Proposal [0187](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0187-wifi-mt6797-count-native-rx-eligibility-and-name-hif-refusals.patch)
 SHA256 `dd6a6d3dea6d1c78296710c1d443436e4d0f4dee68d17ffd382ad97217188da5`.
 Coordinator final review approved this exact proposal and its seven-path
 source/test cohort. Selected only in the native diagnostic series, in canonical
@@ -119,7 +119,7 @@ positive requirements remain mandatory. These diagnostics cannot force PASS.
 
 ## Focused validation and review boundary
 
-[run-native-metadata-test.py](tests/run-native-metadata-test.py) accepts the pinned
+[run-native-metadata-test.py](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/run-native-metadata-test.py) accepts the pinned
 parent tree and a replayed child tree. It reuses existing actual-HIF/native-RX
 fixtures and compiles under `-Wall -Wextra -Werror -Wformat=2`, ASan and UBSan:
 

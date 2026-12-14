@@ -125,7 +125,7 @@ running. Classify against this exact control and preceding boot:
 ## Runtime result, 2026-09-11
 
 The owner approved the comparison and then established
-[standing project device authorization](../../docs/SAFETY.md#standing-project-device-authorization).
+[standing project device authorization](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md#standing-project-device-authorization).
 A fresh read-only preflight matched the fixed Gemian boot, all three program
 digests and the normal restart client. At `23:55:17 UTC`, the marker program
 completed one 137-byte write, confirmed exactly one current-log match and

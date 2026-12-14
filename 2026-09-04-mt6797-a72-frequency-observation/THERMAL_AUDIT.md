@@ -100,4 +100,4 @@ offline, including malformed/missing/duplicate records, wrong aggregate, counter
 reuse, partial failures and disallowed additional register access. Only a
 source change that actually adds this evidence justifies a new Buildbox build
 and candidate; no compile or device action is selected by this document alone.
-Ordered implementation and admission remain in the [roadmap](../../docs/ROADMAP.md).
+Ordered implementation and admission remain in the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

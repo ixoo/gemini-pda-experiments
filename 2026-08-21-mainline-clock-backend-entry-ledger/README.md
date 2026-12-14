@@ -78,7 +78,7 @@ mapping, and first-write preconditions through an independent durable
 observation path, or move to an earlier positively attributable stage. Keep
 the next discriminator protected-call-free and preserve all CPU/owner
 closures. Repository-wide ordering remains in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 ## Generation and admission
 

@@ -47,7 +47,7 @@ synthetic author identity is non-certifying and it has no DCO sign-off.
 
 ## Associated code
 
-- [`../../patches/v7.1.3/0279-pstore-add-Gemini-post-ramoops-checkpoint.patch`](../../patches/v7.1.3/0279-pstore-add-Gemini-post-ramoops-checkpoint.patch):
+- [`../../patches/v7.1.3/0279-pstore-add-Gemini-post-ramoops-checkpoint.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0279-pstore-add-Gemini-post-ramoops-checkpoint.patch):
   one default-off marker on successful ramoops registration.
 - [`../../configs/gemini-post-ramoops-checkpoint.fragment`](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/configs/gemini-post-ramoops-checkpoint.fragment):
   isolated enable plus unique local version.
@@ -171,7 +171,7 @@ setters, transition ownership, and CPU8/CPU9 admission remain closed.
 
 ## Follow-up
 
-Follow [`docs/ROADMAP.md`](../../docs/ROADMAP.md): design one isolated
+Follow [`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md): design one isolated
 pre-ramoops stage-ledger profile. Keep the pstore reservation but prevent the
 normal ramoops driver from probing, then write four unique records only to the
 four validated-empty final dmesg slots: after reserved-memory scan, at early

@@ -49,7 +49,7 @@ domain and should otherwise behave as station 31. No NVRAM, calibration, radio o
 
 ## Associated code
 
-- The device-tree patch in the [series](../../patches/series-a53-station).
+- The device-tree patch in the [series](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/series-a53-station).
 
 ## Procedure
 

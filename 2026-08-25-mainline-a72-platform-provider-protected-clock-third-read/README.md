@@ -229,4 +229,4 @@ without changing the hardware call order or retrying this exact artifact. Only
 after that hardware-free instrumentation passes may a distinct candidate make
 the still-unreached protected-clock attempt.
 The ordered continuation is owned by the
-[Roadmap](../../docs/ROADMAP.md#7-bring-up-cpu8).
+[Roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8).

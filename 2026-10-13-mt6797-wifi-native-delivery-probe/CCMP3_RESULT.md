@@ -159,7 +159,7 @@ not establish a safe ownership fix. Source serialization also cannot prove
 which firmware packet caused the mismatch. Deauth **submission** to refusal is
 25.611ms, not a TX-done-to-refusal interval.
 
-The existing [actual-HIF oracle](tests/native-metadata-hif-test.c), with its
+The existing [actual-HIF oracle](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/native-metadata-hif-test.c), with its
 unchanged runner/transport mocks, now includes76/28 and80/32, plus valid76/76 and
 80/80 on both ports. Mismatch asserts entire caller buffer unchanged, owner and
 transaction poison, setup/complete/staging span, exactly `words+3` transport

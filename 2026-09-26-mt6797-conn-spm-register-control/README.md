@@ -6,7 +6,7 @@ confirms those normal-world stores, while the selected mainline SCPSYS
 provider has no corresponding operation. See the [key ownership analysis](../2026-09-05-mt6797-wifi-contract/SPM_KEY_ORDER.md)
 and [retained-source attribution](../2026-09-05-mt6797-wifi-contract/RETAINED_SPM_ATTRIBUTION.md).
 
-The [single logical patch](../../patches/proposals/0007-pmdomain-mediatek-enable-mt6797-conn-spm-register-control.patch)
+The [single logical patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0007-pmdomain-mediatek-enable-mt6797-conn-spm-register-control.patch)
 adds an optional per-domain SPM register-control value. Only the isolated
 MT6797 CONN table entry selects it. The ON callback writes the value after
 successful clock acquisition and before the first power request; the OFF

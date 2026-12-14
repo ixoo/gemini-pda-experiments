@@ -14,10 +14,10 @@
 
 ## Question or hypothesis
 
-Phase 2 of the [daily-use plan](../../docs/WIFI_DAILY_USE_PLAN.md#2-comes-up-by-itself-from-files-anyone-can-get)
+Phase 2 of the [daily-use plan](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/WIFI_DAILY_USE_PLAN.md#2-comes-up-by-itself-from-files-anyone-can-get)
 makes Wi-Fi start without SSH steps, from files any owner has. The first
 step covers the start and the calibration record:
-- [0400](../../patches/proposals/0400-soc-mediatek-mt6797-consys-start-the-subsystem-after.patch)
+- [0400](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0400-soc-mediatek-mt6797-consys-start-the-subsystem-after.patch)
   runs the CONSYS start chain from a work item queued at probe, replacing
   the root writes to `region19_prepare` and `wmt_negotiate`. A `mac`
   module loaded before the firmware is ready is held and attached when
@@ -26,7 +26,7 @@ step covers the start and the calibration record:
 - The station init mounts `nvdata` read-only with `noload`, found by its
   partition label, and links `APCFG/APRDEB/WIFI` as the firmware loader's
   `mediatek/mt6797/WIFI.storage`, as the
-  [firmware page](../../docs/hardware/firmware.md#files-the-mainline-wi-fi-driver-loads)
+  [firmware page](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md#files-the-mainline-wi-fi-driver-loads)
   describes. The RAM root no longer carries a copy. Init then loads the
   core, CONSYS and `mac`.
 
@@ -107,7 +107,7 @@ before across reconnects and module reloads. Joining still needs
 
 ## Regulatory (station 26)
 
-[0402](../../patches/proposals/0402-wifi-mt6797-advertise-UNII-2A-UNII-2C-and-UNII-3.patch)
+[0402](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0402-wifi-mt6797-advertise-UNII-2A-UNII-2C-and-UNII-3.patch)
 advertises 52-64, 100-144 and 149-165 besides 1-13 and 36-48. The
 firmware domain is encoded by operating class (81, 115, 118, 121, 125),
 as the vendor's domain table does, with DFS channels in the passive list,
@@ -148,7 +148,7 @@ Procedure:
 | 1. Regulatory | `regulatory.db` loaded (no "failed to load"); status `reg=US`; `iw reg get` shows `country US: DFS-FCC`; the firmware accepted the domain and power at attach (`regulatory configuration: status=0`) and no submission stopped |
 | 2. Channels | 1-11 enabled, 12-13 disabled; 36-165 listed, 52-144 with radar detection |
 | 3. Wi-Fi (0402's `mac`) | Failed. The join reached association, then stopped with `-ECANCELED`, branch 9 (a regulatory update during the lifetime): the access point's country element (US, the country already set) reached the notifier. Later scans were refused (`-EOPNOTSUPP`). Without `regulatory.db`, cfg80211 never acted on that element |
-| 3b. Wi-Fi with [0405](../../patches/proposals/0405-wifi-mt6797-ignore-regulatory-updates-that-change-no.patch) | `mac` swapped from the b7774d77 package (`27cc2ea3…`; `Image.gz` and the other modules unchanged), after a full reload that powered CONN off and started the firmware afresh. Join `COMPLETED`, a lease, ping 10/10 (6.4 ms average), ten reconnects 10/10 in 0.97-1.14 s, each 2/2. The country element arrived at each of the 11 associations and ended none. Receive 47 and 43 Mbit/s, transmit 21, 23 and 23 Mbit/s at -58 dBm |
+| 3b. Wi-Fi with [0405](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0405-wifi-mt6797-ignore-regulatory-updates-that-change-no.patch) | `mac` swapped from the b7774d77 package (`27cc2ea3…`; `Image.gz` and the other modules unchanged), after a full reload that powered CONN off and started the firmware afresh. Join `COMPLETED`, a lease, ping 10/10 (6.4 ms average), ten reconnects 10/10 in 0.97-1.14 s, each 2/2. The country element arrived at each of the 11 associations and ended none. Receive 47 and 43 Mbit/s, transmit 21, 23 and 23 Mbit/s at -58 dBm |
 | 4. Kernel log | No Oops, warning or call trace after the reload; not tainted |
 
 A swap without the reload first failed (scan `-71`, channel refused):
@@ -196,7 +196,7 @@ predate it. Two driver gaps are exposed:
 
 ### Result: 0406 by module swap on station 27 (2026-11-01)
 
-[0406](../../patches/proposals/0406-wifi-mt6797-survive-a-lost-handshake-frame.patch)
+[0406](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0406-wifi-mt6797-survive-a-lost-handshake-frame.patch)
 admits up to four EAPOL frames each way until the pairwise key is
 submitted (two after that, as before), and lets a lifetime that never
 submitted a key re-arm. `mac` `d5a41fb1…` from the 2170f1ce package

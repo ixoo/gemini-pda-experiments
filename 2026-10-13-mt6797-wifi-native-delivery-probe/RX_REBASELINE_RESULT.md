@@ -110,7 +110,7 @@ Pass duration still is a candidate: a one-frame-per-read polled receive
 loses throughput when 0236 makes each pass longer, however the pass is
 ordered, because there are fewer passes per second. Two proposals on the
 lifecycle profile:
-[0264](../../patches/proposals/0264-wifi-mt6797-count-the-data-phase-s-worker-passes-and-submissions.patch)
+[0264](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0264-wifi-mt6797-count-the-data-phase-s-worker-passes-and-submissions.patch)
 counts, during the data phase, the worker passes, the data frames
 submitted and the most submitted in one pass, and prints them at data end
 (`join pass census: passes= submissions= max_per_pass= elapsed_ms=`,

@@ -124,4 +124,4 @@ source binding, or CPU8 readiness. It creates no boot candidate.
 ## Follow-up
 
 The authoritative next action and its position in the CPU8 sequence are in
-[Roadmap Gate 7](../../docs/ROADMAP.md#7-bring-up-cpu8).
+[Roadmap Gate 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8).

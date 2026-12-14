@@ -129,7 +129,7 @@ claimed.
 
 ## Follow-up
 
-- Durable summary: [Gemini camera path](../../docs/hardware/gemini-camera.md).
+- Durable summary: [Gemini camera path](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-camera.md).
 - The active station bring-up independently reached the same HAL-boundary
   conclusion and has now passed the driver's own probe (T12):
   [the front camera's sensor from a module](../2026-11-04-gemini-camera/README.md).

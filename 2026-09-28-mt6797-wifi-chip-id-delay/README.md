@@ -6,7 +6,7 @@ reset stayed asserted. The selected Gemian source retries misses at 20-ms
 intervals, so that single sample does not establish a persistent zero.
 
 The named `mt6797-a53-wifi-chip-id-delay` profile keeps the prior isolated
-power and chip-ID probe. Its incremental [patch](../../patches/proposals/0038-soc-mediatek-bound-delayed-MT6797-CONSYS-chip-id.patch)
+power and chip-ID probe. Its incremental [patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0038-soc-mediatek-bound-delayed-MT6797-CONSYS-chip-id.patch)
 takes at most two additional read-only samples after 20 and 40 ms, stopping
 early on `0x0279`. It confirms dual-status CONN ON and held CONMCU reset before
 each read. It does not release reset, write the CONSYS window, execute

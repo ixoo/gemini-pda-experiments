@@ -201,4 +201,4 @@ retry or speculative inverse.
 
 This experiment closes only the hardware-free pre-P28 owner/provider inverse.
 It does not authorize a physical provider call or CPU8 boot. The next boundary
-is selected separately by [Roadmap Gate 7](../../docs/ROADMAP.md#7-bring-up-cpu8).
+is selected separately by [Roadmap Gate 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8).

@@ -104,7 +104,7 @@ The first missing ownership boundary is the platform-local raw state source:
 exact SPM physical status/control, TOPRGU PWRAP reset, MP2 DCM, and A72 CCI
 port state. CCI is the least specified member and must be source-audited before
 any new mapping. The authoritative implementation order remains only in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 ## Conclusion
 

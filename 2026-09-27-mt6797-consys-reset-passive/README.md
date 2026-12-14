@@ -7,7 +7,7 @@ future ordered power transition. The selected TOPRGU driver already exposes
 that line as `MT6797_TOPRGU_CONMCU_SW_RST` (bit 12); duplicating its keyed
 register writer in the Wi-Fi driver would create a second reset authority.
 
-The [single internal format patch](../../patches/proposals/0028-soc-mediatek-bind-MT6797-CONMCU-reset-to-owner.patch)
+The [single internal format patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0028-soc-mediatek-bind-MT6797-CONMCU-reset-to-owner.patch)
 requires one named reset phandle, links Gemini's existing TOPRGU provider and
 acquires a nonoptional exclusive reset handle during owner probe. It adds no
 `reset_control_assert()` or `reset_control_deassert()` call, regulator vote,

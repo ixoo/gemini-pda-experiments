@@ -49,7 +49,7 @@ the appropriate upstream topic.
 The earlier corrected-reset storage evidence establishes bounded VEMC/VIO18
 use through the local stack. It does not establish all 64 MT6351 interrupts,
 other regulators, RTC, key wakeup or audio. The
-[support matrix](../../docs/HARDWARE_SUPPORT.md) retains those runtime limits.
+[support matrix](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md) retains those runtime limits.
 
 ## Validation and submission boundary
 
@@ -174,7 +174,7 @@ VCN33 output at J17; Gemini wiring and internal enable logic remain unresolved.
 
 ## IRQ mask-write failure follow-up
 
-The compile series now adds [one mask-error correction](../../patches/upstream-4d7d9486/mt6351/0006-mfd-mt6397-stop-on-interrupt-mask-failure.patch).
+The compile series now adds [one mask-error correction](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/mt6351/0006-mfd-mt6397-stop-on-interrupt-mask-failure.patch).
 Initialization previously ignored failed writes while masking the interrupt
 banks, then created the IRQ domain and registered the parent handler. The
 correction returns the bus error at the first failed bank before either
@@ -223,8 +223,8 @@ The implementation follow-up is recorded below.
 ## IRQ lifetime follow-up
 
 The isolated compile series adds two unsigned patches:
-[managed domains](../../patches/upstream-4d7d9486/mt6351/0007-mfd-mt6397-manage-IRQ-domain-lifetime.patch)
-and [managed PM notifier](../../patches/upstream-4d7d9486/mt6351/0008-mfd-mt6397-manage-PM-notifier-lifetime.patch).
+[managed domains](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/mt6351/0007-mfd-mt6397-manage-IRQ-domain-lifetime.patch)
+and [managed PM notifier](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/mt6351/0008-mfd-mt6397-manage-PM-notifier-lifetime.patch).
 Both IRQ initializers now allocate their managed domain before requesting
 the managed parent IRQ. The shared probe no longer removes the domain ahead
 of that handler on child-add failure. The domain exit callback disposes its
@@ -276,7 +276,7 @@ action is admitted.
 
 ## MT6358-family wake-reference follow-up
 
-The [ninth patch](../../patches/upstream-4d7d9486/mt6351/0009-mfd-mt6358-balance-IRQ-wake-reference.patch)
+The [ninth patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/mt6351/0009-mfd-mt6358-balance-IRQ-wake-reference.patch)
 balances the MT6358 initializer's successful `enable_irq_wake()` with a managed
 disable action. The pinned `irq_set_irq_wake()` contract requires balanced
 references, independently of handler removal. Cleanup runs before parent IRQ
@@ -314,7 +314,7 @@ restoration failures; none has new hardware evidence.
 
 ## Child wake-request ordering follow-up
 
-The [tenth patch](../../patches/upstream-4d7d9486/mt6351/0010-mfd-mt6397-order-wake-masks-after-child-suspend.patch)
+The [tenth patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/mt6351/0010-mfd-mt6397-order-wake-masks-after-child-suspend.patch)
 replaces the global notifier with parent device suspend/resume callbacks.
 The legacy bank count selects mask switching; the MT6358-family initializer
 leaves that count zero and retains its separate wake-reference ownership.
@@ -367,7 +367,7 @@ The MT6351 topic still has no key child or admitted device candidate.
 
 ## Suspend error recovery follow-up
 
-The [eleventh patch](../../patches/upstream-4d7d9486/mt6351/0011-mfd-mt6397-recover-suspend-mask-failures.patch)
+The [eleventh patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/mt6351/0011-mfd-mt6397-recover-suspend-mask-failures.patch)
 returns the first wake-mask or wake-enable failure and attempts restoration of
 all normal requested mask banks before leaving the failed suspend callback.
 It logs every failed restoration, keeps the original prepare errno, and does
@@ -417,7 +417,7 @@ hardware suspend/recovery remains untested.
 
 ## Runtime IRQ transport diagnostics
 
-The [twelfth patch](../../patches/upstream-4d7d9486/mt6351/0012-mfd-mt6397-report-runtime-IRQ-transport-errors.patch)
+The [twelfth patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/mt6351/0012-mfd-mt6397-report-runtime-IRQ-transport-errors.patch)
 reports normal-mask and status-acknowledgement write failures with the bank
 number and errno. It uses `dev_err_ratelimited()` for those reports and the
 existing status-read failure. The normal mask loop still attempts every bank
@@ -449,7 +449,7 @@ No device candidate is created.
 
 ## MT6358-family interrupt state per device
 
-The [thirteenth patch](../../patches/upstream-4d7d9486/mt6351/0013-mfd-mt6358-keep-IRQ-state-local-to-each-device.patch)
+The [thirteenth patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/mt6351/0013-mfd-mt6358-keep-IRQ-state-local-to-each-device.patch)
 corrects the previously recorded shared mutable IRQ data. The chip descriptions
 contain the enable/cache pointers allocated during initialization. A second
 device using the same description overwrites those pointers in the first

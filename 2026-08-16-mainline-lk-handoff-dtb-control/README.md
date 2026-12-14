@@ -229,4 +229,4 @@ negative oracle is rejected.
 
 Stop this exact artifact. Audit the LK-sensitive DTB delta and select one
 minimal semantic DT repair using the live USB identity path. The ordered action
-belongs in [`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+belongs in [`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

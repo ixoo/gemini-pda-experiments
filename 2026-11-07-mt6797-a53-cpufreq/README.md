@@ -28,9 +28,9 @@ not lower and restore the clusters' limit.
 
 Gemian's `mt_cpufreq.c` drives LL, L, B and CCI through either a kernel
 sequence or the CSPM PCM firmware, with EEM-calibrated voltages and a
-power-budget thermal policy (see [CPU clusters](../../docs/hardware/mt6797-cpu-clusters.md)
+power-budget thermal policy (see [CPU clusters](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-cpu-clusters.md)
 sections 3.5 to 4). The A53 frequency change itself is three steps, recorded in
-[section 3.7](../../docs/hardware/mt6797-cpu-clusters.md#37-how-an-a53-frequency-change-is-made):
+[section 3.7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-cpu-clusters.md#37-how-an-a53-frequency-change-is-made):
 an FHCTL hop of the PLL, a cluster divider, and a post-divider change bridged
 through MAINPLL. This experiment reproduces those steps exactly and nothing
 else:
@@ -65,7 +65,7 @@ a cluster faster than the firmware did. The LL cluster never needs one.
 
 - Kernel: Linux 7.1.3, profile `mt6797-a53-station-a72`, patches
   `0639`-`0643` (listed below) plus the configuration fragment
-  [`gemini-a53-station-cpufreq.fragment`](../../configs/gemini-a53-station-cpufreq.fragment).
+  [`gemini-a53-station-cpufreq.fragment`](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station-cpufreq.fragment).
 - A1 candidate: commit `a143ecb7`, Buildbox job
   `a143ecb74f970bfe8711bf18814be560b0e97fef-mt6797-a53-station-a72-m1`,
   package `linux-7.1.3-gemini-acd8293f0f55753c42e4b2f1f96cbbd1e5e555af61e9aa80781133183b110c9d`,
@@ -97,11 +97,11 @@ a cluster faster than the firmware did. The LL cluster never needs one.
 
 | Patch | Change |
 | --- | --- |
-| [`0639`](../../patches/proposals/0639-dt-bindings-clock-mediatek-add-the-MT6797-A53-cluste.patch) | Binding and `mediatek,mt6797-mcusys.h` |
-| [`0640`](../../patches/proposals/0640-clk-mediatek-add-the-MT6797-A53-cluster-PLLs.patch) | `clk-mt6797-mcusys` (`=m`): LL and L PLLs through MCU FHCTL, cluster divider, MAINPLL-bridged post-divider, DVFSP semaphore 3, debugfs `registers` |
-| [`0641`](../../patches/proposals/0641-cpufreq-dt-leave-out-CPUs-that-have-no-OPPs.patch) | cpufreq-dt skips a present CPU with no OPP table and no OPPs instead of failing the whole probe (CPU8-9) |
-| [`0642`](../../patches/proposals/0642-arm64-dts-mediatek-gemini-station-scale-the-A53-clus.patch) | Station DT: clock node, two OPP tables, CPU clocks, `#cooling-cells`, cooling maps on `gpu-passive` (58 °C) |
-| [`0643`](../../patches/proposals/0643-OPP-of-leave-CPUs-without-an-OPP-table-out-of-a-shar.patch) | OPP core (built in): a CPU without an OPP table no longer fails the opp-shared scan, which made cpufreq-dt put every CPU in one policy |
+| [`0639`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0639-dt-bindings-clock-mediatek-add-the-MT6797-A53-cluste.patch) | Binding and `mediatek,mt6797-mcusys.h` |
+| [`0640`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0640-clk-mediatek-add-the-MT6797-A53-cluster-PLLs.patch) | `clk-mt6797-mcusys` (`=m`): LL and L PLLs through MCU FHCTL, cluster divider, MAINPLL-bridged post-divider, DVFSP semaphore 3, debugfs `registers` |
+| [`0641`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0641-cpufreq-dt-leave-out-CPUs-that-have-no-OPPs.patch) | cpufreq-dt skips a present CPU with no OPP table and no OPPs instead of failing the whole probe (CPU8-9) |
+| [`0642`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0642-arm64-dts-mediatek-gemini-station-scale-the-A53-clus.patch) | Station DT: clock node, two OPP tables, CPU clocks, `#cooling-cells`, cooling maps on `gpu-passive` (58 °C) |
+| [`0643`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0643-OPP-of-leave-CPUs-without-an-OPP-table-out-of-a-shar.patch) | OPP core (built in): a CPU without an OPP table no longer fails the opp-shared scan, which made cpufreq-dt put every CPU in one policy |
 
 The fragment sets `CPU_FREQ=y` with schedutil, performance, powersave and
 userspace governors, statistics, `CPUFREQ_DT=m`, `CPUFREQ_DT_PLATDEV=y` and
@@ -385,7 +385,7 @@ operating-points-v2" and falls back to marking every CPU as sharing
 tables twice. Patch `0641` did not cover this: it only stops cpufreq-dt
 failing when a CPU without OPPs is the one being initialised.
 
-Patch [`0643`](../../patches/proposals/0643-OPP-of-leave-CPUs-without-an-OPP-table-out-of-a-shar.patch)
+Patch [`0643`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0643-OPP-of-leave-CPUs-without-an-OPP-table-out-of-a-shar.patch)
 makes the scan skip a CPU with no OPP table, which cannot share the table
 being asked about. `-ENOENT` still means the CPU being asked about has none.
 The OPP core is built in (`CONFIG_PM_OPP=y`), so A3 needs a new image.

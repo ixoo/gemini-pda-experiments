@@ -10,7 +10,7 @@
 | Device variant | Named Gemini PDA development unit, mainline station on boot2, card-32 Arch root |
 | Date(s) | 2026-11-30 to 2026-12-12 |
 | Investigator(s) | Julien Etienne |
-| Tracking issue | none; [roadmap](../../docs/ROADMAP.md) section 2, Power |
+| Tracking issue | none; [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) section 2, Power |
 
 ## Question or hypothesis
 
@@ -260,7 +260,7 @@ interrupt chip, the RTC's `enable_irq_wake` in its suspend runs the bus-sync
 that rewrites `INT_CON` with every enabled line, so the RTC stays unmasked during
 sleep like CHRDET, which does wake deep sleep [O, source]. So the alarm works
 awake and is not masked in the PMIC; why it does not end an SPM sleep is open.
-The draft [wake-order patch](../../patches/upstream-4d7d9486/mt6351/0010-mfd-mt6397-order-wake-masks-after-child-suspend.patch)
+The draft [wake-order patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/mt6351/0010-mfd-mt6397-order-wake-masks-after-child-suspend.patch)
 is a valid cleanup but not this bug. Next: one cable-out deep suspend with a 20 s
 alarm and re-sleep off (script kept privately), reading the RTC and PMIC
 interrupt counts and the wake line.
@@ -281,7 +281,7 @@ interrupt counted once only after the wake, and the PMIC's twice [O]. So with th
 cable out too, an armed RTC alarm does not wake a deep suspend (2 of 2) [O].
 
 The 10-minute bound assumed above was wrong: the script set `timer_sec` to 60,
-but [1035](../../patches/v7.3.8/1035-soc-mediatek-mt6797-spm-sleep-wake-from-a-long-suspe.patch)
+but [1035](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1035-soc-mediatek-mt6797-spm-sleep-wake-from-a-long-suspe.patch)
 replaces the PCM period with the battery estimate whenever a fuel-gauge reading
 exists, here "battery wake after 153028 s" (42 h) [O]. A test that needs a short
 backstop must set `reserve_pct` or `sleep_ma` so the estimate is short, not only
@@ -440,7 +440,7 @@ observation, [I] an inference.
 
 ### Proposed test T-PDN: the suspend with CPU0 powered down
 
-[`1041`](../../patches/v7.3.8/1041-soc-mediatek-mt6797-spm-sleep-optionally-power-CPU0-.patch)
+[`1041`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1041-soc-mediatek-mt6797-spm-sleep-optionally-power-CPU0-.patch)
 (module only, the owner's code) adds `sleep_cpu_pdn`, off by default and read
 at each suspend. When set, the suspend program runs with flag bit 0 clear and
 CPU0 takes the same PSCI cluster power-down as the SODI idle state, as the
@@ -721,7 +721,7 @@ TX-status check, or let `add_interface` accept and wait as it does for
 `restart_pending` (0884). Prepared below.
 
 **Driver fix, tested by module reload** (2026-12-12; result below).
-[1043](../../patches/v7.3.8/1043-wifi-mt6797-let-the-interface-come-up-before-the-att.patch)
+[1043](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1043-wifi-mt6797-let-the-interface-come-up-before-the-att.patch)
 takes the second way, without the wait [O, source]:
 
 - `start`, `add_interface` and `config` accept an up before the attach is done. They cannot

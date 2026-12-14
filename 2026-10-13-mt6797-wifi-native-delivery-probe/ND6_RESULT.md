@@ -11,7 +11,7 @@ firmware-mode acceptance, replay safety or maintained-driver support. No retry.
 ## Identity and preserved evidence
 
 - Kernel input `6e29f38a0b8ba314f08331906c4d0703579a3343`, native diagnostic
-  profile; [reviewed0189](../../patches/proposals/0189-wifi-mt6797-retarget-native-metadata-to-translated-index1.patch).
+  profile; [reviewed0189](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0189-wifi-mt6797-retarget-native-metadata-to-translated-index1.patch).
 - Tooling `1b9b707246209cf2e648e24dd3407b8c39b0eb57`, package inventory
   `ace5aad38afdc9374f2a26964bd68b02c130dd07f9ba84597654d7fc22acab7e`,
   Image.gz `7f73a6202a8cb7faf5136d7079e179ee877e3798e3d40a136a70cb33d197dc9b`.

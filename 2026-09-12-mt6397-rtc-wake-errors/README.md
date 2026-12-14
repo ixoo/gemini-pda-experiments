@@ -12,7 +12,7 @@ request is therefore reported as successful to the power-management core. For
 example, an IRQ-controller `-EIO` during wake enable becomes a zero suspend
 return even though the requested alarm wake configuration was not established.
 
-The [two-line correction](../../patches/upstream-4d7d9486/rtc/0002-rtc-mt6397-report-alarm-IRQ-wake-errors.patch)
+The [two-line correction](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/rtc/0002-rtc-mt6397-report-alarm-IRQ-wake-errors.patch)
 returns the corresponding helper result whenever the device may wake. When
 wakeup is disabled, each callback still returns zero without touching the IRQ.
 The selected core source propagates a suspend callback error through

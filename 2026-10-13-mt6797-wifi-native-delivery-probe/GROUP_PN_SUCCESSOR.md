@@ -81,7 +81,7 @@ by this diagnostic. The full ordinary-crypto/reconnect/ten-minute goal remains.
 
 ## Authored source and local validation
 
-[Proposal 0201](../../patches/proposals/0201-wifi-mt6797-observe-initial-GTK-PN-metadata.patch),
+[Proposal 0201](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0201-wifi-mt6797-observe-initial-GTK-PN-metadata.patch),
 SHA-256 `c14244306eeaab5b6749fb68dc039b312c920f5202d1a619f40d018d6dac4193`,
 changes only `Kconfig` and `mac.c`. Bounded driver snapshot
 `70f1b9a3484139b35dfdb894cbbcb56f21b33218` is an authoring identity, not a Linux
@@ -89,7 +89,7 @@ revision. It adds six counters and the existing report site's single numeric
 line. The observer runs only after the unchanged ready/authorized ACTIVE and
 checked-delivery-cap gate, before the unchanged PTK allocation/check path.
 
-The [actual-source runner](tests/run-group-pn-observe-test.py) passes locally
+The [actual-source runner](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/run-group-pn-observe-test.py) passes locally
 with ASan/UBSan: 2716 exact-allocation observations, all masks/padding and
 truncations, field/key/TID/status/address/shape refusals, Ethernet-II/EAPOL and
 empty-body policy, single-report/512-acquisition behavior. Poisoning the actual

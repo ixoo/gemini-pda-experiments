@@ -12,7 +12,7 @@
 
 Reviewed the [October 4 source investigation](../2026-10-04-gemini-gpu-re/README.md),
 [October 31 preparation](../2026-10-31-mali-t880-offline-bringup/README.md),
-their selected patches and the [hardware record](../../docs/hardware/mali-t880.md).
+their selected patches and the [hardware record](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mali-t880.md).
 Used the retained public Gemian Git object at
 the vendor's kernel on Buildbox, the existing Linux
 7.1.3 prepared source, and targeted AArch64 disassembly in the RE VM
@@ -167,7 +167,7 @@ change the tooling or authorize deployment.
 Corrected the durable hardware recipe and linked the historical records to
 this review. No driver, patch selection, manifest, runtime configuration or
 support claim changed. The next work is sequencing design and offline
-validation, ordered in the [roadmap](../../docs/ROADMAP.md), rather than a GPU
+validation, ordered in the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md), rather than a GPU
 boot with the current composition.
 
 Validation: public-source cross-check on Buildbox and official Mesa documentation;

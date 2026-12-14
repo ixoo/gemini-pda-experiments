@@ -26,7 +26,7 @@ Two logical patches prepare that boundary:
   sequence. Its caller still accepts a new receive sequence when that ACK grants
   no credit. Ignoring such credit allows a data retry after separate ACK traffic
   has advanced TX. WMT's independent command ACK check remains strict.
-- [0106](../../patches/proposals/0106-soc-mediatek-route-full-STP-tasks-before-committing-credit.patch)
+- [0106](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0106-soc-mediatek-route-full-STP-tasks-before-committing-credit.patch)
   routes new payloads to a unique ordinary-task binding, validates the entire
   binding set before invocation, and commits both credit windows only after the
   callback accepts the whole packet. The production WMT command matcher now
@@ -114,7 +114,7 @@ installation or hardware support is claimed.
 
 ## Consolidation after validation
 
-The corrected link state is now one [0104 patch](../../patches/proposals/0104-soc-mediatek-share-full-STP-sequence-and-ACK-state.patch),
+The corrected link state is now one [0104 patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0104-soc-mediatek-share-full-STP-sequence-and-ACK-state.patch),
 combining the original 0104 and 0105. The original receipt above remains
 attributed to `fcca630d`; its package is not relabeled. The
 [consolidation receipt](results/consolidation.json) records replay of the new

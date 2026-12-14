@@ -31,7 +31,7 @@ decompile, in the RE VM. Nothing ran. Exact offsets and image details are privat
 **Read from the decompile:**
 - **The host boots the DSP.** `mtk_gps_dsp_init` runs a boot routine that picks a DSP image
   embedded in `libmnl` by chip, and it has an MT6797 entry selected by the same chip words as
-  [0439](../../patches/proposals/0439-gnss-mt6797-send-the-vendor-s-start-configuration.patch).
+  [0439](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0439-gnss-mt6797-send-the-vendor-s-start-configuration.patch).
   The image has a size, load and execute addresses, and a cipher key field, and goes in
   1400-byte fragments.
 - **The frames are not GFNS.** They run `AA F0`, a length with flags, a packet ID, a 32-bit

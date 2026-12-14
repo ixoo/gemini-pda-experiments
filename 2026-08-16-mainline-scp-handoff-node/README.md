@@ -152,4 +152,4 @@ unestablished. This exact candidate is stopped. CPU8 and CPU9 remain closed.
 Re-rank the remaining Stage-27/current semantic groups by their earliest actual
 kernel consumers and select one attributable DT-only derivative. The ordered
 project action remains in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

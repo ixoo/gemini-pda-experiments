@@ -33,7 +33,7 @@ hardware equivalence remain pending separate gates.
 
 ## Offline candidate record
 
-The review artifact is [`0543-watchdog-mtk-minimal-MT6797-restart.patch`](../../patches/v7.1.3/0543-watchdog-mtk-minimal-MT6797-restart.patch).
+The review artifact is [`0543-watchdog-mtk-minimal-MT6797-restart.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0543-watchdog-mtk-minimal-MT6797-restart.patch).
 Its experiment series is [`series-mt6797-toprgu-minimal-restart`](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/patches/series-mt6797-toprgu-minimal-restart),
 the profile proposal is [`proposal.json`](proposal.json), and the only new
 configuration is the local-version fragment

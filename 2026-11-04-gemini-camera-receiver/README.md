@@ -33,14 +33,14 @@ This proves a link. It needs no DMA and produces no image: the data stops at the
 ## Design
 
 `mt6797-seninf` gains the receiver for the second interface
-([0555](../../patches/proposals/0555-media-mediatek-mt6797-seninf-add-the-CSI-2-receiver.patch)): analog
+([0555](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0555-media-mediatek-mt6797-seninf-add-the-CSI-2-receiver.patch)): analog
 block at `0x10217400` and `+0x200`, NCSI2 at `+0x1700`, calibration at `+0x1838`, mux at `+0x1d00`. It binds
 the sensor through the graph, which also creates the sensor's sub-device node. The graph needs a new DTB
-([0554](../../patches/proposals/0554-arm64-dts-mediatek-mt6797-describe-the-sensor-interf.patch)), so this
+([0554](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0554-arm64-dts-mediatek-mt6797-describe-the-sensor-interf.patch)), so this
 takes one boot.
 
 With no capture node to start a stream, a debugfs file does it and reads the status
-([0556](../../patches/proposals/0556-media-mediatek-mt6797-seninf-DIAGNOSTIC-debugfs-to-s.patch)), to be dropped
+([0556](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0556-media-mediatek-mt6797-seninf-DIAGNOSTIC-debugfs-to-s.patch)), to be dropped
 later.
 
 Choices that may need revisiting, each adjustable with no build except the first:
@@ -130,7 +130,7 @@ Image `b7b2cbbe`, package `490eea01`, commit `a2462905`, boot `5e582d21`, one ru
 The owner approved the write, the boot and the DMA. Before the run the custodian unmounted the data partitions
 and set the eMMC read-only, as a precaution against corruption, and treats this boot as suspect.
 
-[`0558`](../../patches/proposals/0558-media-mediatek-mt6797-seninf-DIAGNOSTIC-capture-one-.patch) ran the first CAMSV into a
+[`0558`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0558-media-mediatek-mt6797-seninf-DIAGNOSTIC-capture-one-.patch) ran the first CAMSV into a
 coherent buffer at `0xfeb00000`, with `larb2` in its reset state and no M4U.
 
 Observed: the capture returned 0 with no fault. All 6298560 bytes kept their fill value, and no guard byte
@@ -143,7 +143,7 @@ Whether the sensor's data reached the first CAMSV at all was not logged.
 ## C2: through frame buffer control
 
 Module `5fe9b698`, fresh boot `89e2dfe5`, one run, as reported by the custodian. The owner approved it, and the eMMC was
-set read-only first. [`0559`](../../patches/proposals/0559-media-mediatek-mt6797-seninf-DIAGNOSTIC-capture-thro.patch)
+set read-only first. [`0559`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0559-media-mediatek-mt6797-seninf-DIAGNOSTIC-capture-thro.patch)
 added frame buffer control with one buffer.
 
 Observed, with register names from the vendor kernel:
@@ -161,7 +161,7 @@ run before they load, which is what C3 tests. Writes elsewhere are not ruled out
 ## C3: continuous
 
 Module `14ebc561`, script `ac9d99a1`, fresh boot `4d00c1ce`, one run, as reported by the custodian. The owner approved it,
-and the eMMC was set read-only first. [`0560`](../../patches/proposals/0560-media-mediatek-mt6797-seninf-DIAGNOSTIC-capture-with.patch)
+and the eMMC was set read-only first. [`0560`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0560-media-mediatek-mt6797-seninf-DIAGNOSTIC-capture-with.patch)
 ran the generator continuously for about 264 ms.
 
 Observed:
@@ -188,7 +188,7 @@ the layout comes from the CAM block, and nothing read the rest of memory.
 
 ## C4: queue mode and larb2
 
-[`0561`](../../patches/proposals/0561-media-mediatek-mt6797-seninf-DIAGNOSTIC-queue-mode-a.patch) sets `CTL1` the way the
+[`0561`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0561-media-mediatek-mt6797-seninf-DIAGNOSTIC-queue-mode-a.patch) sets `CTL1` the way the
 vendor library does. This should make the DMA write for the first time, so it first reads larb2 and refuses to start
 CAMSV if `0x380-0x3fc` or `0xf00-0xffc` is non-zero, the check the display path made on larb0 and larb5.
 
@@ -215,14 +215,14 @@ fault" reports for C1 to C4 checked straight after the capture, before any blank
 The C1 and C2 boots were powered off before a blank, so they neither show it nor clear it.
 
 Inference, from the code rather than a read of the gate: my capture path caused this.
-[`0558`](../../patches/proposals/0558-media-mediatek-mt6797-seninf-DIAGNOSTIC-capture-one-.patch) enabled and disabled
+[`0558`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0558-media-mediatek-mt6797-seninf-DIAGNOSTIC-capture-one-.patch) enabled and disabled
 `CLK_MM_SMI_COMMON`, bit 0 of the MMSYS gate at `0x14000100`. The station has no SMI driver, so nothing counts that
 clock while the display relies on the gate the loader left open. The count went from 1 to 0 and closed it.
 
 Other clocks on this path: `cam_*` gates are in CAMSYS, in the ISP domain, so the display does not use them. `mm_sel`, the
 parent of most of them, is a plain mux with no gate, and `camtg_sel`'s gate belongs to the sensor clock.
 
-[`0563`](../../patches/proposals/0563-media-mediatek-mt6797-seninf-DIAGNOSTIC-leave-the-sh.patch) stops touching the clock,
+[`0563`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0563-media-mediatek-mt6797-seninf-DIAGNOSTIC-leave-the-sh.patch) stops touching the clock,
 reads the gate, and refuses to capture if it is closed. Holding the clock from here instead would close the gate at
 unload. A real driver needs a proper owner for this clock.
 
@@ -230,9 +230,9 @@ unload. A real driver needs a proper owner for this clock.
 
 Module `edd4aa70`, scripts `ca621f8a` then `2b1d42b8`, fresh boot `be93adeb`, one run each, as reported by the custodian.
 The owner approved each step and checked the screen after the first. The eMMC was read-only throughout.
-[`0562`](../../patches/proposals/0562-media-mediatek-mt6797-seninf-DIAGNOSTIC-bypass-M4U-o.patch) clears bit 6 of `0xfc0`,
+[`0562`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0562-media-mediatek-mt6797-seninf-DIAGNOSTIC-bypass-M4U-o.patch) clears bit 6 of `0xfc0`,
 port 6 being `M4U_PORT_CAM_SV0` in the mainline port header, and leaves the other ports alone.
-[`0563`](../../patches/proposals/0563-media-mediatek-mt6797-seninf-DIAGNOSTIC-leave-the-sh.patch) leaves the shared gate
+[`0563`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0563-media-mediatek-mt6797-seninf-DIAGNOSTIC-leave-the-sh.patch) leaves the shared gate
 alone.
 
 Observed:
@@ -260,7 +260,7 @@ elsewhere are not ruled out by this, and the display check is the only evidence 
 ## D1 and D2: the camera on the panel
 
 Module `3e157761`, boot `6a422120`, fresh, no image write, as reported by the custodian. The owner approved each step, and
-the eMMC stayed read-only. [`0564`](../../patches/proposals/0564-media-mediatek-mt6797-seninf-DIAGNOSTIC-a-rough-pict.patch)
+the eMMC stayed read-only. [`0564`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0564-media-mediatek-mt6797-seninf-DIAGNOSTIC-a-rough-pict.patch)
 builds a panel-sized picture from each frame, and a script copies it to the framebuffer: one RGB pixel per Bayer cell, black
 level off, a square-root curve, no colour balance or shading correction, and no auto exposure.
 
@@ -284,21 +284,21 @@ Limits of this result:
 
 ## N1 and N2: the capture node
 
-- [`0568`](../../patches/proposals/0568-media-mediatek-mt6797-seninf-add-a-capture-node.patch) replaces the debugfs capture with
+- [`0568`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0568-media-mediatek-mt6797-seninf-add-a-capture-node.patch) replaces the debugfs capture with
   a video node and a media graph from sensor to receiver to CAMSV0. It uses vb2-dma-contig and keeps one buffer in frame
   buffer control at a time, because whether the hardware holds more than one address has not been tested. The interrupt
   completes a buffer when the write count moves.
-- [`0566`](../../patches/proposals/0566-media-v4l-add-the-MediaTek-packed-10-bit-Bayer-forma.patch) adds a local format code for
+- [`0566`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0566-media-v4l-add-the-MediaTek-packed-10-bit-Bayer-forma.patch) adds a local format code for
   this packing, which is not the MIPI one. The vendor library sets no unpacked mode. The fourcc is not settled upstream, and
   libcamera support for it has not been checked.
-- [`0565`](../../patches/proposals/0565-clk-mediatek-mt6797-mm-keep-the-SMI-common-gate-open.patch) marks the SMI common gate
+- [`0565`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0565-clk-mediatek-mt6797-mm-keep-the-SMI-common-gate-open.patch) marks the SMI common gate
   critical, so a camera consumer can no longer close it behind the display. An SMI driver should own it instead.
-- [`0569`](../../patches/proposals/0569-media-i2c-hi556-add-red-and-blue-balance-controls.patch) adds standard red and blue
+- [`0569`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0569-media-i2c-hi556-add-red-and-blue-balance-controls.patch) adds standard red and blue
   balance controls on the sensor's separate gains, for the owner's request that userspace can control colour.
-- [`0570`](../../patches/proposals/0570-media-i2c-hi556-write-the-analogue-gain-to-its-own-r.patch) writes the analogue gain at
+- [`0570`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0570-media-i2c-hi556-write-the-analogue-gain-to-its-own-r.patch) writes the analogue gain at
   `0x0076`. From the source, not yet observed: upstream's 16-bit write at `0x0077` puts the value in the Gr gain's high
   byte, so analogue gain never applies. The vendor driver for this register map uses `0x0076`.
-- [`0567`](../../patches/proposals/0567-arm64-dts-mediatek-mt6797-give-the-sensor-interface-.patch) adds SPI 252 and larb2's
+- [`0567`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0567-arm64-dts-mediatek-mt6797-give-the-sensor-interface-.patch) adds SPI 252 and larb2's
   window to the sensor interface node. CAMSV0 still bypasses M4U.
 
 [`cam-view.c`](cam-view.c) streams from the node, checks colour bars line by line, and shows a rough picture on the panel.
@@ -342,9 +342,9 @@ ruled out.
 
 ## N4: the flip
 
-[`0574`](../../patches/proposals/0574-media-i2c-hi556-add-a-horizontal-flip-control.patch) adds `V4L2_CID_HFLIP`, writing
-`0x000e`. [`0575`](../../patches/proposals/0575-media-mediatek-mt6797-seninf-take-the-sensor-s-flipp.patch) carries the flipped
-order through the receiver and node. [`0576`](../../patches/proposals/0576-media-i2c-hi556-LOCAL-mirror-the-front-camera-by-def.patch)
+[`0574`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0574-media-i2c-hi556-add-a-horizontal-flip-control.patch) adds `V4L2_CID_HFLIP`, writing
+`0x000e`. [`0575`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0575-media-mediatek-mt6797-seninf-take-the-sensor-s-flipp.patch) carries the flipped
+order through the receiver and node. [`0576`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0576-media-i2c-hi556-LOCAL-mirror-the-front-camera-by-def.patch)
 is local: the owner chose mirrored by default and changeable from userspace, while the upstream-bound control defaults off.
 
 Modules from `a203831e`, boot `a41d3aa7`, image `c894320e` with no write, script `f35f7535`, one run, as reported by the

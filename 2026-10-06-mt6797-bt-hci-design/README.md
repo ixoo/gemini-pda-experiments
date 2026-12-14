@@ -82,14 +82,14 @@ The coordinator approved the design for offline implementation with no
 device test. Four experiment-only patches form the
 `mt6797-a53-bt-hci-compile` profile, which is the Phase A series plus:
 
-- [0116](../../patches/proposals/0116-soc-mediatek-add-a-persistent-MT6797-full-STP-link-engine.patch),
+- [0116](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0116-soc-mediatek-add-a-persistent-MT6797-full-STP-link-engine.patch),
   the pure link engine `mt6797-stp-engine.h`;
-- [0117](../../patches/proposals/0117-dt-bindings-soc-mediatek-mt6797-consys-add-the-Bluetooth-HCI-flag.patch),
+- [0117](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0117-dt-bindings-soc-mediatek-mt6797-consys-add-the-Bluetooth-HCI-flag.patch),
   the `mediatek,bt-hci` flag, which requires negotiation and the Bluetooth
   supply and excludes the one-shot Bluetooth and common-init flags;
-- [0118](../../patches/proposals/0118-soc-mediatek-run-a-persistent-MT6797-STP-link-for-Bluetooth.patch),
+- [0118](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0118-soc-mediatek-run-a-persistent-MT6797-STP-link-for-Bluetooth.patch),
   the CONSYS glue and the exported attach, detach and send calls;
-- [0119](../../patches/proposals/0119-Bluetooth-add-an-experimental-MT6797-CONSYS-HCI-driver.patch),
+- [0119](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0119-Bluetooth-add-an-experimental-MT6797-CONSYS-HCI-driver.patch),
   the `btmt6797` HCI driver.
 
 The release is `7.1.3-gemini-a53-bt-hci`.

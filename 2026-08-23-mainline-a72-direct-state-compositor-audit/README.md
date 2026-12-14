@@ -153,5 +153,5 @@ or request CPU8/CPU9.
 ## Follow-up
 
 The authoritative execution order remains in
-[Roadmap Gate 7](../../docs/ROADMAP.md#7-bring-up-cpu8). This experiment owns
+[Roadmap Gate 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8). This experiment owns
 only the exact source/lock decision and its rejected alternatives.

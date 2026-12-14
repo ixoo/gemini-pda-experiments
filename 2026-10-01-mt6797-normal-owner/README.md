@@ -9,7 +9,7 @@ sequence bitmap survived, but a later command could not safely continue the
 same normal ledger. The [source-bounded selected initialization](../2026-09-05-mt6797-wifi-contract/NORMAL_COMMAND.md)
 needs up to 21 pages including capability.
 
-[Patch 0058](../../patches/proposals/0058-wifi-mediatek-retain-normal-command-state.patch)
+[Patch 0058](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0058-wifi-mediatek-retain-normal-command-state.patch)
 moves that existing transaction into the serialized HIF object. Capability
 admission still starts once with the selected 26-page normal quota, distinct
 from INIT TC4. A valid reply leaves `CAP_RECEIVED`, 25 free pages and the

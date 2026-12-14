@@ -77,7 +77,7 @@ The [source comparison receipt](results/native-build-selection-sources.json)
 pins twelve individually retrieved files from
 `gemian/the vendor's kernel@the vendor's kernel`.
 All six observation-site files above are byte-identical to the Planet inputs.
-This source already has a [Buildbox compile setup](../../docs/BUILDBOX.md#gemian-observer-compile-review-lane)
+This source already has a [Buildbox compile setup](https://github.com/ixoo/gemini-pda-linux/blob/main/docs/BUILDBOX.md#gemian-observer-compile-review-lane)
 with a pinned compiler and retained configuration. Its earlier A72 hook
 reconciliation does not attribute this Wi-Fi implementation to the installed
 binary, and its A72 observer patches are not selected for this work.

@@ -14,7 +14,7 @@ making the nearest generic driver emulate the vendor ABI is not.
 
 No new runtime power-management patch is proposed by this experiment. The
 series remains limited to the disabled-only thermal and DVFSP resources in
-[patch 46](../../../patches/v7.1.3/0046-arm64-dts-mediatek-mt6797-add-disabled-thermal-dvfsp-resources.patch).
+[patch 46](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0046-arm64-dts-mediatek-mt6797-add-disabled-thermal-dvfsp-resources.patch).
 
 ## Reproducible provenance
 

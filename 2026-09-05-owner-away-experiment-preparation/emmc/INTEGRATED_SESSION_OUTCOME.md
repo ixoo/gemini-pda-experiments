@@ -28,7 +28,7 @@ This attempt is closed without a storage measurement or support claim. Its
 consumed identity admission cannot be replayed. A future session requires a
 new reviewed admission and timely owner coordination; neither the later owner
 reply nor preserved terminal log renews the old logging window. The retained
-candidate is unchanged. Ordered work remains in [the roadmap](../../../docs/ROADMAP.md).
+candidate is unchanged. Ordered work remains in [the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 The coordinator reviewed all three sanitized receipts and independently ran
 the 47 existing session-step tests, including pre-exited logger preservation,

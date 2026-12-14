@@ -25,7 +25,7 @@ and [clock fixes sources](https://kernel.googlesource.com/pub/scm/linux/kernel/g
 `clk-fixes` is the proposed bug-fix target; maintainers choose integration.
 These refs are observations, not changes to the project's pinned kernel.
 
-The unchanged [patch](../../patches/upstream-4d7d9486/clock-ids/0001-clk-mediatek-size-MT6797-providers-for-one-based-IDs.patch),
+The unchanged [patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/clock-ids/0001-clk-mediatek-size-MT6797-providers-for-one-based-IDs.patch),
 SHA-256 `fceb581a0b5a1d8cdfa8a03b719aabf2eafe915ea2022485c897b9ef634fe594`,
 passes `git apply --check` against the selected clk-next files. Its applied
 sources pass all six cases in [test-allocation.py](test-allocation.py).

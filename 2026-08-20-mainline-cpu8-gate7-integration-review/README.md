@@ -162,5 +162,5 @@ remain unchanged.
 ## Follow-up
 
 The authoritative order and exit criteria are in
-[Roadmap Gate 7](../../docs/ROADMAP.md#7-bring-up-cpu8). This review does not
+[Roadmap Gate 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8). This review does not
 authorize a device candidate or physical execution.

@@ -29,7 +29,7 @@ close A41, create a boot candidate, or establish hardware support.
   `df9447fb8be9b03a643b00111dd25f6ce62be719`, tree
   `265ffcaf56d7ec453e0dd017f19a5373a13960ba`.
 - Planner format-patch:
-  [0150](../../patches/v7.1.3/0150-arm64-add-read-only-late-CPU-capability-planner.patch),
+  [0150](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0150-arm64-add-read-only-late-CPU-capability-planner.patch),
   commit `4c0300398ae77c99faca19bb6333868e1f70b299`, SHA-256
   `d9244d9f3815092b492608cd7882e471bd5026dc15f5ed4afe32ad94961dd427`.
 - Selected series:
@@ -157,7 +157,7 @@ without changing live kernel or device state.
 
 ## Follow-up
 
-[The roadmap](../../docs/ROADMAP.md) remains the sole owner of ordered project
+[The roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) remains the sole owner of ordered project
 work. The unresolved proof set is recorded in
 [the blocker inventory](results/blockers.tsv). This experiment does not
 authorize a build, deployment, boot, CPU_ON attempt, or device action.

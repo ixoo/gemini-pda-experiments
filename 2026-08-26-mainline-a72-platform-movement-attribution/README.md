@@ -70,7 +70,7 @@ is shut down. The next action is one owner-selected `boot2` start with the
 no-reboot USB collector already armed.
 
 The ordered continuation is owned only by
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md#7-bring-up-cpu8).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8).
 
 ## Current result
 

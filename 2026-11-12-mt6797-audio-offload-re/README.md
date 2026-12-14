@@ -50,7 +50,7 @@ offload path.
   `d086eab26f9dbfa824e8136336ac785aaf2ba6b8848b6633516d9d62945aec0e`. Only
   string-level observations are recorded; nothing is copied.
 - Mainline: Linux `7.1.3` as pinned in `kernel/manifest.json`.
-- LK: public MT6797 the vendor's LK, as the [LK record](../../docs/hardware/lk.md) cites.
+- LK: public MT6797 the vendor's LK, as the [LK record](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/lk.md) cites.
 - Tools: `git grep`, `strings`, a short Python header walk, all in the RE VM.
 
 ## Safety assessment
@@ -117,7 +117,7 @@ the two retained binaries, and a header walk of the SCP image (magic
   analogue path and the AFE clocks on (`mt_soc_pcm_routing.c` L1074-L1089).
 - The SCP wakes the AP with `MP3_NEEDDATA` when it wants more bitstream. SCP is
   wake source bit 10 of `SPM_WAKEUP_EVENT_MASK`
-  ([SPM sleep §7](../../docs/hardware/mt6797-spm-sleep.md#7-wake-sources)).
+  ([SPM sleep §7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-sleep.md#7-wake-sources)).
   At 128 kbit/s a full 4 MiB ring is about 4 minutes of music.
 - So the vendor's model is AP in **system suspend** while the SCP decodes into
   AFE SRAM and the AFE plays. Without offload, the best the vendor allows during
@@ -172,7 +172,7 @@ the two retained binaries, and a header walk of the SCP image (magic
   a different generation.
 - Measured on the station
   ([R1b and P6](../2026-11-06-gemini-power-management/README.md#r1b-result-2026-11-06),
-  [support row](../../docs/HARDWARE_SUPPORT.md)): awake and idle, blanked,
+  [support row](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md)): awake and idle, blanked,
   CPU0 only: 96 mA. All eight A53s online: 111 mA. The AUDIO domain with no
   stream: under 5 mA. s2idle: 73.3 mA. `mem` through the SPM program: about
   42 mA. No playback current has been measured.
@@ -250,8 +250,8 @@ Recommendation:
 
 ## Follow-up
 
-- Durable facts: [Gemini audio §offload](../../docs/hardware/gemini-audio.md#25-compressed-audio-offload)
-  and the audio row of the [vendor kernel ABI](../../docs/hardware/vendor-kernel-abi.md).
+- Durable facts: [Gemini audio §offload](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-audio.md#25-compressed-audio-offload)
+  and the audio row of the [vendor kernel ABI](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/vendor-kernel-abi.md).
 - **M1 (run 2026-11-12, see result below).**
   - Hypothesis: MP3 playback adds under 10 mA to the 96 mA awake floor, and a
     larger PipeWire quantum recovers little of it.

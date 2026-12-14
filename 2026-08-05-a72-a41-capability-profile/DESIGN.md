@@ -4,8 +4,8 @@
 
 `implementation_state=PARTIAL_FAIL_CLOSED` and `a41_complete=no` are normative
 for this experiment. Patches
-[0148](../../patches/v7.1.3/0148-arm64-add-a-fail-closed-late-CPU-profile-lifecycle.patch)
-and [0149](../../patches/v7.1.3/0149-arm64-mediatek-register-blocked-MT6797-A72-profile.patch)
+[0148](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0148-arm64-add-a-fail-closed-late-CPU-profile-lifecycle.patch)
+and [0149](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0149-arm64-mediatek-register-blocked-MT6797-A72-profile.patch)
 supply a generic lifecycle,
 attestation schema, and an isolated MT6797 registration/profile description.
 They do not supply the canonical arm64 capability inventory, a production
@@ -48,7 +48,7 @@ state, apply alternatives, or install vectors.
 
 ## Existing veto contract
 
-Patch [0092](../../patches/v7.1.3/0092-arm64-mediatek-gate-MT6797-A72-PSCI-boot.patch)
+Patch [0092](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0092-arm64-mediatek-gate-MT6797-A72-PSCI-boot.patch)
 remains earlier in the selected series. Its MT6797 CPU operation
 must continue to return `-EAGAIN` without calling the normal PSCI boot path, and
 its hotplug predicate must continue to return `false`. Patch `0149` may attach

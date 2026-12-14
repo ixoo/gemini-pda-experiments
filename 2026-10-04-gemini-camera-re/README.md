@@ -220,7 +220,7 @@ vendor code.
   `GPIO_SUPPORTED`, which holds only for `MAIN2_AVDD`/`MAIN2_DVDD`
   (lines 120–121, 457–497); the prior record's "rail GPIO73/GPIO254" belongs
   to a third socket this board does not populate. The local
-  [MT6351 regulator patch 0015](../../patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
+  [MT6351 regulator patch 0015](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
   already provides `VCAMA` (`0x0a12`), `VCAMD` (`0x0a40`), `VCAMIO`
   (`0x0a58`) and fixed 2.8 V `VLDO28`, so no new regulator work is needed.
 - **F10. The front camera's control pins are reset `GPIO33` and power-down
@@ -279,15 +279,15 @@ vendor code.
   [lines 32–36](https://github.com/gregkh/linux/blob/v7.1.3/drivers/clk/mediatek/Makefile#L32-L36));
   the prior record's statement that 7.1.3 "contains MT6797 camera clock data"
   was measured on the patched VM tree. The local
-  [patches 0021/0022](../../patches/v7.1.3/0022-clk-mediatek-add-MT6797-CAM-and-MJC-clocks.patch)
+  [patches 0021/0022](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0022-clk-mediatek-add-MT6797-CAM-and-MJC-clocks.patch)
   add `mediatek,mt6797-camsys` gates `CAMSV2/1/0`, `SENINF`, `CAMTG` (parent
   `camtg_sel`), `CAMSYS`, `LARB2`, and
-  [patch 0025](../../patches/v7.1.3/0025-arm64-dts-mediatek-mt6797-add-M4U-and-SMI.patch)
+  [patch 0025](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0025-arm64-dts-mediatek-mt6797-add-M4U-and-SMI.patch)
   adds `m4u@10205000`, `larb2@1a001000` and `larb6@15001000`, all
   `status = "disabled"`. Upstream `mtk_iommu.c`/`mtk-smi.c` have no
   `mt6797` compatible (nearest `mt6795`/`mt8167`,
   [`mtk_iommu.c` lines 1905–1907](https://github.com/gregkh/linux/blob/v7.1.3/drivers/iommu/mtk_iommu.c#L1905-L1907)),
-  so the local [patch 0023](../../patches/v7.1.3/0023-dt-bindings-iommu-mediatek-add-MT6797-M4U-and-SMI.patch)
+  so the local [patch 0023](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0023-dt-bindings-iommu-mediatek-add-MT6797-M4U-and-SMI.patch)
   bindings carry that. `configs/gemini.fragment` already sets
   `CONFIG_COMMON_CLK_MT6797_CAMSYS`, `CONFIG_MTK_IOMMU`, `CONFIG_MTK_SMI`
   (lines 18, 21–22).
@@ -381,11 +381,11 @@ vendor code.
 ### This repository today
 
 - **F18. The Gemini DT enables no camera consumer and no I2C3.** The
-  [Gemini board patch 0020](../../patches/v7.1.3/0020-arm64-dts-mediatek-add-Planet-Gemini-PDA.patch)
+  [Gemini board patch 0020](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0020-arm64-dts-mediatek-add-Planet-Gemini-PDA.patch)
   enables `uart0` and `mmc0`; later patches enable `i2c0`, `i2c1` and `i2c6`
   for other devices, none `i2c2` or `i2c3`. `larb2`, `larb6` and `m4u` are
   disabled (F12). The support matrix row is `unknown` / `missing` /
-  `required-nonfree` ([`HARDWARE_SUPPORT.md` line 80](../../docs/HARDWARE_SUPPORT.md)),
+  `required-nonfree` ([`HARDWARE_SUPPORT.md` line 80](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md)),
   and this record changes none of that.
 
 ## Part 2: hypotheses, ranked by value per device minute

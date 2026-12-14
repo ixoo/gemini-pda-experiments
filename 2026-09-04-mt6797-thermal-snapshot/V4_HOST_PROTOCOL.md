@@ -68,7 +68,7 @@ observation, storage access and reboot counts remain zero.
 [install-v4-boot2.sh](scripts/install-v4-boot2.sh) pins the established base
 installer and adapts candidate identities and experiment attribution. The
 [guard derivation](scripts/v4_installer_guard.py) additionally embeds the exact
-library from the shared [block identity guard](../../scripts/boot2-device-guard.sh),
+library from the shared [block identity guard](https://github.com/ixoo/gemini-pda-mainline/blob/main/scripts/boot2-device-guard.sh),
 after validating its complete SHA-256. It replaces the historical root-source
 string check with verified mountinfo, sysfs and block-node identities. The
 observed root and target device numbers are pinned across deployment stages;
@@ -145,7 +145,7 @@ suite must pass from a clean published revision before preparation. The prior
 candidate's shell pass alone is insufficient. No rebuild is required for this
 host-only work. No device operation is admitted by this integration, and all
 thermal-repeatability and wider power-management gates remain closed.
-Ordered work belongs to the [roadmap](../../docs/ROADMAP.md).
+Ordered work belongs to the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 The [host validation receipt](results/v4-guard-host-validation.json) binds these
 preliminary checks to exact sources; it explicitly leaves physical admission

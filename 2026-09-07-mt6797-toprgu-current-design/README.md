@@ -111,9 +111,9 @@ named Gemini. They do not prove a current minimal derivative, priority-130
 equivalence, bit-4 necessity or behavior on other MT6797 firmware.
 
 The historical implementation inputs remain immutable evidence:
-[0081 mode policy](../../patches/v7.1.3/0081-watchdog-mtk-set-MT6797-auto-restart-mode.patch),
-[0087 restart priority](../../patches/v7.1.3/0087-watchdog-mtk-prioritize-MT6797-TOPRGU-restart.patch)
-and [0090 reset export](../../patches/v7.1.3/0090-watchdog-mtk-expose-MT6797-TOPRGU-resets.patch).
+[0081 mode policy](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0081-watchdog-mtk-set-MT6797-auto-restart-mode.patch),
+[0087 restart priority](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0087-watchdog-mtk-prioritize-MT6797-TOPRGU-restart.patch)
+and [0090 reset export](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0090-watchdog-mtk-expose-MT6797-TOPRGU-resets.patch).
 None is selected as a modern outgoing patch by this review.
 
 The next discriminating evidence is a primary firmware contract showing bit-4

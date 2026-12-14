@@ -42,9 +42,9 @@ duplicate this one and leave nowhere for later current control or charger status
 
 ## The change
 
-- [0517](../../patches/proposals/0517-dt-bindings-power-supply-bq25890-describe-firmware-c.patch):
+- [0517](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0517-dt-bindings-power-supply-bq25890-describe-firmware-c.patch):
   the binding.
-- [0518](../../patches/proposals/0518-power-supply-bq25890-add-a-mode-that-leaves-the-chip.patch),
+- [0518](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0518-power-supply-bq25890-add-a-mode-that-leaves-the-chip.patch),
   `linux,no-chip-config`:
   - Only `CHG_CONFIG` and `WD_RST` reach the chip, enforced in
     `bq25890_field_write()`, which all the driver's writes go through.
@@ -58,9 +58,9 @@ duplicate this one and leave nowhere for later current control or charger status
     giving up logs at critical level. This came from an independent review of the
     patches. `-EPROBE_DEFER` doesn't do this job, because deferral only runs again
     when another driver happens to bind.
-- [0519](../../patches/proposals/0519-power-supply-bq25890-stop-charging-by-the-battery-s-.patch),
+- [0519](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0519-power-supply-bq25890-stop-charging-by-the-battery-s-.patch),
   `linux,guard-battery`: a 10 s work item with `charge-guard`'s decisions.
-- [0520](../../patches/proposals/0520-arm64-dts-mediatek-gemini-station-guard-charging-fro.patch):
+- [0520](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0520-arm64-dts-mediatek-gemini-station-guard-charging-fro.patch):
   the board node and the battery's limits.
 - Fragment: `CHARGER_BQ25890=y`, and `THERMAL_EMULATION=y` for testing. It stays for
   now: the [GPU test's `COOL` mode](../2026-11-02-mali-t880-first-job/gpu-test.sh)
@@ -410,7 +410,7 @@ above 429496 wraps. Reads differ because ADC noise crosses the edge of a wrappin
 - **Capacity:** a low reading can select another OCV table, as at 19.21-19.99 °C, where it
   picks the 0 °C table. That can move the capacity limit a little. It isn't a safety stop.
 
-**The fix:** [0526](../../patches/proposals/0526-thermal-generic-adc-do-not-overflow-the-table-interp.patch)
+**The fix:** [0526](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0526-thermal-generic-adc-do-not-overflow-the-table-interp.patch)
 uses a 64-bit product. Compiled at `W=1` in the VM; the arithmetic was checked offline over
 all 4096 codes, where only the codes above differ. It could go upstream.
 
@@ -591,7 +591,7 @@ then asked for it.
   local session and refused for an inactive one.
 
 **The kernel side,**
-[0695](../../patches/proposals/0695-power-supply-bq25890-offer-the-guard-s-thresholds-on-.patch):
+[0695](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0695-power-supply-bq25890-offer-the-guard-s-thresholds-on-.patch):
 - While the guard runs, it adds the two thresholds to the `battery` supply as a power supply
   extension. They're backed by the charger's own values, so both places always agree.
 - The start becomes writable, from 0 to below the end. Writing an end still sets the start 5
@@ -651,7 +651,7 @@ nothing happen.
 
 **Input limit on a wall charger:** earlier boots read REG00 `0x48`, 500 mA, with both the
 computer and the owner's fast charger classified as a computer port
-([charging notes](../../docs/hardware/gemini-charging.md#2-boot-chain)). A wall charger would
+([charging notes](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-charging.md#2-boot-chain)). A wall charger would
 probably be held at 500 mA too. Raising it means the driver writing REG00, a charger write
 beyond `CHG_CONFIG` that needs the owner's decision, plus a way to know the charger can supply
 more. The candidates are the MT6351's own charger detection and the Type-C port. A read-only
@@ -663,7 +663,7 @@ limit in force).
 battery's `current_now` read −1091, about 1 mA, while it was running on the battery with the
 screen lit. The gauge reported anything within 20 mA as not charging, from the current alone.
 That logic is the gauge's, not the guard's or 0695's.
-[0708](../../patches/proposals/0708-power-supply-mt6351-fuel-gauge-report-discharging-wi.patch)
+[0708](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0708-power-supply-mt6351-fuel-gauge-report-discharging-wi.patch)
 reports discharging within that band unless some supply is online. A battery held at the limit
 on the charger still reads not charging. Compiled at `W=1`, `checkpatch --strict` clean, and
 applies in both series. Not on a device.
@@ -744,9 +744,9 @@ therefore misread a wall charger plugged in after a computer.
   step with its own approval.
 
 **Implemented, with the owner's approval of the change and the caps:**
-- [0717](../../patches/proposals/0717-power-supply-add-MT6351-BC1.1-USB-charger-type-detec.patch):
+- [0717](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0717-power-supply-add-MT6351-BC1.1-USB-charger-type-detec.patch):
   a module that runs the vendor's BC1.1 steps at each plug and reports `mt6351-usb`'s `usb_type`.
-- [0718](../../patches/proposals/0718-power-supply-bq25890-raise-the-currents-on-a-dedicat.patch):
+- [0718](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0718-power-supply-bq25890-raise-the-currents-on-a-dedicat.patch):
   the guard sets 1.5 A input and 1.024 A charge on a dedicated or Apple charger, as the owner
   approved, rewriting both each pass with the watchdog fed. It returns to 500 mA from 45 °C on the
   battery until it's under 43 °C, or when the charger goes. A host, a charging host and a
@@ -756,8 +756,8 @@ therefore misread a wall charger plugged in after a computer.
   otherwise". So non-standard chargers stay at 500 mA, as 4aef2e99 has it. d037922f had briefly
   given them the caps without approval. A 1.5 A or 3 A Rp advertisement from the FUSB301 would be a
   charger known to support it, which is future work that needs the FUSB301's board nodes.
-- [0719](../../patches/proposals/0719-dt-bindings-power-supply-bq25890-name-a-USB-type-sup.patch) and
-  [0720](../../patches/proposals/0720-arm64-dts-mediatek-gemini-station-raise-the-charge-c.patch):
+- [0719](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0719-dt-bindings-power-supply-bq25890-name-a-USB-type-sup.patch) and
+  [0720](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0720-arm64-dts-mediatek-gemini-station-raise-the-charge-c.patch):
   name the supply to the guard with `linux,guard-usb-detect`.
 
 All four are clean at `W=1`, and the binding and station DTB pass their schema checks. They apply
@@ -828,14 +828,14 @@ the bootloader's 4.352 V until the chip's watchdog first expired, then the chip'
 **The owner chose B, Gemian's 4.34 V**, from: always 4.208 V; the vendor's voltages by
 temperature; or leave it.
 
-- [0722](../../patches/proposals/0722-power-supply-bq25890-set-the-charge-voltage-by-the-b.patch):
+- [0722](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0722-power-supply-bq25890-set-the-charge-voltage-by-the-b.patch):
   with `linux,guard-charge-voltage-by-temperature`, the guard writes REG06 `VREG` each pass when it
   differs: 4.34 V (4.336 V in the chip's steps) from 10 °C to under 45 °C, and 4.24 V outside,
   with 2 °C of hysteresis back in. It feeds the watchdog every pass while this is on.
 - Below 0 °C charging is already stopped by the cold stop, so 4.04 V isn't needed. REG06 joins
   the guard's writes.
-- [0723](../../patches/proposals/0723-dt-bindings-power-supply-bq25890-describe-the-guard-.patch) and
-  [0724](../../patches/proposals/0724-arm64-dts-mediatek-gemini-station-charge-voltage-by-.patch): the binding and the station property.
+- [0723](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0723-dt-bindings-power-supply-bq25890-describe-the-guard-.patch) and
+  [0724](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0724-arm64-dts-mediatek-gemini-station-charge-voltage-by-.patch): the binding and the station property.
 
 Tested: `W=1` and `checkpatch --strict` clean. The binding, as the series builds it, passes its
 schema check, and the station DTB carries the property. Everything applies in both series and gives
@@ -882,7 +882,7 @@ this, the charger-type caps and the battery's 45 °C rule. It writes only REG00 
 guard already writes.
 
 **Step 1, the sensor only:**
-[0739](../../patches/proposals/0739-arm64-dts-mediatek-gemini-station-read-the-board-temp.patch) enables the SoC AUXADC
+[0739](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0739-arm64-dts-mediatek-gemini-station-read-the-board-temp.patch) enables the SoC AUXADC
 (`CONFIG_MEDIATEK_MT6577_AUXADC=y`) and reads `AUX_IN0` as `board-thermal`, with no trips.
 - **Sensor:** a 100 kΩ NTC behind a 390 kΩ pull-up to 1.8 V, read in mV as `raw × 1500 / 4096`.
 - **Table:** the vendor's NTC table 6 converted to that divider.
@@ -908,9 +908,9 @@ limiter acts: high means it cuts early, the safe side, and low means it cuts lat
 without it. Full CPU load alone brought the board near 47 °C in 4 minutes.
 
 **Step 2:**
-- [0741](../../patches/proposals/0741-power-supply-bq25890-step-the-charge-currents-down-w.patch): the guard steps the raised currents by the board
+- [0741](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0741-power-supply-bq25890-step-the-charge-currents-down-w.patch): the guard steps the raised currents by the board
   temperature, with the owner's values.
-- [0742](../../patches/proposals/0742-dt-bindings-power-supply-bq25890-name-the-board-s-th.patch) and [0743](../../patches/proposals/0743-arm64-dts-mediatek-gemini-station-limit-charging-by-.patch):
+- [0742](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0742-dt-bindings-power-supply-bq25890-name-the-board-s-th.patch) and [0743](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0743-arm64-dts-mediatek-gemini-station-limit-charging-by-.patch):
   `linux,guard-board-zone = "board-thermal"`.
 
 Tested: clean at `W=1` and `checkpatch --strict`, and the binding passes its schema check. The

@@ -195,7 +195,7 @@ removal, kernel build, deployment, or device action is authorized.
 ## Follow-up
 
 Continue only through the ordered Gate 4 action in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md). Keep the existing A72 CPU-disable
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). Keep the existing A72 CPU-disable
 veto until the independent Linux/private membership, notifier,
 policy/suspend, secure-timeout, observer, SRAM/DCM, and provider gaps change
 the contract with separately reviewed evidence.

@@ -11,7 +11,7 @@ Its [receive-event analysis](../2026-10-02-mt6797-scan-pool-sample/results/recei
 identifies ordinary-RAM copies of raw pending and enable masks before the
 selected bit-3 native receive dispatch. Those copies may be stale.
 
-[Proposal 0085](../../patches/proposals/0085-wifi-mediatek-sample-scan-receive-events.patch)
+[Proposal 0085](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0085-wifi-mediatek-sample-scan-receive-events.patch)
 retargets proposal 0084's default-off sampler to pending at `0xf007e28c` and
 enable at `0xf007e2a0`. It preserves the four-query, one-outstanding-request,
 100 ms response deadlines and existing scan retirement. No additional query,

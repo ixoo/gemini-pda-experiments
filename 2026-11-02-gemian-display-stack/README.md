@@ -130,12 +130,12 @@ limited to buffers, fences and GED performance hints.
 `confirmed` for the source-level stack and the panel/backlight contract on the
 pinned Gemian revisions; `unresolved` for physical panel identity, the exact
 rotation stage, refresh rate and vendor HWC composition policy. The durable
-facts are in [Gemini display and panel path](../../docs/hardware/display-panel.md).
+facts are in [Gemini display and panel path](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/display-panel.md).
 No mainline runtime result is claimed.
 
 ## Follow-up
 
-- Durable document: [Gemini display and panel path](../../docs/hardware/display-panel.md).
+- Durable document: [Gemini display and panel path](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/display-panel.md).
 - Existing work linked from that document: panel recovery, MMSYS routing, DRM
   component recovery, input/backlight, display H2.
 - Next discriminating hardware observation, in priority order: controlled DSI

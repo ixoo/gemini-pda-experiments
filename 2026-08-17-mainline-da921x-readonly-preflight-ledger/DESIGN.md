@@ -61,4 +61,4 @@ An exact pass can close only design blockers B3 (transfer attribution) and B4
 (live preflight). B1 (firmware-writer exclusion) and B2 (native two-byte write
 shape) remain blocking by construction. CPU8 and CPU9 remain offline. The
 authoritative ordered follow-up is owned by
-[Roadmap Gate 6](../../docs/ROADMAP.md#6-prove-one-bounded-writable-operation).
+[Roadmap Gate 6](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#6-prove-one-bounded-writable-operation).

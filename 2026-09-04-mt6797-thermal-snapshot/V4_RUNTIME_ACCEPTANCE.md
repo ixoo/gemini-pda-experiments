@@ -146,7 +146,7 @@ validated protocol and hypothesis before spending the owner's boot. Expected
 USB service remains separate from the previously absent visible console.
 
 No device operation, rebuild or candidate creation occurred while defining this
-contract. The ordered implementation remains in the [roadmap](../../docs/ROADMAP.md).
+contract. The ordered implementation remains in the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 
 ## Runtime profile and pending binding generation
@@ -175,7 +175,7 @@ exact patch is admitted and pushed. The old runtime profile remains unchanged.
 ## Binding generation and build admission
 
 Published tooling revision `f3641db2eb02c54a874714b37390f2aae227c043` generated
-[patch 0542](../../patches/v7.1.3/0542-arm64-bind-corrected-Gemini-thermal-V4-configuration.patch).
+[patch 0542](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0542-arm64-bind-corrected-Gemini-thermal-V4-configuration.patch).
 The [selector tests](results/v4-profile-selector-tests.txt) pass four branches,
 four source-mutation refusals and two profile-mutation checks. The
 [generation receipt](results/v4-profile-generation.txt) records identical-tree

@@ -88,4 +88,4 @@ returns. The final record must link every cycle and check the series-wide
 identity, checksum and budget invariants. This establishes repeatable A53
 serviceability under the admitted bounds. Persistent-root I/O, orderly PDA
 power-off from mainline, thermal protection, suspend and daily-driver readiness
-remain separate gates in the [roadmap](../../docs/ROADMAP.md#a53-development-system-release-gate).
+remain separate gates in the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#a53-development-system-release-gate).

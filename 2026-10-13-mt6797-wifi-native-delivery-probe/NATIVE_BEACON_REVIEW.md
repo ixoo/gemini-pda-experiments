@@ -1,6 +1,6 @@
 # Native beacon proposal — offline source review, not a runtime result
 
-[0188](../../patches/proposals/0188-wifi-mt6797-admit-intact-native-beacons-in-active-diagnostic.patch)
+[0188](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0188-wifi-mt6797-admit-intact-native-beacons-in-active-diagnostic.patch)
 SHA256 `f2d5c61673b278eb1c57dee731a18ea2258e9915896cfbe4fb9710f5b3a09ad1`.
 Reviewed proposal on the exact ND4 built driver, mac.c
 `47dbe9567a216aef6ae2703ee13204c49eb9594c1015c64f369e45598dd4c751`.

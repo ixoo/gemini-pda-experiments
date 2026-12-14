@@ -4,7 +4,7 @@ The [passive predecessor](../2026-09-29-mt6797-region19-mainline-observe/results
 found 267 nonzero bytes across 110 pages before CONN power. That count does
 not identify the bytes, a writer or whether WMT's first-343-KiB clear would
 discard a record. Arm64 `/dev/mem` read rejects the no-map reservation.
-[Patch 0047](../../patches/proposals/0047-soc-mediatek-export-passive-MT6797-region19.patch)
+[Patch 0047](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0047-soc-mediatek-export-passive-MT6797-region19.patch)
 therefore lets root read exactly the second 512 KiB of the validated boot
 reservation from the passive CONSYS owner. The sysfs file is read-only, and
 the DT still excludes all active CONN, EMI, firmware and radio probes.

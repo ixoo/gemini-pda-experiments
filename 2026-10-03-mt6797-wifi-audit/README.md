@@ -19,13 +19,13 @@ and what should the next work be? This review covers the Wi-Fi proposals
 0035–0085, their isolated profiles, the experiments from
 [2026-09-25](../2026-09-25-mt6797-consys-status/README.md) to the
 [unfinished event-mask checkpoint](../2026-10-02-mt6797-scan-event-sample/README.md),
-the [Wi-Fi contract](../../docs/hardware/mt6797-wifi.md) and issue #34. It is
+the [Wi-Fi contract](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-wifi.md) and issue #34. It is
 read-only analysis. It changes no profile, candidate or patch.
 
 ## What the mainline path does today
 
 Each step below is observed in at least one exact-candidate boot; the
-[Wi-Fi contract](../../docs/hardware/mt6797-wifi.md) links every receipt.
+[Wi-Fi contract](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-wifi.md) links every receipt.
 
 1. Passive CONSYS owner, reservation, VCN18/VCN28/VCN33-Wi-Fi handles,
    CONMCU reset and modern CONN domain binding.

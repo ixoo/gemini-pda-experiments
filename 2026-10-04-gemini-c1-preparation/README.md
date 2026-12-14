@@ -2,7 +2,7 @@
 
 Initial offline integration audit, 2026-10-04, followed by the selected key
 and RTC/lid compile integrations below. No boot candidate or device operation is admitted
-by this record. The [roadmap](../../docs/ROADMAP.md)
+by this record. The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md)
 owns priorities. The [source audit](results/source-audit.json) pins the selected
 prepared driver files and the proposed baseline inventory.
 
@@ -60,7 +60,7 @@ the relevant reviewed RTC alarm/error corrections. Audit the selected MFD IRQ
 error handling against the independent MFD topic before claiming alarm delivery.
 RTC access includes driver transactions; it is not a raw passive snapshot.
 
-The disabled [hall candidate](../../patches/v7.1.3/0074-arm64-dts-mediatek-gemini-add-disabled-hall-gpio-keys-candidate.patch)
+The disabled [hall candidate](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0074-arm64-dts-mediatek-gemini-add-disabled-hall-gpio-keys-candidate.patch)
 already describes GPIO66, active-low SW_LID and 64 ms debounce without a wake
 source. A C1 profile can enable this existing node and build KEYBOARD_GPIO in;
 keep event consumption separate from any userspace suspend-on-close policy.
@@ -296,7 +296,7 @@ their original inputs and gaps rather than overriding the updated priority.
 ## Observer, power key and lid (2026-10-05)
 
 Two experiment-only patches complete the C1 kernel side. Patch
-[0006](../../patches/v7.1.3/c1/0006-mfd-mt6397-log-a-bounded-MT6351-baseline-before-IRQ-setup.patch)
+[0006](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/c1/0006-mfd-mt6397-log-a-bounded-MT6351-baseline-before-IRQ-setup.patch)
 adds the default-off `MFD_MT6351_BASELINE_OBSERVER`. After MT6351 chip
 identification and before IRQ setup or child registration, it reads the ten
 audited words once. It logs index, name, address, transport result and value,
@@ -311,7 +311,7 @@ selector ownership in `BUCK_VCORE_CON0`. No status, interrupt or clear field
 is defined at either address. This is source evidence, not a measured read
 effect.
 
-Patch [0007](../../patches/v7.1.3/c1/0007-arm64-dts-mediatek-gemini-enable-C1-power-key-and-lid.patch)
+Patch [0007](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/c1/0007-arm64-dts-mediatek-gemini-enable-C1-power-key-and-lid.patch)
 adds the MT6351 key child with only the power key, one-key long-press mode and
 an eleven-second duration, and enables the existing hall node without a wake
 source. Both patches pass strict checkpatch with only the missing sign-off
@@ -400,10 +400,10 @@ Observations:
 - **Lid.** The vendor kernel's active state for GPIO66 is GPIO mode with a
   pull-up, per the [lid recovery record](../2026-07-12-hall-lid-switch-recovery/README.md#live-observations).
   Mainline MT6797 pinctrl had no pull maps, so the pad kept whatever the loader
-  left. Patch [0008](../../patches/v7.1.3/c1/0008-pinctrl-mediatek-mt6797-add-GPIO66-pull-and-input-fields.patch)
+  left. Patch [0008](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/c1/0008-pinctrl-mediatek-mt6797-add-GPIO66-pull-and-input-fields.patch)
   maps GPIO66's pull-up, pull-down and input-enable bits from the public
   vendor GPIO table. They are bit 13 of IOCFG_R at `0xe0`, `0xc0` and `0x10`.
-  Patch [0009](../../patches/v7.1.3/c1/0009-arm64-dts-mediatek-gemini-pull-up-the-lid-sensor-input.patch)
+  Patch [0009](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/c1/0009-arm64-dts-mediatek-gemini-pull-up-the-lid-sensor-input.patch)
   sets `bias-pull-up` and `input-enable` on the lid pins. A missing pull-up is
   the leading hypothesis, not a measured cause.
 

@@ -63,4 +63,4 @@ frames is 1 or 2.
   them offline before any further boot.
 - **Any step fails in preparation (zero TX).** A host-side bug; fix offline.
 - Unexpected heat, power or recovery behaviour: follow
-  [SAFETY.md](../../docs/SAFETY.md).
+  [SAFETY.md](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md).

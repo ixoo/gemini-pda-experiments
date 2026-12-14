@@ -114,7 +114,7 @@ and security/update behavior remain unresolved for every proprietary group.
 - [Camera package audit](../2026-07-13-camera-recovery/results/mainline-camera-current-77-package-20260714.txt)
 - [Camera recovery](../2026-07-13-camera-recovery/README.md)
 - [Firmware inventory](../2026-07-11-gemian-firmware-inventory/README.md)
-- [Firmware boundary](../../docs/hardware/firmware.md)
+- [Firmware boundary](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md)
 - [Current driver coverage](../2026-07-13-driver-coverage-audit/README.md)
 
 The current 77-patch reconciliation is recorded in

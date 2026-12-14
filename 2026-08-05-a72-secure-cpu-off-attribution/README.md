@@ -193,5 +193,5 @@ No CPU_OFF candidate, build, deployment, or device action is authorized.
 ## Follow-up
 
 Reconcile this evidence into the ordered Gate 4 work in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md). The existing CPU8/CPU9 CPU-disable
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). The existing CPU8/CPU9 CPU-disable
 veto remains in force until all independently owned contract gates pass.

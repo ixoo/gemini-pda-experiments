@@ -35,7 +35,7 @@ or admit CPU8 or CPU9.
 - Patch 0155 source commit:
   `bcfb60248633bec2cdb6ab70540d5807d305c4e7`, tree
   `b23bf9e6332c865ef15606a41f11e75262e06fbf`.
-- [Format-patch 0155](../../patches/v7.1.3/0155-arm64-separate-late-CPU-runtime-evidence-ownership.patch),
+- [Format-patch 0155](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0155-arm64-separate-late-CPU-runtime-evidence-ownership.patch),
   SHA-256
   `bc52553d645d9d33c77e6b31e630be2243b8cb3984729422fc0ef0a7d5d45928`.
   Its `From` header names exact source commit `bcfb6024…`. The patch uses the
@@ -100,7 +100,7 @@ or A41 evidence.
 - [Offline validation transcript](results/offline-validation-20260805.txt)
 - [Mutation transcript](results/mutation-validation-20260805.txt)
 - [Kernel static review](results/kernel-static-review-20260805.txt)
-- [Patch 0155](../../patches/v7.1.3/0155-arm64-separate-late-CPU-runtime-evidence-ownership.patch)
+- [Patch 0155](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0155-arm64-separate-late-CPU-runtime-evidence-ownership.patch)
 - [Selected series](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/patches/series-a72-reject-gate-a41-runtime-evidence-owner)
 - [Default-off profile fragment](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/configs/gemini-a72-a41-runtime-evidence-owner.fragment)
 - Parent fixture experiment:
@@ -209,6 +209,6 @@ that CPU8 or CPU9 can execute safely.
 
 ## Follow-up boundary
 
-[The roadmap](../../docs/ROADMAP.md) alone owns ordered next steps. This
+[The roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) alone owns ordered next steps. This
 experiment records ownership and future interfaces; it does not authorize a
 build, boot image, deployment, CPU_ON transaction, boot, or device action.

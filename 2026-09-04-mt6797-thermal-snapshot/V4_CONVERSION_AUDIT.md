@@ -92,4 +92,4 @@ decoder boundary cases and mutation checks remain necessary for a correction.
 No kernel build or boot is admitted by this audit alone. Any subsequent build
 must use the clean published revision and explicit Buildbox workflow. Thermal
 repeatability, protection, OPP, broader workload and default integration remain
-closed. Ordered implementation is owned by the [roadmap](../../docs/ROADMAP.md).
+closed. Ordered implementation is owned by the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

@@ -12,7 +12,7 @@ The driver requires one boot-allocated `memory-region` directly under
 DMA-pool treatment, no region callback, at least 1 MiB, a 1 MiB-aligned base
 and an addressable first MiB below 4 GiB. It compares the initialized
 reserved-memory descriptor to the consumer resource view and rejects overlap
-with other initialized reservations. The later [binding correction](../../patches/proposals/0021-soc-mediatek-bind-existing-no-map-CONSYS-reserve.patch)
+with other initialized reservations. The later [binding correction](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0021-soc-mediatek-bind-existing-no-map-CONSYS-reserve.patch)
 requires the first MiB to be covered by ARM64's existing busy, non-System-RAM
 boot resource. A duplicate manager refuses. The boot reservation already
 excludes ordinary competing resource requests; the owner's binding is
@@ -26,8 +26,8 @@ power ordering, EMI policy/visibility, retained failure state and a staged
 child before an effect-bearing Wi-Fi boot. The [v8 last-client trace](../2026-09-26-gemian-wifi-reference/results/trace-shared-off-v8-1.json)
 supports the vendor reference off/on branch but does not supply those grants.
 
-The initial two internal format patches are [the binding](../../patches/proposals/0017-dt-bindings-soc-add-MT6797-CONSYS-owner.patch)
-and [the owner](../../patches/proposals/0018-soc-mediatek-claim-MT6797-CONSYS-reserve.patch).
+The initial two internal format patches are [the binding](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0017-dt-bindings-soc-add-MT6797-CONSYS-owner.patch)
+and [the owner](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0018-soc-mediatek-claim-MT6797-CONSYS-reserve.patch).
 They were exported from a narrow synthetic snapshot of the prepared Linux
 7.1.3 Kconfig/Makefile inputs; their parent hashes are not upstream commits.
 The synthetic patch author is not a DCO sign-off or upstream submission.
@@ -48,8 +48,8 @@ byte. No device action was taken; this still is not a boot2 candidate.
 
 ## Four-byte shared remap claim
 
-The [binding update](../../patches/proposals/0019-dt-bindings-soc-require-MT6797-CONSYS-remap-word.patch)
-and [owner update](../../patches/proposals/0020-soc-mediatek-claim-MT6797-CONSYS-remap-word.patch)
+The [binding update](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0019-dt-bindings-soc-require-MT6797-CONSYS-remap-word.patch)
+and [owner update](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0020-soc-mediatek-claim-MT6797-CONSYS-remap-word.patch)
 require the actual TOPCKGEN remap word at `0x10001340` as one exact
 four-byte MMIO resource. The owner validates the boot reservation, then
 claims/maps the remap word; another Linux remap-resource claimant or a
@@ -74,7 +74,7 @@ child over allocated boot reservations before platform probe. The dynamic
 OF allocation uses `memblock_phys_alloc_range()` and marks this range no-map.
 `request_mem_region()` does not descend into a busy child, so the initial
 owner's additional first-MiB request would refuse its own valid reservation.
-The [correction](../../patches/proposals/0021-soc-mediatek-bind-existing-no-map-CONSYS-reserve.patch)
+The [correction](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0021-soc-mediatek-bind-existing-no-map-CONSYS-reserve.patch)
 checks that one busy non-System-RAM resource covers the verified first MiB
 and retains a single owner binding instead. It does not release or alter the
 boot reservation. The earlier compile receipts did not test this runtime
@@ -94,14 +94,14 @@ The first owner probe checked a static `reg` property and used
 `of_address_to_resource()` on its target. Gemini's boot-allocated reservation
 has `size`, `alignment` and `alloc-ranges`, but no `reg`; the first active
 binding would therefore refuse before reaching the resource-tree check. The
-[dynamic correction](../../patches/proposals/0023-soc-mediatek-resolve-dynamic-CONSYS-reservation.patch)
+[dynamic correction](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0023-soc-mediatek-resolve-dynamic-CONSYS-reservation.patch)
 requires that dynamic form and compares the initialized `reserved_mem` with
 `of_reserved_mem_region_to_resource()`. It retains the busy boot-resource
 check and refuses a static replacement. Earlier compile receipts do not
 validate this active probe path and are superseded for boot selection.
 
 The isolated `mt6797-a53-consys-owner-passive` profile adds [one DTS
-patch](../../patches/proposals/0022-arm64-dts-mediatek-bind-passive-Gemini-CONSYS-owner.patch)
+patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0022-arm64-dts-mediatek-bind-passive-Gemini-CONSYS-owner.patch)
 to the corrected owner series. It labels the existing dynamic no-map CONSYS
 reservation and gives the shared owner its exact four-byte remap resource.
 There is no power-domain attachment, child, remap read/write, rail vote,

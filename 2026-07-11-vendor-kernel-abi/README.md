@@ -109,7 +109,7 @@ display control planes rather than one.
   skeleton and omits almost every Gemini board-facing device.
 
 The durable interpretation and mainline gates are in
-[vendor kernel ABI and Linux 7.1.3 gaps](../../docs/hardware/vendor-kernel-abi.md).
+[vendor kernel ABI and Linux 7.1.3 gaps](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/vendor-kernel-abi.md).
 
 ## Limitations and next evidence
 

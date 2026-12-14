@@ -22,7 +22,7 @@ mainline needs?
 ## Vendor policy
 
 The durable source and firmware facts are in
-[MT6797 thermal management](../../docs/hardware/mt6797-thermal-management.md):
+[MT6797 thermal management](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-thermal-management.md):
 sensors, calibration, conversion, thresholds, firmware roles and the Android
 userspace policy. What matters for the station:
 - **Gemian's effective protection** (no Android thermal manager runs) is the
@@ -89,7 +89,7 @@ read, was not read.
 
 **The read:** after boot and before Wi-Fi starts, three reads with
 `busybox devmem` and no write. Bit 18 is the thermal request in each
-([register map](../../docs/hardware/mt6797-thermal-management.md#4-protection-thresholds-and-actions)):
+([register map](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-thermal-management.md#4-protection-thresholds-and-actions)):
 - `0x1000700c`: status, a thermal reset asserted;
 - `0x10007030`: request enable;
 - `0x10007034`: an IRQ instead of a reset.
@@ -109,7 +109,7 @@ read, was not read.
   - from the earlier series: 0517 (ordered start with a valid first sample
     from every bank), 0518 (its test), 0519 (the thermal reset in the
     DTSI), 0520, and 0541 (the V4 conversion fix);
-  - [0353](../../patches/proposals/0353-thermal-mediatek-build-the-MT6797-variant-without-th.patch):
+  - [0353](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0353-thermal-mediatek-build-the-MT6797-variant-without-th.patch):
     the driver links as a module without the DVFSP handoff;
   - it is built as the `auxadc_thermal` module and loaded first by the
     station's init.
@@ -118,7 +118,7 @@ read, was not read.
     and out-of-range values, so it serves as the gate as long as the reset
     clears TEMPMSR, which is not verified. The vendor's `0xda1` sentinel is
     not added.
-- **[0354](../../patches/proposals/0354-thermal-mediatek-arm-the-MT6797-hardware-thermal-res.patch),
+- **[0354](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0354-thermal-mediatek-arm-the-MT6797-hardware-thermal-res.patch),
   the 117 °C hardware reset:**
   - **When it arms:** only when the board names TOPRGU and a threshold, and
     only while every bank reads valid and at least 20 °C below it.
@@ -129,9 +129,9 @@ read, was not read.
     route goes back on as a reset.
   - **On unload:** it disarms, then unregisters the zone before the clocks
     stop.
-- **[0355](../../patches/proposals/0355-dt-bindings-thermal-mediatek-add-the-hardware-reset-.patch):**
+- **[0355](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0355-dt-bindings-thermal-mediatek-add-the-hardware-reset-.patch):**
   the binding for `mediatek,toprgu` and `mediatek,hw-reset-millicelsius`.
-- **[0356](../../patches/proposals/0356-arm64-dts-mediatek-add-the-Gemini-PDA-development-st.patch),
+- **[0356](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0356-arm64-dts-mediatek-add-the-Gemini-PDA-development-st.patch),
   the station board** (the wifi-service board plus):
   - one zone, polled every second;
   - a hot trip at 95 °C, which only notifies;
@@ -231,7 +231,7 @@ connected.
 ## Step 3 implementation for station 11 (2026-10-31, owner request)
 
 **The reading:**
-- [0357](../../patches/proposals/0357-dt-bindings-iio-adc-mt6359-auxadc-add-MT6351.patch)-[0360](../../patches/proposals/0360-arm64-dts-mediatek-mt6797-add-the-MT6351-AUXADC.patch)
+- [0357](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0357-dt-bindings-iio-adc-mt6359-auxadc-add-MT6351.patch)-[0360](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0360-arm64-dts-mediatek-mt6797-add-the-MT6351-AUXADC.patch)
   add the MT6351 to the upstream `mt6359-auxadc` IIO driver, with its
   binding, its MFD cell and the DT node.
 - **One channel,** the battery NTC:
@@ -243,7 +243,7 @@ connected.
   - channel 11, whose read switches the VBIF28 pad;
   - the modem's `RQST1` and the ring;
   - the clocks, which LK leaves on (the
-    [PMIC ADC doc](../../docs/hardware/mt6351-pmic-adc.md#32-adc-clock)
+    [PMIC ADC doc](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6351-pmic-adc.md#32-adc-clock)
     has the reads).
 - **Wiring:**
   - the station loads the driver as `mt6359-auxadc` after the thermal
@@ -431,7 +431,7 @@ is doing:
    - an `rmmod` can no longer disarm it;
    - init only records the zones.
 2. **A kernel battery zone,**
-   [0361](../../patches/proposals/0361-arm64-dts-mediatek-gemini-station-add-a-battery-temp.patch):
+   [0361](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0361-arm64-dts-mediatek-gemini-station-add-a-battery-temp.patch):
    - the upstream `generic-adc-thermal` driver on the BATON channel, with
      the vendor table converted to the IIO processed value (raw × 3600,
      the node voltage in mV × 4096);
@@ -492,7 +492,7 @@ is doing:
 The charger cannot see the battery, so the stop needs two things:
 - **A reading:** the battery NTC on MT6351 AUXADC channel 3 (`BATON`), as the
   vendor reads it, converted against the measured VBIF28 rail
-  ([PMIC ADC](../../docs/hardware/mt6351-pmic-adc.md#31-battery-ntc-conversion-vendor-fuel-gauge-path)).
+  ([PMIC ADC](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6351-pmic-adc.md#31-battery-ntc-conversion-vendor-fuel-gauge-path)).
   Mainline has no MT6351 ADC driver; the nearest, `mt6359-auxadc`, has a
   different register layout.
 - **An action:** stopping charging is a BQ25896 write (`CHG_CONFIG`, REG03
@@ -503,7 +503,7 @@ The charger cannot see the battery, so the stop needs two things:
   - it requests through `AUXADC_RQST0` and reads the AP result registers;
   - it never touches `RQST1`, the wrapper's ring pointers or the MDBG
     engine, which belong to the modem's GPS/crystal temperature channel
-    ([modem share](../../docs/hardware/mt6351-pmic-adc.md#6-sharing-the-adc-with-the-modem));
+    ([modem share](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6351-pmic-adc.md#6-sharing-the-adc-with-the-modem));
   - its timeout allows for a modem-side engine that may run from a
     hardware default, since who enables it is still open;
 - the vendor's conversion (24 kΩ to VBIF28 and the 17-entry 10 kΩ table),

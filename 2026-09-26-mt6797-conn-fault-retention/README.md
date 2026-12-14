@@ -5,7 +5,7 @@ after an ACK, SRAM or bus-protection error, even when the power request has
 already been written and OFF has not been proved. For a future initially-off
 CONN domain, that cleanup could remove prerequisites from an uncertain island.
 
-The [one-change proposal](../../patches/proposals/0003-pmdomain-mediatek-retain-failed-domain-resources.patch)
+The [one-change proposal](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0003-pmdomain-mediatek-retain-failed-domain-resources.patch)
 adds an opt-in failure latch to the existing provider. After an ON error past
 successful clock acquisition, an opted domain keeps its supply and clock
 votes, records the first error, and refuses later ON/OFF callbacks. An earlier
@@ -26,7 +26,7 @@ software state ON, causing a later consumer resume to skip the power callback;
 the eventual shared owner must check the latched fault before **every** use.
 There is no automatic recovery or resource release from a latched fault.
 
-The later [fault-query proposal](../../patches/proposals/0006-pmdomain-mediatek-expose-retained-domain-fault.patch)
+The later [fault-query proposal](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0006-pmdomain-mediatek-expose-retained-domain-fault.patch)
 exposes that first latched error to an attached, opted-in domain owner. It
 checks that the supplied generic domain uses this SCPSYS provider, returns
 `-EOPNOTSUPP` for an unflagged domain, and returns zero only when no fault has

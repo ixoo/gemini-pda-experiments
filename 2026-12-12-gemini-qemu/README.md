@@ -65,7 +65,7 @@ test or any of the checks before a boot2 write.
 - The comparison log is a real boot of image 154, which has the same kernel and
   device tree. It is private; only its differences are quoted.
 - Register meanings come from the station kernel's drivers and from
-  [`docs/hardware`](../../docs/hardware/README.md).
+  [`docs/hardware`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/README.md).
 
 ## Safety assessment
 
@@ -364,7 +364,7 @@ Two questions for the device's custodian:
 Milestone 6 only when a question needs it. Each part has its own cost:
 
 - **SPM sleep** needs an interpreter for the SPM's program. The programs are described in
-  [their own record](../../docs/hardware/mt6797-spm-programs.md); how the modem and the
+  [their own record](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-programs.md); how the modem and the
   connectivity processor answer them would be a guess.
 - **Thermal** needs made-up calibration for the eFuse and a temperature to report.
 

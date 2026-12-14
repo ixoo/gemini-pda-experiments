@@ -63,9 +63,9 @@ runs before MCU release, and it excludes the Bluetooth H1 flag.
 
 ## Patches
 
-- [0111](../../patches/proposals/0111-dt-bindings-soc-mediatek-mt6797-consys-add-one-shot-common-init.patch)
+- [0111](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0111-dt-bindings-soc-mediatek-mt6797-consys-add-one-shot-common-init.patch)
   adds the flag and `mediatek,coex-antenna-mode` to the binding.
-- [0112](../../patches/proposals/0112-soc-mediatek-add-one-shot-MT6797-WMT-common-initialization.patch)
+- [0112](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0112-soc-mediatek-add-one-shot-MT6797-WMT-common-initialization.patch)
   adds the step table, the existing ROM patch constructor and the executor.
 
 The profile is the STP task-routing profile plus these two patches; the C3
@@ -128,7 +128,7 @@ The image contains the executor's log strings and firmware names, and
 The [first C3 boot](../2026-10-05-mt6797-bt-h1/RUNTIME_1.md) got the STP
 acknowledgement for Bluetooth function-on but no event within 600 ms. The
 vendor waits `WMT_LIB_RX_TIMEOUT` = 2000 ms for every WMT event. Patch
-[0113](../../patches/proposals/0113-soc-mediatek-wait-the-vendor-2-s-for-each-MT6797-WMT-event.patch)
+[0113](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0113-soc-mediatek-wait-the-vendor-2-s-for-each-MT6797-WMT-event.patch)
 applies that wait to the Bluetooth sequence and to every common-init exchange,
 with budgets of 12 s and 60 s. It is in this profile only; the consumed C3
 profile is unchanged. A Bluetooth retry uses this profile with the Bluetooth
@@ -154,7 +154,7 @@ by keeping both. Six WMT patches then needed new context on the scan line:
 `patches/series` with an `-on-scan-line` suffix, the original messages and an
 added port note. The other 22 WMT patches apply unchanged.
 
-Patch [0115](../../patches/proposals/0115-soc-mediatek-continue-to-WLAN-start-after-MT6797-common-init.patch)
+Patch [0115](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0115-soc-mediatek-continue-to-WLAN-start-after-MT6797-common-init.patch)
 lets a completed common init continue into the existing HIF, EMI set, EMI copy
 and firmware-start stages, each with its own DT gate. Any WMT failure still
 returns at once with resources retained.

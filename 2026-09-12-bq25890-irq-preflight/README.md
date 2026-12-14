@@ -19,7 +19,7 @@ hardware initialization. A later probe attempt can repeat those changes before
 the interrupt provider is ready. This is a source-backed failure-path defect,
 not a reproduced charging fault on Gemini.
 
-The [single patch](../../patches/upstream-4d7d9486/power-supply/0001-power-supply-bq25890-resolve-IRQ-before-initializing.patch)
+The [single patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/power-supply/0001-power-supply-bq25890-resolve-IRQ-before-initializing.patch)
 moves existing interrupt resolution and its error return before initialization.
 It preserves the chip-ID and firmware-property checks, supplied positive IRQ
 handling, GPIO input request, error codes and initialization body. The threaded
@@ -116,7 +116,7 @@ Checked against torvalds `master`
 2026-12-10), in a shallow clone deepened to 2026-08-01.
 
 - **Applies cleanly.** Plain `git am` of the
-  [single patch](../../patches/upstream-4d7d9486/power-supply/0001-power-supply-bq25890-resolve-IRQ-before-initializing.patch),
+  [single patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/power-supply/0001-power-supply-bq25890-resolve-IRQ-before-initializing.patch),
   with no three-way fallback. No rebase was needed, so there is no
   `rebased-*` directory.
 - **Not merged or superseded.** Probe still calls `bq25890_hw_init()` before

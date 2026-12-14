@@ -7,11 +7,11 @@ Planet clock providers place CONN control at SPM `0x32c`, dual status bit 1 at
 at `0x228`. The [power-domain contract](../2026-09-05-mt6797-wifi-contract/POWER_DOMAIN.md)
 pins those facts and distinguishes the unrelated generic CONN offset `0x280`.
 
-The isolated series reuses the earlier [ID-12 binding patch](../../patches/proposals/0004-dt-bindings-power-add-mt6797-conn-domain-id.patch),
+The isolated series reuses the earlier [ID-12 binding patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0004-dt-bindings-power-add-mt6797-conn-domain-id.patch),
 then applies the modern provider's checked initial-OFF, fault-retention and
-status-read proposals. A [binding patch](../../patches/proposals/0011-dt-bindings-power-admit-mt6797-child-domain-controller.patch)
+status-read proposals. A [binding patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0011-dt-bindings-power-admit-mt6797-child-domain-controller.patch)
 admits a distinct `mediatek,mt6797-power-controller` compatible. The
-[data patch](../../patches/proposals/0012-pmdomain-mediatek-describe-mt6797-conn-child-domain.patch)
+[data patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0012-pmdomain-mediatek-describe-mt6797-conn-child-domain.patch)
 defines only CONN at ID 12, selects confirmed initial OFF and fault retention,
 and rejects undefined MT6797 IDs. No DT node uses the new compatible and no
 child or consumer is added. The accepted A53 DT keeps its separate legacy

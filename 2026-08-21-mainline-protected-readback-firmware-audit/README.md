@@ -125,7 +125,7 @@ No hardware-support claim follows from this audit.
 ## Follow-up
 
 The ordered remediation is owned by
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md): repair the clock settle boundary,
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md): repair the clock settle boundary,
 make both transports publish all-zero on failure, add a stable BigiDVFS sample
 rule and focused hardware-free tests, then build one read-only firmware
 validation candidate before composing the sources under the transition/hotplug

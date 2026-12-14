@@ -174,7 +174,7 @@ remain closed.
 
 ## Follow-up
 
-Follow the ordered action in [`docs/ROADMAP.md`](../../docs/ROADMAP.md): add one
+Follow the ordered action in [`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md): add one
 default-off checkpoint at the earliest proven point after ramoops registration
 and before the DA921x provider probe. Its retained record must distinguish
 kernel entry from an earlier failure. Do not repeat this candidate unchanged.

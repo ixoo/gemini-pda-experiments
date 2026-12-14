@@ -197,7 +197,7 @@ closed, and this exact candidate must not be repeated.
 
 ## Follow-up
 
-Use the ordered work in [the roadmap](../../docs/ROADMAP.md). The immediate
+Use the ordered work in [the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). The immediate
 successor must be a default-off, read-only mapping-model discriminator with no
 ramoops registration, retained write, clock action, protected transport,
 transition-owner registration, or CPU request. Do not change the prefix policy

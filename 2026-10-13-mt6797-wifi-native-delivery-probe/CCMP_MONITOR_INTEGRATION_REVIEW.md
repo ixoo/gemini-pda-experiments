@@ -5,7 +5,7 @@ authoring, the normal DHCP branch, and subsequently the exact source/profile
 below for selection/build. Frozen ND6 and exact [0190 helper](CCMP_RX_CONTRACT_REVIEW.md)
 are the foundation; no historical artifacts, series or runtime evidence changed.
 
-- [0191 patch](../../patches/proposals/0191-wifi-mt6797-gate-one-monitor-assisted-stable-ccmp-epoch.patch)
+- [0191 patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0191-wifi-mt6797-gate-one-monitor-assisted-stable-ccmp-epoch.patch)
   changes only driver `Kconfig` and `mac.c`.
 - Profile proposal (fragment retired 2026-10-24, in the git history)
   originally archived unselected, uses native arm0/CCMP arm1
@@ -70,7 +70,7 @@ removal retry, ACK read or new firmware read manufactures retirement.
 
 ## Focused host checks
 
-[Runner](tests/run-ccmp-monitor-test.py) reuses existing native fixture extractors,
+[Runner](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/run-ccmp-monitor-test.py) reuses existing native fixture extractors,
 translated/CCMP and native-layout fixtures; [C fixture](tests/ccmp-monitor-state-test.c)
 extracts actual callbacks, dispatch, pre-read, TX, monitor step and the unchanged
 parent monitor step. It uses ASan/UBSan and bounded pthread barriers, not a device.

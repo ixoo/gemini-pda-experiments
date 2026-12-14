@@ -170,5 +170,5 @@ retain the bounded controller ledger, and move the ten read-only preflight
 transfers behind a one-shot runtime trigger. The successor must first capture
 the exact 20-entry startup ledger and serviceability, then either capture the
 exact 30-entry post-trigger ledger or attribute an immediate transport loss to
-the trigger. See [Roadmap Gate 6](../../docs/ROADMAP.md#6-prove-one-bounded-writable-operation)
+the trigger. See [Roadmap Gate 6](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#6-prove-one-bounded-writable-operation)
 for the authoritative ordered action and exit criteria.

@@ -34,7 +34,7 @@ failure logs remain `state=UNBOUND` and publish no handle.
 
 ## Files and exact inputs
 
-The implementation is [0544-soc-mediatek-add-MT6797-passive-CONSYS-boot-binding.patch](../../patches/v7.1.3/0544-soc-mediatek-add-MT6797-passive-CONSYS-boot-binding.patch).
+The implementation is [0544-soc-mediatek-add-MT6797-passive-CONSYS-boot-binding.patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0544-soc-mediatek-add-MT6797-passive-CONSYS-boot-binding.patch).
 Its Kconfig and Makefile preimages are the post-0528 Linux 7.1.3 states
 identified by patch indices `eecef65` and `29b4525`; the new C file has a zero
 preimage. The profile fragment is

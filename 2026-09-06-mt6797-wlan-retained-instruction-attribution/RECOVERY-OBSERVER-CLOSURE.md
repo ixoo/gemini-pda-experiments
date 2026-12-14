@@ -72,7 +72,7 @@ facts remain design evidence, not a reason to resume observer construction.
 
 No runtime, VM, private-data, device, network, Buildbox or kernel action was
 performed for this closure. The next work selection returns to
-[the roadmap](../../docs/ROADMAP.md): prioritize a settled driver, HIF,
+[the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md): prioritize a settled driver, HIF,
 binding, compilation or boot-candidate deliverable that directly advances
 upstream kernel support. Do not treat this observer or A29 custody as a hidden
 dependency of that work.

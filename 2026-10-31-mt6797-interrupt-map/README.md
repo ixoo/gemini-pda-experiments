@@ -36,7 +36,7 @@ dispatched, and what does each handler actually do?
 - Live Gemian evidence: retained dmesg and `/proc/interrupts` snippets from
   the 2026-07/09/10 captures, plus the durable resource map.
 - Firmware: retained TEE/ATF and SCP strings, already covered by the
-  [firmware boundary](../../docs/hardware/firmware.md).
+  [firmware boundary](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md).
 
 ## Method
 
@@ -65,7 +65,7 @@ dispatched, and what does each handler actually do?
 ## Observations
 
 The durable conclusions are in
-[MT6797 interrupts](../../docs/hardware/mt6797-interrupts.md). Key results:
+[MT6797 interrupts](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-interrupts.md). Key results:
 
 - Linux IRQ = SPI + 32 for GIC SPIs; EINT Linux IRQ = 384 + EINT number.
 - The EINT controller is a chained GIC SPI170 handler that scans up to 192

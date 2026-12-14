@@ -29,7 +29,7 @@ fixed-point 520 MHz / 1.0 V Panfrost probe?
 
 ## Inputs
 
-- [Mali-T880 hardware record](../../docs/hardware/mali-t880.md)
+- [Mali-T880 hardware record](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mali-t880.md)
 - [GPU RE record](../2026-10-04-gemini-gpu-re/README.md)
 - [GPU/Panfrost recovery](../2026-07-12-mt6797-gpu-panfrost-recovery/README.md)
 - Exact Gemian DTB and active vmlinux identities are in the hardware record.

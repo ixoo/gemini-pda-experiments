@@ -17,7 +17,7 @@
 What does the stock Gemian kernel actually do to charge the battery, detect a
 charger, measure the battery and report state, and what does that imply for a
 mainline description? The roadmap's
-[battery and charging step](../../docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)
+[battery and charging step](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)
 listed three unknowns: the charger interrupt line, conservative charge limits
 and the fuel-gauge source. This record answers them from the pinned public
 vendor source and the pinned Linux 7.1.3 tree, separates verified facts from
@@ -97,7 +97,7 @@ marked as such.
   (lines 285–308).
   The local MT6351 interrupt enumeration already carries this line as
   `MT6351_IRQ_CHRDET`, the 47th entry (index 46) in
-  [patch 0010](../../patches/v7.1.3/0010-mfd-mt6397-add-MT6351-core-and-interrupt-support.patch),
+  [patch 0010](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0010-mfd-mt6397-add-MT6351-core-and-interrupt-support.patch),
   so the numbering matches the vendor.
 - **F5. The PMIC's external interrupt is EINT176 (vendor pseudo-GPIO 262),
   level-high, 1 ms debounce.** Live DT decode in
@@ -353,17 +353,17 @@ marked as such.
   ([`mt6359-auxadc.c` lines 889–893](https://github.com/gregkh/linux/blob/v7.1.3/drivers/iio/adc/mt6359-auxadc.c#L889-L893));
   `drivers/power/supply/Kconfig` has MT6360/MT6370 chargers but nothing for
   MT6351/MT6397-family gauges; `mt6397-core.c` has no MT6351 entry (the local
-  [patch 0010](../../patches/v7.1.3/0010-mfd-mt6397-add-MT6351-core-and-interrupt-support.patch)
+  [patch 0010](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0010-mfd-mt6397-add-MT6351-core-and-interrupt-support.patch)
   adds it). The local `registers.h` for MT6351 defines 23 symbols: interrupt
   control/status and regulator registers, but none of `CHR_CON*`, `FGADC_CON*`,
   `AUXADC_*` or `TOP_CKPDN_CON2`.
 - **F22. The current Gemini DT has no charger, gauge, host AUXADC or VBUS
   consumer.** I2C0 carries only the disabled FAN49101 child
-  ([patch 0055](../../patches/v7.1.3/0055-regulator-add-FAN49101-buck-boost-driver-and-Gemini-node.patch));
+  ([patch 0055](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0055-regulator-add-FAN49101-buck-boost-driver-and-Gemini-node.patch));
   the MTU3 port is `dr_mode = "peripheral"` with no `vbus-supply`
-  ([patch 0078](../../patches/v7.1.3/0078-arm64-dts-mediatek-describe-Gemini-MTU3-peripheral-wiring.patch));
+  ([patch 0078](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0078-arm64-dts-mediatek-describe-Gemini-MTU3-peripheral-wiring.patch));
   the host AUXADC (`0x11001000`) is disabled
-  ([patch 0057](../../patches/v7.1.3/0057-thermal-mediatek-add-MT6797-AUXADC-support.patch)).
+  ([patch 0057](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0057-thermal-mediatek-add-MT6797-AUXADC-support.patch)).
   The upstream `mt6797.dtsi` has neither a PMIC wrapper nor an AUXADC node.
 
 ## Part 2: hypotheses, ranked by value per device minute

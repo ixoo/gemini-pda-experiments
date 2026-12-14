@@ -7,7 +7,7 @@ the [initial-OFF check](../2026-09-26-mt6797-modern-provider-off-admission/READM
 and [failure latch](../2026-09-26-mt6797-modern-provider-fault-retention/README.md)
 would not provide a complete transition boundary.
 
-The [single format-patch](../../patches/proposals/0010-pmdomain-mediatek-fail-opted-status-read-errors.patch)
+The [single format-patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0010-pmdomain-mediatek-fail-opted-status-read-errors.patch)
 adds an error-returning dual-status read for domains that opt into fault
 retention. An ON/OFF poll waits through mixed status until both bits reach the
 target, returns the first read error immediately, and otherwise retains the

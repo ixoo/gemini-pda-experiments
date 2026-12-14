@@ -35,8 +35,8 @@ recorded in [the validation result](results/buildbox-validation-20260806.txt).
 
 ## Provenance
 
-- Patch: [0173](../../patches/v7.1.3/0173-arm64-add-provider-release-refusal-boundary.patch)
-- Series: [canonical series](../../patches/series)
+- Patch: [0173](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0173-arm64-add-provider-release-refusal-boundary.patch)
+- Series: [canonical series](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/series)
 - Profile: a72-p24-provider-owner-refusal
 - Commit: `b7473749666bb4592345e17e712b2bce8bb3c360`
 - Patch SHA-256: `39d499200d82cd7debbd0ad2e9591f0a4f98005b7844cee0531e10ef823a7647`

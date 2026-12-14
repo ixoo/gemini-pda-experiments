@@ -64,7 +64,7 @@ focused no-network QEMU KUnit all passed. A hardware action remains gated on
 an exact same-DT candidate, independent LK validation, the exact predecessor,
 live GPT resolution, stable power, full readback, and shutdown. The ordered
 continuation is owned only by
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md#7-bring-up-cpu8).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8).
 
 ## Current result
 

@@ -11,7 +11,7 @@ header
 defines the exact clear length. The missing remap is a source-proven gap, not
 yet an attributed cause of the panic.
 
-[Patch 0048](../../patches/proposals/0048-soc-mediatek-prepare-one-shot-MT6797-WMT-memory.patch)
+[Patch 0048](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0048-soc-mediatek-prepare-one-shot-MT6797-WMT-memory.patch)
 adds a root-only, single-use `region19_prepare` trigger to the existing passive
 region-19 observer. It accepts only a confirmed-OFF CONN domain, the observed
 remap baseline, a positive secure-read control, and empty region 18/19/23

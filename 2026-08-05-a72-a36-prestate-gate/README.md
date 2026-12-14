@@ -38,7 +38,7 @@ deployment, or device action.
 
 ## Provenance
 
-- Patch: [0164](../../patches/v7.1.3/0164-arm64-validate-frozen-A72-A36-prestates.patch)
+- Patch: [0164](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0164-arm64-validate-frozen-A72-A36-prestates.patch)
 - Prepared source commit: `816311d70` (`arm64: validate frozen A72 A36 prestates`)
 - Parent: [A36 frozen-token mint](../2026-08-05-a72-a36-frozen-token/README.md)
 - Contract: [A72 membership/admission A36 row](../2026-08-05-a72-membership-admission-contract/results/admission-lock-contract.tsv)

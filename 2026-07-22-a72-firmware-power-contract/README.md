@@ -89,8 +89,8 @@ No code was executed on the device and no kernel code was changed. Inputs were:
 - private `tee1`/`tee2` backup images retained below
   `artifacts/device-partitions/20260715T020041Z/`;
 - the retained Gemian runtime capture above;
-- [`patch 0092`](../../patches/v7.1.3/0092-arm64-mediatek-gate-MT6797-A72-PSCI-boot.patch)
-  and [`draft patch 0093`](../../patches/v7.1.3/0093-soc-mediatek-enable-MT6797-A72-power-sequence.patch).
+- [`patch 0092`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0092-arm64-mediatek-gate-MT6797-A72-PSCI-boot.patch)
+  and [`draft patch 0093`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0093-soc-mediatek-enable-MT6797-A72-power-sequence.patch).
 
 ## Procedure
 

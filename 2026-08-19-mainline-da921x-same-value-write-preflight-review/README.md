@@ -137,7 +137,7 @@ closed.
 ## Follow-up
 
 The authoritative next action and exit conditions are in
-[Roadmap Gate 6](../../docs/ROADMAP.md#6-prove-one-bounded-writable-operation):
+[Roadmap Gate 6](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#6-prove-one-bounded-writable-operation):
 implement this exact default-off experiment, validate every failure stage and
 payload-attribution boundary without hardware, and build the exact clean
 pushed commit on Buildbox.

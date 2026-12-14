@@ -50,11 +50,11 @@ benign no-source interrupt race, by inference; the raw IIR was not captured.
 It says nothing about the firmware's reaction to the clock write, which never
 finished transmitting.
 
-[Proposal 0141](../../patches/proposals/0141-soc-mediatek-tolerate-a-no-source-BTIF-interrupt-during-a-WMT-exchange.patch)
+[Proposal 0141](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0141-soc-mediatek-tolerate-a-no-source-BTIF-interrupt-during-a-WMT-exchange.patch)
 tolerates that candidate no-source case and records the IIR in the failure
 footer. It does not confirm the hardware cause; the next runtime decides
 whether the failure recurs, and its footer then shows the IIR either way;
-[0142](../../patches/proposals/0142-wifi-mt6797-release-the-driver-owned-deauthentication-frame-on-teardown.patch)
+[0142](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0142-wifi-mt6797-release-the-driver-owned-deauthentication-frame-on-teardown.patch)
 fixes a frame-ownership bug found in the same review. The next candidate
 should carry both. The installed boot2 `6ecc057c…` is consumed and is not
 retried.

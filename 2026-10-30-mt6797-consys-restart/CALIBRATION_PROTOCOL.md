@@ -23,7 +23,7 @@ R2 restarts the CONN subsystem within one boot. Its start half reruns the WMT
 common initialization: ROM patches, MCU clock, LTE coexistence, PA rails,
 **RF calibration**, PA rails off and antenna mode. The restart
 [design](README.md#proposed-design) left this repeated calibration to its own
-protocol, as [SAFETY](../../docs/SAFETY.md) requires for calibration and radio
+protocol, as [SAFETY](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md) requires for calibration and radio
 actions. This is that protocol.
 
 ## What is already admitted
@@ -45,7 +45,7 @@ actions. This is that protocol.
   - WLAN off powered CONN off (CONN bit 1 cleared);
   - the next power-on restored WLAN and BT
     ([trace receipt](../2026-09-26-gemian-wifi-reference/results/trace-shared-off-v8-1.json),
-    [hardware facts](../../docs/hardware/mt6797-wifi.md)).
+    [hardware facts](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-wifi.md)).
 
   So a second calibration in one boot is the vendor's normal behaviour, not a
   new kind of operation.

@@ -85,7 +85,7 @@ whole-ledger cleanup remain the runtime baseline; general reconnect is not
 claimed. Unproven cases remain unsupported rather than hidden by a successful
 source diagnostic.
 
-The [roadmap](../../docs/ROADMAP.md#phase-b-usable-wi-fi) now makes the next
+The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#phase-b-usable-wi-fi) now makes the next
 Wi-Fi project DMA/throughput: start with the current PIO single-in-flight
 completion/credit ownership and shared AP-DMA resource constraints. This is a
 handoff, not an authorization in this pass for a new DMA mechanism, hardware

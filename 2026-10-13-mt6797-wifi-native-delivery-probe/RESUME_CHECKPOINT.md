@@ -930,7 +930,7 @@ ends a failed join's data-phase wait itself (owner-reviewed
 # Historical: the HT project starts: boot O (0284, WMM and QoS data at the legacy rate, success is that nothing moves) is staged on boot2 at 1882d5d3 (image 8c813def…, predecessor 95f81866…); the owner selects boot2
 
 [§25](HIF_TRANSPORT_ANALYSIS.md#25-boot-o-predeclared-2026-10-25-wmm-and-qos-data-at-the-legacy-rate-a-de-risking-step-whose-success-is-that-nothing-moves):
-[0284](../../patches/proposals/0284-wifi-mt6797-negotiate-WMM-and-carry-data-as-QoS-data-at-the-legacy-rate.patch)
+[0284](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0284-wifi-mt6797-negotiate-WMM-and-carry-data-as-QoS-data-at-the-legacy-rate.patch)
 registers four queues and `conf_tx`, admits the WMM element, declares
 the station and the BSS QoS to the firmware when the access point
 answers with WMM, and carries data (TID 0) and EAPOL as QoS data each
@@ -2525,7 +2525,7 @@ Earlier GTK6 command-path credit with one retained page and its whole-ledger
 stop remain recorded in the [prior analysis](SESSION_0202_PLAN.md#gtk6-consumed--command-path-credit-with-a-retained-page)
 and [scalars](results/gtk6-runtime-scalars.json). Do not repeat it unchanged.
 
-GTK1's prior ERANGE is classified and its [0205 correction](../../patches/proposals/0205-wifi-mt6797-retain-the-validated-channel-grant-horizon.patch)
+GTK1's prior ERANGE is classified and its [0205 correction](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0205-wifi-mt6797-retain-the-validated-channel-grant-horizon.patch)
 is proved to permit the requested data budget in GTK2. GTK1 had both keys
 submitted/credited before refusal and lacked healthy cleanup; it did not test
 GTK/network/SSH. Earlier intermittent SSH silence remains unclassified. D3 and
@@ -2628,8 +2628,8 @@ receipts, completed tools and prior evidence remain unchanged.
 - Maintained Wi-Fi is incomplete: normal-mode per-frame PN/integrity/replay,
   key-epoch retirement/GTK/rekey/reuse, transport/resource/lifetime reliability
   and clean-profile ten-minute acceptance are unresolved. See the existing
-  [support matrix](../../docs/HARDWARE_SUPPORT.md) and
-  [roadmap](../../docs/ROADMAP.md); this checkpoint does not promote support.
+  [support matrix](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md) and
+  [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md); this checkpoint does not promote support.
 
 ## Next decision, only after an explicit owner resume
 

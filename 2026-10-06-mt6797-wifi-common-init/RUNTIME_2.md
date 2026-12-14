@@ -54,7 +54,7 @@ firmware does with that data or whether calibration is correct.
 
 ## Fix
 
-Patch [0121](../../patches/proposals/0121-soc-mediatek-accept-the-MT6797-RF-calibration-data-event.patch)
+Patch [0121](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0121-soc-mediatek-accept-the-MT6797-RF-calibration-data-event.patch)
 adds one mode to the shared matcher: with an expected length of zero, it admits
 a WMT event of any size up to the frame limit whose own length field equals the
 received length. Only the calibration step uses it, with the two-byte prefix

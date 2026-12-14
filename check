@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""Bounded, hardware-free publication checks; never build or access a device.
+
+Requires Python 3.11+ with PyYAML, bash, Git, jq, and ShellCheck. By default inspect
+staged, unstaged and untracked nonignored files. --base REF checks REF..HEAD for CI.
+"""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tomllib
+from pathlib import Path, PurePosixPath
+from urllib.parse import unquote, urlsplit
+
+
+ROOT = Path(__file__).resolve().parent
+PRIVATE_SUFFIXES = {".img", ".bin", ".raw", ".dump", ".dtb", ".dtbo", ".cpio",
+                    ".ext4", ".sparse", ".mbn", ".elf", ".ko", ".o", ".pem", ".key"}
+SECRET_PATTERNS = [
+    ("private key", re.compile(r"-----BEGIN (?:(?:OPENSSH|RSA|EC|DSA|ENCRYPTED) )?PRIVATE KEY-----")),
+    ("GitHub token", re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})\b")),
+    ("AWS access key", re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b")),
+    # Device, Buildbox and placeholder users are not personal identifiers.
+    ("personal absolute path", re.compile(
+        r"/(?:Users|home)/(?!(?:gemini|builder|root|user|USER|YOU|ubuntu|debian|runner|private|example)/)"
+        r"[A-Za-z0-9_.-]+/")),
+    ("unit-unique identifier", re.compile(
+        r"(?i)\b(?:imei|meid|serial(?:_number)?)\s*[:=]\s*[\"']?"
+        r"(?:[0-9]{14,16}|[0-9a-f]{16})\b")),
+]
+MAC_ADDRESS = re.compile(r"(?i)(?<![0-9a-f:])[0-9a-f]{2}(?::[0-9a-f]{2}){5}(?![0-9a-f:])")
+# Reviewed, none a real device's: the project's fixed USB addresses and test values,
+# all-zero and broadcast, and the vendor's public Bluetooth template addresses.
+ALLOWED_MAC_ADDRESSES = {
+    "00:00:00:00:00:00", "00:00:00:00:00:01", "ff:ff:ff:ff:ff:ff", "ff:00:00:00:00:01",
+    "00:00:46:02:79:01", "00:00:46:66:20:01",
+    "00:11:22:33:44:55", "03:11:22:33:44:55", "02:00:00:00:00:01", "02:00:00:00:00:98",
+    "02:11:22:33:44:55", "02:11:22:33:44:56", "02:11:22:33:44:66", "02:11:22:33:44:99",
+    "42:00:15:19:82:00", "42:00:15:19:82:01", "42:00:15:19:82:77", "42:00:15:19:82:99",
+    "42:00:15:19:83:00", "42:00:15:19:84:00",
+}
+class CheckError(RuntimeError):
+    """A publication gate failed."""
+
+
+def command(argv: list[str], root: Path = ROOT) -> str:
+    result = subprocess.run(argv, cwd=root, text=True, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, check=False)
+    if result.returncode:
+        raise CheckError(f"{' '.join(argv[:3])}: {result.stderr.strip() or result.stdout.strip()}")
+    return result.stdout
+
+
+def git_paths(arguments: list[str], root: Path = ROOT) -> set[str]:
+    return set(filter(None, command(["git", *arguments, "-z"], root).split("\0")))
+
+
+def changed_paths(root: Path, base: str | None) -> set[str]:
+    if base:
+        commit = command(["git", "rev-parse", "--verify", f"{base}^{{commit}}"], root).strip()
+        return git_paths(["diff", "--name-only", "--diff-filter=ACMRT", commit, "HEAD"], root)
+    return (git_paths(["diff", "--name-only", "--diff-filter=ACMRT", "HEAD"], root)
+            | git_paths(["ls-files", "--others", "--exclude-standard"], root))
+
+
+def publication_path(name: str) -> None:
+    path = PurePosixPath(name)
+    if (path.is_absolute() or ".." in path.parts or "\n" in name
+            or any(ord(char) < 32 for char in name)
+            or path.parts[0] in {"artifacts", "linux", "downloads", "build", "rootfs"}
+            or path.suffix.lower() in PRIVATE_SUFFIXES
+            or path.name in {"id_rsa", "id_ed25519", ".env"}
+            or name.endswith(".cpio.gz")):
+        raise CheckError(f"excluded publication path: {name}")
+
+
+def text_hygiene(name: str, text: str) -> None:
+    for label, pattern in SECRET_PATTERNS:
+        match = pattern.search(text)
+        if match:
+            line = text.count("\n", 0, match.start()) + 1
+            # Never echo the matched secret or personal path.
+            raise CheckError(f"{name}:{line}: possible {label}; review and redact")
+    mac_addresses(name, text)
+
+
+def mac_addresses(name: str, text: str) -> None:
+    for match in MAC_ADDRESS.finditer(text):
+        if match.group().lower() not in ALLOWED_MAC_ADDRESSES:
+            line = text.count("\n", 0, match.start()) + 1
+            # Never echo the matched address.
+            raise CheckError(f"{name}:{line}: possible MAC address; review and redact")
+
+
+def markdown_links(root: Path, name: str, text: str) -> None:
+    # Exclude examples in code fences and inline code. Check local destinations,
+    # never fetch web links, and leave heading-anchor semantics to human review.
+    prose = re.sub(r"(?ms)^\s*(`{3,}|~{3,}).*?^\s*\1\s*$", "", text)
+    prose = re.sub(r"`[^`\n]+`", "", prose)
+    destinations = re.findall(r"\]\((<[^>]+>|[^\s)]+)(?:\s+\"[^\"]*\")?\)", prose)
+    destinations += re.findall(r"(?m)^\s*\[[^\]]+\]:\s*(<[^>]+>|\S+)", prose)
+    for destination in destinations:
+        target = destination.strip("<>")
+        parsed = urlsplit(target)
+        if parsed.scheme or parsed.netloc or not parsed.path:
+            continue
+        decoded = unquote(parsed.path)
+        path = ((root / decoded.lstrip("/")) if decoded.startswith("/")
+                else (root / name).parent / decoded).resolve()
+        if not path.is_relative_to(root.resolve()):
+            raise CheckError(f"{name}: link escapes repository: {target}")
+        if not path.exists():
+            raise CheckError(f"{name}: missing local link target: {target}")
+
+
+TREE_PATTERNS = ("personal absolute path", "GitHub token", "AWS access key")
+
+
+def tree_hygiene(root: Path, tracked: set[str]) -> int:
+    # Personal paths and cloud tokens are checked across the whole tracked tree,
+    # not only changed files, so an old leak cannot hide behind a stale baseline.
+    patterns = [(label, pattern) for label, pattern in SECRET_PATTERNS if label in TREE_PATTERNS]
+    scanned = 0
+    for name in sorted(tracked):
+        path = root / name
+        if not path.is_file() or path.is_symlink():
+            continue
+        data = path.read_bytes()
+        if b"\0" in data:
+            continue
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            continue
+        scanned += 1
+        for label, pattern in patterns:
+            match = pattern.search(text)
+            if match:
+                line = text.count("\n", 0, match.start()) + 1
+                raise CheckError(f"{name}:{line}: possible {label}; review and redact")
+        mac_addresses(name, text)
+    return scanned
+
+
+def inspect_file(root: Path, name: str) -> None:
+    publication_path(name)
+    path = root / name
+    if path.is_symlink():
+        raise CheckError(f"changed symlink requires explicit review: {name}")
+    data = path.read_bytes()
+    if b"\0" in data:
+        raise CheckError(f"binary input requires explicit redistribution review: {name}")
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise CheckError(f"non-UTF-8 input requires explicit review: {name}") from error
+    text_hygiene(name, text)
+    first = text.splitlines()[0] if text else ""
+    shell = bool(re.match(r"#!.*(?:/|\s)(?:bash|sh)(?:\s|$)", first))
+    if shell or path.suffix == ".sh":
+        command(["bash", "-n", name], root)
+        command(["shellcheck", "--external-sources", name], root)
+    if "python" in first or path.suffix == ".py":
+        ast.parse(text, filename=name)
+    if path.suffix == ".json":
+        json.loads(text)
+    if path.suffix == ".toml":
+        tomllib.loads(text)
+    if path.suffix in {".yml", ".yaml"}:
+        try:
+            import yaml
+        except ImportError as error:
+            raise CheckError("PyYAML is required to validate changed YAML") from error
+        document = yaml.safe_load(text)
+        if name.startswith(".github/workflows/") and isinstance(document, dict):
+            for job in document.get("jobs", {}).values():
+                for step in job.get("steps", []):
+                    if "run" not in step:
+                        continue
+                    if step.get("shell", "bash") != "bash":
+                        raise CheckError(f"{name}: review non-Bash workflow step explicitly")
+                    for argv in (["bash", "-n"], ["shellcheck", "--shell=bash", "-"]):
+                        result = subprocess.run(argv, input=step["run"], text=True,
+                                                capture_output=True, check=False)
+                        if result.returncode:
+                            raise CheckError(f"{name}: workflow shell: {result.stderr or result.stdout}")
+    if path.suffix == ".md":
+        markdown_links(root, name, text)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", help="validate committed changes since this revision (CI)")
+    args = parser.parse_args()
+    for dependency in ("git", "bash", "jq", "shellcheck"):
+        if not shutil.which(dependency):
+            raise CheckError(f"required command not found: {dependency}")
+    if args.base and command(["git", "status", "--porcelain"]):
+        raise CheckError("--base requires a clean checkout; omit it to review local changes")
+    paths = changed_paths(ROOT, args.base)
+    tracked = git_paths(["ls-files"], ROOT)
+    for name in sorted(tracked | paths):
+        publication_path(name)
+    if args.base:
+        command(["git", "diff", "--check", args.base, "HEAD"])
+    else:
+        command(["git", "diff", "--check"])
+        command(["git", "diff", "--cached", "--check"])
+    for name in sorted(paths):
+        try:
+            inspect_file(ROOT, name)
+        except (SyntaxError, ValueError) as error:
+            raise CheckError(f"{name}: invalid syntax ({type(error).__name__})") from error
+    print(f"changed_files_checked={len(paths)}", flush=True)
+    print(f"tree_hygiene_scanned={tree_hygiene(ROOT, tracked)}", flush=True)
+    print(command([sys.executable, str(ROOT / "update-index"), "--check"]), end="", flush=True)
+    print("repository_checks=pass")
+    print("sensitive_scan=bounded patterns; file-by-file human review remains required")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (CheckError, OSError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        raise SystemExit(1) from error

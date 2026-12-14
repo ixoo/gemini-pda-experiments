@@ -95,4 +95,4 @@ Any refusal or failure preserves evidence and closes this attempt without
 retry. A missing/changed session requires a newly selected cycle, never a
 silent replacement. cpufreq/OPP, broader hotplug, idle, suspend, longer stress,
 default-profile integration and upstream-readiness claims remain closed.
-Ordered follow-up is owned by the [roadmap](../../docs/ROADMAP.md).
+Ordered follow-up is owned by the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

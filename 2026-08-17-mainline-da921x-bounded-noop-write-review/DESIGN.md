@@ -103,4 +103,4 @@ The contract is not implementation eligible because:
   been observed on the exact serviceable mainline path.
 
 The authoritative ordered follow-up and its exit criteria remain solely in
-[Roadmap Gate 6](../../docs/ROADMAP.md#6-prove-one-bounded-writable-operation).
+[Roadmap Gate 6](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#6-prove-one-bounded-writable-operation).

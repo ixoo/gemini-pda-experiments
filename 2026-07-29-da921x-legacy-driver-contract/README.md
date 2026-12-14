@@ -26,7 +26,7 @@ state?
 - Hardware evidence:
   [Gauss exact board-contract result](../2026-07-28-da9214-gauss/README.md).
 - Durable boundary:
-  [Gemini DA921x, I2C6, and Cortex-A72](../../docs/hardware/da921x-i2c6-a72.md).
+  [Gemini DA921x, I2C6, and Cortex-A72](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/da921x-i2c6-a72.md).
 - Manufacturer reference: Renesas, *DA9213, DA9214, and DA9215
   Multi-Phase 5 A/Phase DC-DC Buck Converter*, R16DS0598EJ0361 Rev.03.61,
   2025-11-03.
@@ -123,7 +123,7 @@ support result.
 
 ## Follow-up
 
-Proceed to [Roadmap Gate 2](../../docs/ROADMAP.md#2-implement-and-validate-an-isolated-profile):
+Proceed to [Roadmap Gate 2](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#2-implement-and-validate-an-isolated-profile):
 implement the binding, identification-only driver, board node, isolated
 profile, and pre-boot zero-write validators as separate canonical patches.
 Do not boot a candidate until all Gate 2 offline checks and reproducibility

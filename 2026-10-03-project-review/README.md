@@ -10,7 +10,7 @@
 | Device variant | Project Gemini (Gemian image identifies 4G UK 6M15BS/X600) |
 | Date(s) | 2026-10-03 |
 | Investigator(s) | Julien Etienne |
-| Related | [Wi-Fi audit](../2026-10-03-mt6797-wifi-audit/README.md), [corrective review](../2026-09-05-project-corrective-review/README.md), [roadmap](../../docs/ROADMAP.md) |
+| Related | [Wi-Fi audit](../2026-10-03-mt6797-wifi-audit/README.md), [corrective review](../2026-09-05-project-corrective-review/README.md), [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) |
 
 ## Question
 
@@ -20,7 +20,7 @@ records implementation gates and the prepared next steps after pulling origin.
 Where does the project really stand after three months, what is solid versus
 assumed, which turns were wrong or risky, and what order of work gets the most
 working hardware soonest? The answer sets the
-[current plan](../../docs/ROADMAP.md#current-plan-2026-10-03-review) in the
+[current plan](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#current-plan-2026-10-03-review) in the
 roadmap. This review read the repository at commit `7fad4cb` plus the open
 issues and the project threads. It did not inspect the device, Buildbox,
 private captures or retained firmware.
@@ -137,8 +137,8 @@ These have identity-gated runtime evidence, usually repeated across many boots.
 
 Update 2026-10-04: the eleven source-only reverse-engineering records
 (`experiments/2026-10-04-gemini-*-re/`) revised Phase C and Phase D below;
-the roadmap's [current plan](../../docs/ROADMAP.md#current-plan-2026-10-03-review)
-and [After Wi-Fi](../../docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)
+the roadmap's [current plan](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#current-plan-2026-10-03-review)
+and [After Wi-Fi](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)
 sections own the revised order. The text below is kept as written on
 2026-10-03.
 

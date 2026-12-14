@@ -141,5 +141,5 @@ execution.
 ## Follow-up
 
 The authoritative order and exit criteria are in
-[Roadmap Gate 7](../../docs/ROADMAP.md#7-bring-up-cpu8), which records the
+[Roadmap Gate 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8), which records the
 resulting next implementation and its gates.

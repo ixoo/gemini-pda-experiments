@@ -41,12 +41,12 @@ clock and control path. It says nothing about the receiver or an image.
 The sensor is a Hi-556 that the vendor calls SP5509, and upstream has a driver for
 that chip, so this uses it rather than a new one. It needed a device tree match, a
 power-down pin, a 24 MHz clock and ordered rails
-([0546](../../patches/proposals/0546-media-i2c-hi556-support-device-tree-and-a-power-down.patch),
-[0547](../../patches/proposals/0547-media-i2c-hi556-accept-a-24-MHz-input-clock.patch)).
+([0546](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0546-media-i2c-hi556-support-device-tree-and-a-power-down.patch),
+[0547](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0547-media-i2c-hi556-accept-a-24-MHz-input-clock.patch)).
 
 The master clock comes from a generator in the sensor interface block. That is a new
 driver,
-[0548](../../patches/proposals/0548-media-mediatek-add-the-MT6797-sensor-interface-s-mas.patch),
+[0548](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0548-media-mediatek-add-the-MT6797-sensor-interface-s-mas.patch),
 that only exposes the four generators as clocks for now. The CSI-2 receivers it will
 later drive live in the same register window, so a later patch grows this driver
 instead of replacing it.
@@ -55,16 +55,16 @@ Two things the station lacked:
 
 - The ISP power domain. The station uses the newer power controller, whose MT6797
   table had no such domain
-  ([0543](../../patches/proposals/0543-pmdomain-mediatek-describe-the-MT6797-ISP-domain.patch)).
+  ([0543](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0543-pmdomain-mediatek-describe-the-MT6797-ISP-domain.patch)).
 - A correct CAM clock provider. Its IDs started at 1 with one slot per gate, so
   registering the last gate wrote past the array, the defect the
   [clock allocation record](../2026-09-08-mt6797-clock-id-allocation/README.md)
   found in its siblings. Nothing consumes the numbers yet, so they now start at 0, and
   the provider holds the domain around its registers
-  ([0544](../../patches/proposals/0544-clk-mediatek-mt6797-cam-number-from-zero-and-use-run.patch)).
+  ([0544](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0544-clk-mediatek-mt6797-cam-number-from-zero-and-use-run.patch)).
 
 The board changes are in the station DTB only
-([0550](../../patches/proposals/0550-arm64-dts-mediatek-gemini-station-describe-the-front.patch));
+([0550](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0550-arm64-dts-mediatek-gemini-station-describe-the-front.patch));
 the release DTB gains only a disabled SoC node. The drivers and the media core are
 modules that nothing loads at boot. What a boot does change: I2C3 registers with no
 bound client, the ISP domain is registered and left off, and the rails have fixed
@@ -86,7 +86,7 @@ voltages set and are switched off if found on.
 ## Associated code
 
 Patches 0543 to 0550 and
-[`gemini-a53-station-camera.fragment`](../../configs/gemini-a53-station-camera.fragment).
+[`gemini-a53-station-camera.fragment`](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station-camera.fragment).
 
 ## Procedure
 
@@ -421,7 +421,7 @@ Inference: the second interface's enable, then starting its generator, is enough
 enables and the other interfaces' enables are not needed for this; they may be for streaming. Whether a
 restart is needed, or only the order, is what the driver's own probe tests next.
 
-[`0553`](../../patches/proposals/0553-media-mediatek-mt6797-seninf-enable-the-interface-be.patch)
+[`0553`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0553-media-mediatek-mt6797-seninf-enable-the-interface-be.patch)
 sets the enable in the clock's enable path, before the generator. The diagnostics `0551` and `0552`
 have left the series.
 

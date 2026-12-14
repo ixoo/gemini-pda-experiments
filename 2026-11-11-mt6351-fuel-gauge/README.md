@@ -14,8 +14,8 @@
 
 Builds on [2026-10-31 fuel gauge](../2026-10-31-gemini-fuel-gauge/README.md) (registers, units,
 the userspace estimator) and the [kernel charge guard](../2026-11-02-gemini-kernel-charge-guard/README.md)
-record, which holds the first reports from the desktop and [0708](../../patches/proposals/0708-power-supply-mt6351-fuel-gauge-report-discharging-wi.patch).
-Durable facts stay in [Gemini fuel gauge](../../docs/hardware/gemini-fuel-gauge.md).
+record, which holds the first reports from the desktop and [0708](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0708-power-supply-mt6351-fuel-gauge-report-discharging-wi.patch).
+Durable facts stay in [Gemini fuel gauge](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-fuel-gauge.md).
 
 ## Question
 
@@ -34,7 +34,7 @@ How does the vendor stack read the same values, and what makes ours reliable?
 - MT6351 datasheet v12, FGADC register chapter.
 - Retained private Gemian kernel logs (`[kernel]AvgVbat … IBat` lines): only counts are
   given here.
-- Our driver: [0370](../../patches/proposals/0370-power-supply-add-the-MediaTek-MT6351-fuel-gauge.patch),
+- Our driver: [0370](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0370-power-supply-add-the-MediaTek-MT6351-fuel-gauge.patch),
   0373, 0686, 0708.
 
 No device access. Nothing private is quoted.
@@ -111,7 +111,7 @@ write that needs its own test, not part of 0710-0711.
 
 ## The fix
 
-[0710](../../patches/proposals/0710-power-supply-mt6351-fuel-gauge-take-the-current-from.patch):
+[0710](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0710-power-supply-mt6351-fuel-gauge-take-the-current-from.patch):
 **current from the counter.**
 - Read the whole 35-bit counter, `CON1`-`CON3`, as a two's complement value. Bits 13:0 are the
   fraction the vendor drops: 6.31 nAh per bit on this board, against 103 µAh per vendor step.
@@ -122,7 +122,7 @@ write that needs its own test, not part of 0710-0711.
 - `charge_counter` keeps its units and gains the fraction.
 - The arithmetic uses `mul_u64_u64_div_u64`, so it cannot overflow at any realistic charge.
 
-[0711](../../patches/proposals/0711-power-supply-mt6351-fuel-gauge-count-the-capacity-fr.patch):
+[0711](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0711-power-supply-mt6351-fuel-gauge-count-the-capacity-fr.patch):
 **counted capacity.**
 - Take an OCV reading (V − I × R in the OCV table) once the first window gives a current. From
   then on, capacity = that charge + the counter's change since, against `charge_full_design`.
@@ -352,7 +352,7 @@ Reading:
   not logged.
 - **It self-corrects at charge termination.** The charger stops at its termination current, the
   battery then rests within ±20 mA, and 0711 takes a new reading after 5 minutes.
-- **Follow-up:** [0721](../../patches/proposals/0721-power-supply-mt6351-fuel-gauge-log-each-OCV-reading.patch)
+- **Follow-up:** [0721](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0721-power-supply-mt6351-fuel-gauge-log-each-OCV-reading.patch)
   logs each OCV reading at debug level, first or after a rest: the corrected voltage, the window
   current, the temperature and the result.
   - To see it: the first reading comes about 5 s after probe, at the first capacity read, which
@@ -381,7 +381,7 @@ Reading:
     `power_now` is not read in charge units.
 - Without `charge_full` or `energy_full` it uses energy units, finds no energy and reports 0 Wh
   with no time estimates. That is what station-work-105 showed.
-- [0730](../../patches/proposals/0730-power-supply-mt6351-fuel-gauge-report-the-charge-now.patch)
+- [0730](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0730-power-supply-mt6351-fuel-gauge-report-the-charge-now.patch)
   adds:
   - `charge_now`: the counted charge behind `capacity`, clamped to full;
   - `charge_full`: the design 4268 mAh. The real capacity is not learned.
@@ -488,7 +488,7 @@ not a seed: its units and temperature basis are the vendor model's.
   it.
 - "Yes, build the helper": the calibration-cycle script.
 
-**Driver side:** [0732](../../patches/proposals/0732-power-supply-mt6351-fuel-gauge-learn-the-full-charge.patch).
+**Driver side:** [0732](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0732-power-supply-mt6351-fuel-gauge-learn-the-full-charge.patch).
 - Learning: as above.
   - A pair is taken at the first capacity read after 30 min at rest.
   - The first reading of a boot has no partner, because the counter resets at boot.
@@ -579,7 +579,7 @@ Without a reboot in between, a few such days bring `charge_full` within about 5 
 existing rest and overnight-charge readings. (b) is declined, with no charging change. (c)
 waits for suspend.
 
-**Built:** [0734](../../patches/proposals/0734-power-supply-mt6351-fuel-gauge-learn-from-light-stea.patch),
+**Built:** [0734](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0734-power-supply-mt6351-fuel-gauge-learn-from-light-stea.patch),
 on top of 0732.
 - **The steady reading:**
   - a steady period starts at a window discharging 70-150 mA, and ends at any window outside
@@ -618,7 +618,7 @@ on top of 0732.
 - **In the taper,** 4.335 V less 191 mA × 0.165 Ω is 4.303 V, 95 % on the table. So the start
   was about 10 points low, as on station-work-103.
 
-**Fix:** [0735](../../patches/proposals/0735-power-supply-mt6351-fuel-gauge-correct-the-capacity-.patch),
+**Fix:** [0735](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0735-power-supply-mt6351-fuel-gauge-correct-the-capacity-.patch),
 on top of 0734.
 - It drops the first window.
 - While charging at up to 300 mA within 40 mV of the 4.352 V design maximum, which is the
@@ -663,7 +663,7 @@ and the usable charge is what the time estimates should use.
 
 **Owner decision (2026-11-11, through the custodian):** "Charger finished = 100 %".
 
-**Built:** [0736](../../patches/proposals/0736-power-supply-mt6351-fuel-gauge-report-a-finished-cha.patch),
+**Built:** [0736](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0736-power-supply-mt6351-fuel-gauge-report-a-finished-cha.patch),
 on top of 0735.
 - **Scale:** `capacity`, `charge_now`, `charge_full` and `charge_full_design` are reported
   against the usable charge, a fixed 93 % of the table's. That is the measured 92 % rest after
@@ -724,7 +724,7 @@ From the custodian. Charging from a computer's charging port at 1.5 A, limit 100
 ## Values stay within 0-100 % (owner requirement)
 
 The owner: "Values must be consistent and should never be above 100% or below 0%".
-[0737](../../patches/proposals/0737-power-supply-mt6351-fuel-gauge-keep-the-full-charge-.patch),
+[0737](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0737-power-supply-mt6351-fuel-gauge-keep-the-full-charge-.patch),
 on top of 0736, keeps the full charge at or below the design:
 - A learning pair may still estimate up to 110 % (noise), and a write still needs 50-110 %, so
   a saved value from another scale is not refused outright. Either is then held at the design.
@@ -932,7 +932,7 @@ toward about 0.4 Ω (R_eff) over a few days of use. T5 validates both estimates.
 
 ### Built
 
-**[0745](../../patches/proposals/0745-power-supply-mt6351-fuel-gauge-learn-the-cell-s-resi.patch),
+**[0745](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0745-power-supply-mt6351-fuel-gauge-learn-the-cell-s-resi.patch),
 the learned resistance:**
 - **R_eff** comes from a steady discharge of at least 300 mA for 2 min, windows within a tenth
   of the first.
@@ -948,7 +948,7 @@ the learned resistance:**
   bounds, and `design_resistance_uohm`, the basis.
 - A change raises a `power_supply` event.
 
-**[0746](../../patches/proposals/0746-power-supply-mt6351-fuel-gauge-count-the-capacity-do.patch),
+**[0746](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0746-power-supply-mt6351-fuel-gauge-count-the-capacity-do.patch),
 capacity to the cut-off:**
 - **Empty** is where OCV − I_typ × R(T) = 3.20 V.
   - I_typ is a time-weighted 30-min average of discharge, held on the charger, bounded
@@ -1022,7 +1022,7 @@ mt6351-fuel-gauge: full charge 4163263 uAh from -1963017 uAh over -51 points, st
 - gemini-base 53 converts it to Q = 4163262 on 0746, a 1 µAh rounding.
 
 **A bug it showed, fixed by
-[0747](../../patches/proposals/0747-power-supply-mt6351-fuel-gauge-end-a-rest-when-the-v.patch):**
+[0747](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0747-power-supply-mt6351-fuel-gauge-end-a-rest-when-the-v.patch):**
 - Right after the step, the helper restored the 95/100 limits and charging resumed.
 - The next capacity read, still marked as a rest, paired the charging voltage with the last
   window's idle current, and capacity jumped from 44 to 76 %.
@@ -1071,7 +1071,7 @@ and keeps a hardware comparator as the fast backstop; it does not rely on pollin
 
 On this cell: at an OCV of 3.75 V, about 1.6 A of headroom; at 3.9 V, about 2.0 A.
 
-**Built, the gauge side:** [0784](../../patches/proposals/0784-power-supply-mt6351-fuel-gauge-report-the-current-th.patch),
+**Built, the gauge side:** [0784](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0784-power-supply-mt6351-fuel-gauge-report-the-current-th.patch),
 on top of 0747. The all-cores session asked for it, and is writing the CPU-limit module
 against it.
 - **`current_max`** = (OCV − 3.10 V) ÷ R(T), in µA, positive.
@@ -1084,7 +1084,7 @@ against it.
   The CPU limit treats `learned_resistance_uohm` equal to `design_resistance_uohm` as not yet
   learned.
 - Compiled at W=1 and checkpatch clean; not on a device.
-- **[0787](../../patches/proposals/0787-power-supply-mt6351-fuel-gauge-keep-the-headroom-saf.patch)
+- **[0787](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0787-power-supply-mt6351-fuel-gauge-keep-the-headroom-saf.patch)
   moves that caution into the gauge**, at the all-cores session's request, so the CPU module
   reads only the standard property:
   - until R is learned or written since probe, `current_max` assumes up to 3× the DT's
@@ -1102,7 +1102,7 @@ against it.
   - 0787 counted R as known after any write, including gemini-base restoring the DT's own
     165000 saved beside the learned Q, or after the first learning step. The learned value then
     sits well under the cell's 0.3-0.4 Ω for many slow updates.
-- **[0790](../../patches/proposals/0790-power-supply-mt6351-fuel-gauge-base-the-headroom-on-.patch)
+- **[0790](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0790-power-supply-mt6351-fuel-gauge-base-the-headroom-on-.patch)
   fixes the rule:**
   - the headroom uses the larger of the learned R and the latest accepted estimate, at
     temperature;
@@ -1115,7 +1115,7 @@ against it.
     0.43 Ω.
   - A saved R can therefore still be converging, so 0790, amended in place before any boot,
     keeps the floor until this boot's own estimate.
-- **[0791](../../patches/proposals/0791-power-supply-mt6351-fuel-gauge-learn-the-resistance-.patch)**
+- **[0791](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0791-power-supply-mt6351-fuel-gauge-learn-the-resistance-.patch)**
   learns R in quarter steps capped at a quarter, instead of 1/16 steps capped at a tenth.
   - 165 → 206 → 258 → 298 → 329 mΩ toward 0.42 Ω, within a tenth in about six updates, against
     nine or more before.
@@ -1127,7 +1127,7 @@ against it.
   - **Cause, in 0784:** the headroom was recomputed on every read, and an event fired per
     band-edge crossing. The event's own property reads recomputed it, and a value at an edge
     flipped with temperature or voltage noise.
-- **[0794](../../patches/proposals/0794-power-supply-mt6351-fuel-gauge-stop-the-headroom-eve.patch)**
+- **[0794](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0794-power-supply-mt6351-fuel-gauge-stop-the-headroom-eve.patch)**
   - recomputes only when a counter window closes;
   - raises an event only for a move of a band from the value last reported, at most once per
     30 s.
@@ -1143,7 +1143,7 @@ against it.
   - Idle battery current, screen off with Wi-Fi up, averaged −149 mA over 10 min, against
     −380 to −570 mA on 127.
   - No warning, Oops or failed unit.
-- **[0795](../../patches/proposals/0795-power-supply-mt6351-fuel-gauge-announce-the-first-he.patch)
+- **[0795](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0795-power-supply-mt6351-fuel-gauge-announce-the-first-he.patch)
   announces the first headroom value.**
   - The all-cores session's T9 (image 129) found battery-headroom capping nothing until an
     unrelated event: the first cap came at 155 s on boot `2f6856a8…`, and at 20.6 s on
@@ -1165,7 +1165,7 @@ against it.
   bit 15 ready, read by the vendor's `get_hw_ocv()`.
   - On `c364c1a2…` it read `0xe565`, ready, 4.278 V, about 93 % of the table.
   - That boot followed a charge minutes before, so the value includes surface charge.
-- **[0796](../../patches/proposals/0796-power-supply-mt6351-fuel-gauge-start-from-the-PMIC-s.patch)**
+- **[0796](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0796-power-supply-mt6351-fuel-gauge-start-from-the-PMIC-s.patch)**
   takes the first OCV reading from that sample at probe, when it is ready and within
   3.0-4.45 V, and keeps the loaded reading only as a fallback.
   - It logs `start-up OCV N uV: P % of the OCV table`.
@@ -1206,7 +1206,7 @@ about 3.74 V.
 - With R at 0.40 Ω, the headroom would have been about 1.69 A. The load's 1.77 A took the
   terminal to 3.07 V, the headroom point.
 
-**[0823](../../patches/proposals/0823-power-supply-mt6351-fuel-gauge-learn-the-resistance-.patch)**
+**[0823](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0823-power-supply-mt6351-fuel-gauge-learn-the-resistance-.patch)**
 counts the start-up OCV as a rested reading for learning R.
 - It is taken before the load and does not depend on R.
 - Surface charge would make an estimate a little high, which is the safe side.
@@ -1248,7 +1248,7 @@ From the custodian and the all-cores session. Private journals under `artifacts/
   1 % plus about 300 mAh charged would be about 10 %, not 35.
 
 **Both bad samples came from cable-in power-ons.**
-[0853](../../patches/proposals/0853-power-supply-mt6351-fuel-gauge-skip-the-start-up-OCV.patch)
+[0853](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0853-power-supply-mt6351-fuel-gauge-skip-the-start-up-OCV.patch)
 uses the start-up sample only when the PMIC's charger detection (`CHR_CON0` `0x0F78` bit 5,
 `RGS_CHRDET`) reads no charger at probe. Otherwise the first reading comes from the counter
 window as before, which the bq's steady charge current keeps close, and the taper and
@@ -1274,7 +1274,7 @@ across power losses). That is a larger change, held until it is seen.
 **Owner decision (through the custodian):** keep the charge level across a short power-off,
 saved by gemini-base at shutdown. The custodian's condition: not after a charge while off.
 
-**Built:** [0858](../../patches/proposals/0858-power-supply-mt6351-fuel-gauge-let-userspace-keep-th.patch).
+**Built:** [0858](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0858-power-supply-mt6351-fuel-gauge-let-userspace-keep-th.patch).
 - `counted_charge_uah` under the battery's device: the counted charge on the table scale,
   with `design_full_uah` as basis.
 - A write takes it as the charge now. It returns:

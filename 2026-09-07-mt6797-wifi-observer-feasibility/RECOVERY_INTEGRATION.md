@@ -181,6 +181,6 @@ responder completion and the recorded ON/OFF sequence. The full watchdog
 caller/configuration audit, shared-buffer/reset isolation, complete linking,
 minimal filesystem packaging and candidate-specific recovery review remain open.
 The owner must approve the exact radio and timed-restart
-session before it runs, as required by [safety policy](../../docs/SAFETY.md).
+session before it runs, as required by [safety policy](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md).
 No watchdog, radio, service, partition or device state was changed for this
 assessment. No hardware deadline or recovery behavior was measured.

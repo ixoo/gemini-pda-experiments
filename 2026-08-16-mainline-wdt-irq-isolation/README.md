@@ -167,4 +167,4 @@ and CPU9 remain closed.
 Recompute the remaining Stage-27/current semantic partition after the tested
 USB, SCP, and watchdog deltas, then select the next earliest actually consumed
 property group offline. The ordered project action remains in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

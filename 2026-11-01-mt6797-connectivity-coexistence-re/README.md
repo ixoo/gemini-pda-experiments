@@ -169,7 +169,7 @@ to be measured, not derived.
 ## Consequences
 
 - The durable reference is
-  [MT6797 connectivity coexistence](../../docs/hardware/mt6797-connectivity-coexistence.md).
+  [MT6797 connectivity coexistence](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-connectivity-coexistence.md).
 - Concurrent mainline work should first measure 2.4 GHz versus 5 GHz behaviour
   with BT idle, SCO and A2DP while Wi-Fi transfers; the existing Wi-Fi harness
   can produce the throughput side.

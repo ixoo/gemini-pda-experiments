@@ -35,7 +35,7 @@ mutates it or any owner state.
 
 ## Provenance
 
-- Patch: [0161](../../patches/v7.1.3/0161-arm64-add-read-only-A28-entry-admission-gate.patch)
+- Patch: [0161](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0161-arm64-add-read-only-A28-entry-admission-gate.patch)
 - Prepared source commit: `351b77201` (`arm64: add read-only A28 entry admission gate`)
 - Profile: `observability-fbcon-rotation-keyboard-wrrd-manual-reboot-smp8-a72-reject-gate-a41-kernel-identity-p30-protocol-p24-closed-owner-hooks`
 - Profile remains bound to the existing closed-owner and closed-hook fragments.
@@ -75,5 +75,5 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate.py
 `PARTIAL_A28_READ_ONLY_ENTRY_GATE` is confirmed for the exact reviewed source
 model and independent bounded model. It narrows the next implementation seam
 without claiming that CPU8 or CPU9 can boot. The ordered follow-up remains in
-[the roadmap](../../docs/ROADMAP.md): integrate P31 attempt consumption and a
+[the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md): integrate P31 attempt consumption and a
 production transaction lifecycle only after their safety contracts close.

@@ -150,4 +150,4 @@ thermal-support claim is made yet.
 ## Follow-up
 
 The ordered next action and the condition for resuming CPU8/CPU9 load work are
-owned by [`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+owned by [`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

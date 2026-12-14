@@ -266,7 +266,7 @@ hardware-free controller proof, not physical CPU8 support.
 ## Follow-up
 
 The authoritative next work is in
-[Roadmap Gate 7](../../docs/ROADMAP.md#7-bring-up-cpu8). Define a separate,
+[Roadmap Gate 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8). Define a separate,
 decision-bearing candidate DT that instantiates the already proven physical
 source, binder, and one-shot controller with their exact supplier references.
 Build and validate that exact candidate on Buildbox before assembly. Its one

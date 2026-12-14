@@ -35,7 +35,7 @@ evidence for either physical CPU.
   `253625b12d09411997e1877a58ffd843f417ad7d`, diff SHA-256
   `069ae9b8add4d197bf4c1de7bb0f874db91cd5129df9269aa30d6bf17a052199`.
 - Format-patch:
-  [0154](../../patches/v7.1.3/0154-arm64-evaluate-MT6797-late-CPU-fixture-evidence.patch),
+  [0154](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0154-arm64-evaluate-MT6797-late-CPU-fixture-evidence.patch),
   SHA-256
   `71908b62b275710223523102448b7fbcecb8cd557a2537259274f7986f7a3445`.
   It uses the synthetic, non-certifying author
@@ -157,5 +157,5 @@ CPU admission, or hardware-support claim is made.
 
 ## Roadmap boundary
 
-[The roadmap](../../docs/ROADMAP.md) alone owns the ordered next action and exit
+[The roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) alone owns the ordered next action and exit
 criteria.

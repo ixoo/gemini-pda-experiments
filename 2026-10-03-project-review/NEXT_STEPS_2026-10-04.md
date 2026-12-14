@@ -3,7 +3,7 @@
 Reviewed origin at `880683045693aa36872f34fbb3a26d4681e92fe4` after a
 fast-forward pull. Local documentation changes were preserved and reapplied
 without conflicts. This is an offline review checkpoint: no build, boot,
-device access or driver implementation occurred. The [roadmap](../../docs/ROADMAP.md)
+device access or driver implementation occurred. The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md)
 continues to own priorities; this note records review findings and the gates
 needed to carry out its current order.
 

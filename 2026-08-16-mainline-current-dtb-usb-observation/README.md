@@ -170,4 +170,4 @@ closed.
 Partition the remaining Stage-27/current semantic DT differences offline and
 select one attributable LK/early-kernel handoff group while keeping the exact
 kernel, initramfs, USB properties, container, and CPU closure. The ordered
-project action remains in [`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+project action remains in [`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

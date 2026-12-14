@@ -240,9 +240,9 @@ this experiment's charger-specific runtime validation remains untested.
 ## Follow-up
 
 - [Mainline charger design result](results/mt6797-charger-mainline-design.md)
-- [Hardware support matrix](../../docs/HARDWARE_SUPPORT.md)
-- [Live resource map](../../docs/hardware/mt6797-live-resource-map.md)
-- [Gemian baseline](../../docs/hardware/gemini-gemian-baseline.md)
+- [Hardware support matrix](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md)
+- [Live resource map](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-live-resource-map.md)
+- [Gemian baseline](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md)
 - [FAN49101 mainline validation](results/fan49101-mainline-validation.txt)
 - [FAN49101 current-tree validation](results/fan49101-current-validation.txt)
 - [FAN49101 prior 70-patch module validation](results/fan49101-current-70-module-validation-20260713.txt)

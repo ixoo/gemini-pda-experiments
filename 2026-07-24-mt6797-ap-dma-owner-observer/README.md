@@ -58,7 +58,7 @@ See the complete sanitized capture in
 ## Build and artifact identity
 
 - Linux 7.1.3, patch series `patches/series-dvfsp-handoff-owner`.
-- Kernel package profile is pinned in [`kernel/manifest.json`](../../kernel/manifest.json).
+- Kernel package profile is pinned in [`kernel/manifest.json`](https://github.com/ixoo/gemini-pda-linux/blob/main/kernel/manifest.json).
 - Exact AO DT: `de40b972b068c728f7ef3a77e2eb193a687ed6f77ff80e3e5f2b39c701a892b7`.
 - `Image.gz`: `428fcc0cd028f3f7854baab2aca3e4927b7fc4c483651f069b124001b2753c02`.
 - `System.map`: `8693c3d2c867be57138450a98609c0fd6132aa2ac5dde801c18601c10820e6ee`.

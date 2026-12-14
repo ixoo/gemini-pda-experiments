@@ -83,7 +83,7 @@ Both unforced-rate boots ended with status 3 on every ordinary data frame
 and nobody could name the rate the firmware chose, because the TX-done
 event's rate word was parsed but never logged. Profile
 `mt6797-a53-wifi-rate` is the lifecycle profile plus two proposals:
-0262 (retired on 2026-10-25, re-expressed on the current tree as [0275](../../patches/proposals/0275-wifi-mt6797-record-the-data-phase-s-firmware-rate-words-as-a-histogram.patch))
+0262 (retired on 2026-10-25, re-expressed on the current tree as [0275](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0275-wifi-mt6797-record-the-data-phase-s-firmware-rate-words-as-a-histogram.patch))
 logs one extra line per completion (`join TX rate: pid= status= rate=0x…
 flags=0x…`, the firmware's rate word valid with flag bit 0, behind
 `CONFIG_MT6797_TX_DONE_RATE_RECORD`; the existing completion line is
@@ -229,14 +229,14 @@ authentication and 3 after association, and the first attempt (0266) was
 refused by our own encoder before anything reached the firmware.
 
 **The tree.** The rate series: the lifecycle tree through
-[0274 v2](../../patches/proposals/0274-wifi-mt6797-the-diagnostic-s-ceilings-stop-its-counts-not-the-window.patch),
-then [0275](../../patches/proposals/0275-wifi-mt6797-record-the-data-phase-s-firmware-rate-words-as-a-histogram.patch)
+[0274 v2](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0274-wifi-mt6797-the-diagnostic-s-ceilings-stop-its-counts-not-the-window.patch),
+then [0275](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0275-wifi-mt6797-record-the-data-phase-s-firmware-rate-words-as-a-histogram.patch)
 (one `join TX rate: pid= status= rate=0x… flags=0x…` line per completion,
 the firmware's rate word valid with flag bit 0; the retired 0262 rebased),
-[0276](../../patches/proposals/0276-wifi-mt6797-rate-code-0-sends-ordinary-data-without-a-fixed-rate.patch)
+[0276](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0276-wifi-mt6797-rate-code-0-sends-ordinary-data-without-a-fixed-rate.patch)
 (rate code 0: no fixed-rate bit, zero power offset, zero rate word, the
 vendor data form; the retired 0263 as one value of 0273's option) and
-[0277](../../patches/proposals/0277-wifi-mt6797-update-the-station-record-at-state-2-after-authentication.patch)
+[0277](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0277-wifi-mt6797-update-the-station-record-at-state-2-after-authentication.patch)
 (the encoder admits state 2; after `join_wait_management` succeeds the
 state-2 update goes out with the state-1 payload and the state advanced,
 one record and one credit wait, `join station state 2: status= sequence=`).

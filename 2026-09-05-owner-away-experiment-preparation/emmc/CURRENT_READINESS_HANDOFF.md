@@ -95,7 +95,7 @@ promotion of another queued test follows any result.
 
 The operational sequence is owned by [FRESH_SESSION.md](FRESH_SESSION.md),
 [SESSION_PACKET.json](SESSION_PACKET.json) and the completion runtime. Ordered
-subsequent work remains in the [roadmap](../../../docs/ROADMAP.md).
+subsequent work remains in the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 The revised same-process runner is required for live timing; follow its reviewed
 interface rather than invoking the old collectors directly. The [session card](SESSION_CARD.md) contains only pending facts; it is not

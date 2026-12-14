@@ -17,7 +17,7 @@
 What does the stock software actually do to bring Bluetooth up on the
 Gemini, what travels over the wire, and how much of the mainline MediaTek
 Bluetooth code can carry it? The roadmap's
-[Bluetooth-then-GNSS step](../../docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)
+[Bluetooth-then-GNSS step](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)
 assumed "a `hci_dev` over the shared BTIF/STP channel reusing `btmtk`
 helpers" and a first runtime test of "one HCI reset and version read". This
 record checks that shape against the pinned vendor source, Gemian's own
@@ -362,7 +362,7 @@ stock Gemini does on the wire, not as reusable code.
   demultiplexing, no `hci_dev`, no ROM patch, no calibration. The Gemini DT
   has no BTIF node and the passive CONSYS owner holds, but never enables,
   the VCN33-BT handle (Wi-Fi audit finding 2;
-  [proposal 0025](../../patches/proposals/0025-soc-mediatek-acquire-passive-MT6797-CONSYS-VCN-handl.patch)).
+  [proposal 0025](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0025-soc-mediatek-acquire-passive-MT6797-CONSYS-VCN-handl.patch)).
 
 ## Part 2: hypotheses, ranked by value per device minute
 
@@ -527,7 +527,7 @@ address provenance: whether this unit reports its own eFUSE value or the shared
 compiled default is open, and can be settled privately by comparing the observed
 address with the two constants, or by a debug-level reread. See
 [F3 of the audio study](../2026-11-01-gemini-bluetooth-audio-re/README.md#f3-the-bd-address-path-has-two-compiled-values-and-a-failed-write-fallback)
-and [the durable Bluetooth document](../../docs/hardware/mt6797-bluetooth.md#bd-address).
+and [the durable Bluetooth document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-bluetooth.md#bd-address).
 
 ## Coexistence correction (2026-11-01)
 
@@ -538,5 +538,5 @@ tree, so the `coex_bt`, `coex_wifi`, `coex_ext_pta` and `coex_misc` commands are
 not in the active table. The only 2.4 GHz policy the host sends is the one-byte
 antenna mode (`01 10 02 00 01 <mode>`), plus the LTE coexistence tables.
 H10's premise is therefore outdated; the current description is in
-[MT6797 connectivity coexistence](../../docs/hardware/mt6797-connectivity-coexistence.md)
+[MT6797 connectivity coexistence](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-connectivity-coexistence.md)
 and the [coexistence record](../2026-11-01-mt6797-connectivity-coexistence-re/README.md).

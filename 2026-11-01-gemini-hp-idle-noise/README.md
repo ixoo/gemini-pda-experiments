@@ -75,7 +75,7 @@ the reviewed boot2 path. Swapping the codec module needs none. Stop on an oops, 
 
 - `0447`, withdrawn; in Git history. It was built at `4da5aa36`.
 - `0449`, test only, withdrawn; in Git history. It was built at `290d58ad`.
-- [`0450`](../../patches/proposals/0450-ASoC-mt6351-clear-the-headphone-output-STBENH-at-pow.patch): the fix.
+- [`0450`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0450-ASoC-mt6351-clear-the-headphone-output-STBENH-at-pow.patch): the fix.
 - [`pmic-audio-read.sh`](../2026-11-01-gemini-audio-reload/pmic-audio-read.sh)
 
 ## Procedure

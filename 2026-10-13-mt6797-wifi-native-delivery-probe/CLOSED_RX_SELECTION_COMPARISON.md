@@ -97,7 +97,7 @@ and needs its normal review; this archive is not an upstream submission.
 
 ## Authored input and focused local validation
 
-[Proposal 0198](../../patches/proposals/0198-wifi-mt6797-compare-post-CLOSED-RX-port-selection.patch)
+[Proposal 0198](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0198-wifi-mt6797-compare-post-CLOSED-RX-port-selection.patch)
 changes only HIF selection/result metadata and the opted-in CLOSED MAC routing.
 The [actual-source fixture](tests/run-closed-selected-comparison-test.py) passes
 ASan/UBSan locally: byte-identical legacy boot/requested-port tables, both

@@ -115,7 +115,7 @@ intentional.
 
 ## Follow-up
 
-- Durable summary: [Gemini fuel gauge](../../docs/hardware/gemini-fuel-gauge.md).
+- Durable summary: [Gemini fuel gauge](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-fuel-gauge.md).
 - Next discriminating step: a read-only counter comparison against a known
   discharge current (for example over USB gadget load) before proposing any
   mainline gauge or power-supply integration.
@@ -140,12 +140,12 @@ write): LK leaves the gauge running.
   voltage, agreeing with the BQ25896's 4.20-4.26 V.
 
 **Patches:**
-- [0367](../../patches/proposals/0367-dt-bindings-iio-adc-mt6351-auxadc-add-the-battery-vo.patch)-[0368](../../patches/proposals/0368-iio-adc-mt6359-auxadc-add-the-MT6351-battery-voltage.patch),
+- [0367](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0367-dt-bindings-iio-adc-mt6351-auxadc-add-the-battery-vo.patch)-[0368](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0368-iio-adc-mt6359-auxadc-add-the-MT6351-battery-voltage.patch),
   the battery voltage channel:
   - channel 1 (ISENSE, the pack voltage on this power-path board);
   - the RQST0 request bit, and the AP's 15-bit result in ADC25;
   - scaled ×3 against 1.8 V.
-- [0369](../../patches/proposals/0369-dt-bindings-power-supply-add-the-MediaTek-MT6351-fue.patch)-[0371](../../patches/proposals/0371-mfd-mt6397-add-the-MT6351-fuel-gauge-cell.patch),
+- [0369](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0369-dt-bindings-power-supply-add-the-MediaTek-MT6351-fue.patch)-[0371](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0371-mfd-mt6397-add-the-MT6351-fuel-gauge-cell.patch),
   `mt6351-fuel-gauge`, its binding and MFD cell. It registers the
   `battery` power supply:
   - **voltage** from the channel above;
@@ -163,7 +163,7 @@ write): LK leaves the gauge running.
   - **capacity** from the monitored battery's OCV table nearest the
     temperature, at `V − I × R`;
   - **status** from the current: ±20 mA.
-- [0372](../../patches/proposals/0372-arm64-dts-mediatek-gemini-station-add-the-battery-an.patch),
+- [0372](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0372-arm64-dts-mediatek-gemini-station-add-the-battery-an.patch),
   the station's `simple-battery`:
   - 4268 mAh, 3.4-4.352 V;
   - the four OCV profiles (−10, 0, 25, 50 °C; 85-94 points each, from the
@@ -221,7 +221,7 @@ write): LK leaves the gauge running.
   - So `current_now` read 74 mA as `74`, and `charge_counter` was under
     1 mAh.
   - The 20 mA threshold then saw a charging current as idle.
-  - **Fix:** [0373](../../patches/proposals/0373-power-supply-mt6351-fuel-gauge-report-microamps-and-.patch)
+  - **Fix:** [0373](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0373-power-supply-mt6351-fuel-gauge-report-microamps-and-.patch)
     drops the second division; W=1 is clean.
   - At 74 mA the I × R correction is about 12 mV, under 1 % of capacity,
     so the capacity above stands.

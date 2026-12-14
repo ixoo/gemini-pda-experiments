@@ -661,6 +661,6 @@ CPU8 candidate; it is not itself a boot candidate or hardware-support result.
 ## Follow-up
 
 Follow only the selected action in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md). Keep current-boot observation fields
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). Keep current-boot observation fields
 distinct. Construct the one-request CPU8 admission candidate as a separate,
 attributable slice with CPU9 vetoed and no retry or CPU_OFF path.

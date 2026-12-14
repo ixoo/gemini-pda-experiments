@@ -81,4 +81,4 @@ If no trustworthy freshness signal exists, explicitly retain unknown age;
 do not turn a plausible raw value or a software timestamp into a freshness bit.
 A changed observation path needs its own bounded fixtures and admission before
 any new build or physical boot. Threshold relaxation and wider load remain closed.
-Ordered actions are owned by the [roadmap](../../docs/ROADMAP.md).
+Ordered actions are owned by the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

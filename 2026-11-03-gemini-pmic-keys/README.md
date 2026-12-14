@@ -50,7 +50,7 @@ the SoC keypad.
 
 ## Change
 
-- [0530](../../patches/proposals/0530-arm64-dts-mediatek-gemini-station-add-the-PMIC-keys.patch)
+- [0530](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0530-arm64-dts-mediatek-gemini-station-add-the-PMIC-keys.patch)
   adds the station's `mediatek,mt6351-keys` node: `KEY_ESC` for the power key and
   `KEY_SEND` for the home key.
 - `patches/series-a53-station` gains keys patches 0001, 0002, 0006 and 0007, as C1

@@ -86,7 +86,7 @@ compiler warning. The resolved config has `I2C_CHARDEV`, `IIO`, `BMI160` and
 ## Station port, 2026-11-04
 
 The profile above predates the current station series, so it is not booted.
-[Patch 0542](../../patches/proposals/0542-arm64-dts-mediatek-gemini-station-enable-the-sensor-.patch)
+[Patch 0542](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0542-arm64-dts-mediatek-gemini-station-enable-the-sensor-.patch)
 carries the idea to the station DT, with `BMI160_I2C` and `STK3310` as modules
 nothing loads. What it adds to a boot: the I2C1 controller's probe and its
 clocks, the mode of GPIO55/56, and the bus's place in the dynamic I2C numbering.
@@ -98,7 +98,7 @@ I2C1 takes `i2c-1` and the others move up.
 
 ### The interrupt conflict
 
-[`mt6797-interrupts.md`](../../docs/hardware/mt6797-interrupts.md) recorded a
+[`mt6797-interrupts.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-interrupts.md) recorded a
 conflict between the STK3x1x and BMI160 in one vendor probe; its note now points here.
 
 Observed:
@@ -233,4 +233,4 @@ calibration. Light is raw counts. `0x11` has no marketed name, so `sensortek,stk
 is a working choice. No interrupt for the IMU; GPIO65 and GPIO63 remain untested.
 GPIO88's pull is firmware's, since the pin data has no pull registers. Modules are loaded
 by hand, and nothing loads them at boot. The durable summary is in
-[Gemini I2C1 sensors](../../docs/hardware/gemini-sensors.md).
+[Gemini I2C1 sensors](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-sensors.md).

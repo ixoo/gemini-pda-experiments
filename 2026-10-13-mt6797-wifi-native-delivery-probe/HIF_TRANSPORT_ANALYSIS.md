@@ -170,7 +170,7 @@ series' own DTS selects `one-shot-wmt-identity-capture` instead and differs
 in other nodes (CPU topology, A72 platform state, DVFSP handoff status,
 simple framebuffer). The lifecycle results are therefore reproducible from
 the candidate lineage, not from a fresh build of the series; reconciling the
-DTS with the booted tree is an open item ([roadmap](../../docs/ROADMAP.md))
+DTS with the booted tree is an open item ([roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md))
 and must precede any boot from a freshly built device tree, which would
 change several variables at once.
 
@@ -325,7 +325,7 @@ What is left per received frame after the DMA boots is register work: the
 length register read, the transfer setup, the guard and the status reads,
 with the worker making five thousand passes a second (a notice latency of
 about 200 µs, so the interrupt is not the first lever).
-[0268](../../patches/proposals/0268-wifi-mt6797-receive-by-the-enhanced-status-block-and-aggregated-reads.patch)
+[0268](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0268-wifi-mt6797-receive-by-the-enhanced-status-block-and-aggregated-reads.patch)
 does what the vendor's receive path does, by polling: once per worker pass
 one 112-byte read of the enhanced status block from the WHISR register
 (the receive queues' frame counts and up to sixteen lengths each), then
@@ -1149,9 +1149,9 @@ Three more things ride in the same build, none of them a data-path change:
 0269 (reverted, in the history)
 lifts the diagnostic's queued-frame ceiling to the admitted ceiling
 (32,768), so the data window no longer closes under a probe beside the
-chunks; [0270](../../patches/proposals/0270-wifi-mt6797-count-the-data-frames-delivered-to-mac80211-at-the-data-end.patch)
+chunks; [0270](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0270-wifi-mt6797-count-the-data-frames-delivered-to-mac80211-at-the-data-end.patch)
 prints `rx_delivered=` (frames handed to mac80211) in place of the three
-dead counters; [0271](../../patches/proposals/0271-wifi-mt6797-record-the-received-rate-word-logging-only.patch),
+dead counters; [0271](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0271-wifi-mt6797-record-the-received-rate-word-logging-only.patch),
 behind `CONFIG_MT6797_RX_RATE_RECORD`, counts the receive vector's
 mode/rate of each queued data frame and prints the distinct values at the
 data end (`RX rates: mode/rate=count …`): the rate the access point sends
@@ -1238,7 +1238,7 @@ the history). 0269 is reverted as well: a queued-frame ceiling is runtime
 behaviour, not logging, and it landed in the same boot, so this boot
 cannot say which of the two starved receive. What probe boot 4 needed is
 done differently by
-[0274](../../patches/proposals/0274-wifi-mt6797-the-diagnostic-s-ceilings-stop-its-counts-not-the-window.patch):
+[0274](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0274-wifi-mt6797-the-diagnostic-s-ceilings-stop-its-counts-not-the-window.patch):
 the diagnostic's ceiling stays 8,192 and stops its own count (frames beyond
 it are delivered and counted apart, `beyond=` on the ccmp-stable end line);
 it never closes the data window or refuses delivery again.
@@ -1284,7 +1284,7 @@ supported than when it was queued. The fixed-rate sweep goes ahead of it.
 
 ## 13. Boot C (predeclared, 2026-10-25): the fixed-rate sweep, 6 → 54 Mbit/s
 
-**The change.** [0273](../../patches/proposals/0273-wifi-mt6797-make-the-data-descriptor-s-fixed-rate-code-a-build-option.patch)
+**The change.** [0273](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0273-wifi-mt6797-make-the-data-descriptor-s-fixed-rate-code-a-build-option.patch)
 puts the ordinary data descriptor's fixed rate code behind
 `CONFIG_MT6797_DATA_FIXED_RATE_CODE` (default 0x4b, OFDM 6 Mbit/s, the
 series' value); the lifecycle fragment sets 0x4c, OFDM 54 Mbit/s, the
@@ -1411,7 +1411,7 @@ pre-read control step still asked the connected lifetime's budget step
 diagnostic's transition; and the per-frame admission asked it too, so
 every frame beyond the ceiling was refused as `window_blocked` and the
 `beyond=` count could never move. 0274 is amended in place
-([0274 v2](../../patches/proposals/0274-wifi-mt6797-the-diagnostic-s-ceilings-stop-its-counts-not-the-window.patch)):
+([0274 v2](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0274-wifi-mt6797-the-diagnostic-s-ceilings-stop-its-counts-not-the-window.patch)):
 under the connected lifetime the budget step stops only on a missing
 budget, the pre-read sample ceilings are the 60-second window's alone, the
 count saturates and the frames beyond are delivered and counted apart.
@@ -1426,12 +1426,12 @@ cross, the fixture is the evidence and the boot records "not exercised".
 0262 (the TX-done rate record) moved the Kconfig context 0268 expects, and
 0273 rewrites the descriptor lines 0263 deleted; the repository checker
 orders series but does not apply them. Both are retired and re-expressed
-on the current tree as [0275](../../patches/proposals/0275-wifi-mt6797-record-the-data-phase-s-firmware-rate-words-as-a-histogram.patch)
-(the same record, rebased) and [0276](../../patches/proposals/0276-wifi-mt6797-rate-code-0-sends-ordinary-data-without-a-fixed-rate.patch)
+on the current tree as [0275](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0275-wifi-mt6797-record-the-data-phase-s-firmware-rate-words-as-a-histogram.patch)
+(the same record, rebased) and [0276](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0276-wifi-mt6797-rate-code-0-sends-ordinary-data-without-a-fixed-rate.patch)
 (rate code 0 is "no fixed rate at all", the vendor data form, one value of
-0273's option); the state-2 record is [0277](../../patches/proposals/0277-wifi-mt6797-update-the-station-record-at-state-2-after-authentication.patch).
+0273's option); the state-2 record is [0277](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0277-wifi-mt6797-update-the-station-record-at-state-2-after-authentication.patch).
 Both series were applied in order in the VM and the rate series' tree is
-identical to the boot D branch. [0271](../../patches/proposals/0271-wifi-mt6797-record-the-received-rate-word-logging-only.patch)
+identical to the boot D branch. [0271](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0271-wifi-mt6797-record-the-received-rate-word-logging-only.patch)
 is amended in place for its line buffer (96 bytes held eight entries only
 at small counts). The descriptor fixture now covers rate code 0.
 
@@ -1468,7 +1468,7 @@ per-frame figures are derived (rate ÷ depth); the probe's `rttcur`
 samples and the UDP counts are measured. One quantity limits both
 directions; this boot is its first direct attack.
 
-**The change.** [0278](../../patches/proposals/0278-wifi-mt6797-retire-ordinary-data-frames-on-credit-arrival.patch)
+**The change.** [0278](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0278-wifi-mt6797-retire-ordinary-data-frames-on-credit-arrival.patch)
 (`CONFIG_MT6797_DATA_CREDIT_RETIRE`): an ordinary data descriptor with no
 PID and no MCU status report, retired when the TC1 page credits returned
 since the frames submitted before it cover its own pages, in submission
@@ -1480,9 +1480,9 @@ instrument survives retirement: a submission timestamp read at the credit
 event (four early `join data credit retire:` lines, then one line at the
 data end: retired, expired, PID-pool faults, mean and maximum wait,
 unmatched pages, deepest in-flight count), beside the probe's in-chunk
-round trip. With it, [0275 v2](../../patches/proposals/0275-wifi-mt6797-record-the-data-phase-s-firmware-rate-words-as-a-histogram.patch)
+round trip. With it, [0275 v2](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0275-wifi-mt6797-record-the-data-phase-s-firmware-rate-words-as-a-histogram.patch)
 (the firmware rate words as a per-phase histogram) and
-[0279](../../patches/proposals/0279-wifi-mt6797-count-ordinary-data-completions-print-per-frame-lines-only-on-request.patch)
+[0279](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0279-wifi-mt6797-count-ordinary-data-completions-print-per-frame-lines-only-on-request.patch)
 (ordinary data completions counted into a status/rate histogram and a
 submit-to-completion latency histogram; per-frame lines only behind
 `CONFIG_MT6797_TX_PER_FRAME_RECORD`, off), so five chunks fit the sealed
@@ -1667,7 +1667,7 @@ result is read against the wait it measured, never against 3.48 ms flat.
 | 8 (boot F) | 104 | 2,286 | 26 Mbit/s |
 | 12 (boot G) | 156 | 3,429 | air-limited at 54 Mbit/s |
 
-**The change.** [0280](../../patches/proposals/0280-wifi-mt6797-make-the-data-depth-a-build-option-with-the-TC1-ledger-derived-from-it.patch)
+**The change.** [0280](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0280-wifi-mt6797-make-the-data-depth-a-build-option-with-the-TC1-ledger-derived-from-it.patch)
 makes the depth (`CONFIG_MT6797_CCMP_TX_DEPTH`, 1–16) a build option
 with the pages the host ledger admits derived from it, 13 a frame, so a
 build cannot carry one depth with another depth's ledger (owner's
@@ -1823,7 +1823,7 @@ report cannot name, or a receive-path pause) is a separate question; the
 sampled report below gives the first instrument that can name an air
 loss on a data frame.
 
-**Boot H: the sampled MCU status report ([0281](../../patches/proposals/0281-wifi-mt6797-request-the-MCU-status-report-for-one-ordinary-data-frame-in-N.patch), predeclared).** Retiring
+**Boot H: the sampled MCU status report ([0281](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0281-wifi-mt6797-request-the-MCU-status-report-for-one-ordinary-data-frame-in-N.patch), predeclared).** Retiring
 on credits removed both instruments that identified a data frame's rate
 and its submit-to-completion time (the histograms read `n=0`). Restore
 them by sampling, not by restoring their cost: request the MCU status
@@ -2069,7 +2069,7 @@ the ledger (§17).
 
 ## 19. Boot I (predeclared, 2026-10-25): backpressure toward mac80211, one variable
 
-**The change.** [0282](../../patches/proposals/0282-wifi-mt6797-stop-mac80211-s-queues-while-the-data-queue-is-nearly-full-with-the-queue-bound-its-own-option.patch)
+**The change.** [0282](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0282-wifi-mt6797-stop-mac80211-s-queues-while-the-data-queue-is-nearly-full-with-the-queue-bound-its-own-option.patch)
 (`CONFIG_MT6797_TX_BACKPRESSURE`): when the driver's data queue reaches
 its bound (eight frames, 12,400 bytes) the transmit entry stops
 mac80211's queues instead of letting the next frame arrive to be freed
@@ -2193,7 +2193,7 @@ quotes its stall-free chunks beside the whole run.
 ## 20. Boot J (predeclared, 2026-10-25): backpressure with the queue decoupled from the depth
 
 **The change.** 0282 amended in place
-([v2](../../patches/proposals/0282-wifi-mt6797-stop-mac80211-s-queues-while-the-data-queue-is-nearly-full-with-the-queue-bound-its-own-option.patch)):
+([v2](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0282-wifi-mt6797-stop-mac80211-s-queues-while-the-data-queue-is-nearly-full-with-the-queue-bound-its-own-option.patch)):
 the data queue's bound becomes its own option
 (`CONFIG_MT6797_DATA_TX_QUEUE_FRAMES`, default 64 frames, 100 kB of
 pageable memory, eight without the option), the stop mark is seven
@@ -2535,7 +2535,7 @@ shortfall. The acknowledged count trails the device's receipt by the
 acknowledgement's own delay, so the rate is a slight underestimate, the
 same in every chunk.
 
-**The queue's time series and the receive gaps.** [0283](../../patches/proposals/0283-wifi-mt6797-record-a-per-second-backpressure-series-and-receive-gaps.patch)
+**The queue's time series and the receive gaps.** [0283](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0283-wifi-mt6797-record-a-per-second-backpressure-series-and-receive-gaps.patch)
 (`CONFIG_MT6797_DATA_PHASE_SERIES`, logging only) prints, per second of
 the data phase, the stops, the wakes, the queue's high-water mark, the
 kilobytes delivered and the data frames queued, with the phase's start on
@@ -3019,7 +3019,7 @@ measurable. Any throughput move is a warning, not a win: it would mean
 something else changed with the framing.
 
 **The change, one variable.**
-[0284](../../patches/proposals/0284-wifi-mt6797-negotiate-WMM-and-carry-data-as-QoS-data-at-the-legacy-rate.patch)
+[0284](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0284-wifi-mt6797-negotiate-WMM-and-carry-data-as-QoS-data-at-the-legacy-rate.patch)
 (`CONFIG_MT6797_WMM_QOS_DATA`) on boot M's tree (depth 12, the 64-frame
 queue, 0283):
 
@@ -3178,7 +3178,7 @@ live device tree carries `ramoops@44410000` (`0xe0000`, records
 `0x1000`, console `0x10000`, ftrace `0x1000`, pmsg `0x20000`), which puts
 the console zone at `[0x444bf000, 0x444cf000)`, exactly Gemian's primary
 console zone, the cross-version layout the
-[Gemian baseline](../../docs/hardware/gemini-gemian-baseline.md#exact-active-ramoops-layout)
+[Gemian baseline](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md#exact-active-ramoops-layout)
 records. The reset path was: Gemian came up with `boot_reason=0` and
 `androidboot.bootreason=power_key`, a cold power-on. Retention is
 established only across warm resets; the owner's power-key restart was
@@ -3230,7 +3230,7 @@ answer; 0284 v2 adds the header it read.
 ## 26. Boot P (predeclared, 2026-10-25): the discriminating boot, WMM on and the records non-QoS, instrumented
 
 **The change, one variable against boot O.**
-[0284 v2](../../patches/proposals/0284-wifi-mt6797-negotiate-WMM-and-carry-data-as-QoS-data-at-the-legacy-rate.patch):
+[0284 v2](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0284-wifi-mt6797-negotiate-WMM-and-carry-data-as-QoS-data-at-the-legacy-rate.patch):
 `CONFIG_MT6797_WMM_QOS_DATA=y` with `CONFIG_MT6797_WMM_QOS_RECORDS`
 off: WMM negotiated and the host's QoS admission as in boot O, the BSS
 info and the station record left non-QoS (`ucIsQBSS`, `ucIsQoS` 0), as
@@ -3319,13 +3319,13 @@ approved by the owner and recorded before the boot that carries it.
 **The change.** Three proposals on boot P's tree, the records still
 non-QoS:
 
-- [0286](../../patches/proposals/0286-wifi-mt6797-admit-the-access-point-s-QoS-EAPOL-Key-whatever-its-TID.patch):
+- [0286](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0286-wifi-mt6797-admit-the-access-point-s-QoS-EAPOL-Key-whatever-its-TID.patch):
   with WMM the EAPOL gate admits any TID in descriptor byte 9's low
   nibble, on both layouts, and keeps the cipher nibble required zero for
   a clear EAPOL-Key; the delivery line records the admitted TID. Every
   other predicate is unchanged; the protected frames refused at byte 4
   stay refused, so the record shows how narrow the widening is.
-- [0287](../../patches/proposals/0287-wifi-mt6797-send-the-control-port-s-EAPOL-on-TID-6-with-WMM.patch):
+- [0287](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0287-wifi-mt6797-send-the-control-port-s-EAPOL-on-TID-6-with-WMM.patch):
   our own EAPOL frames carry TID 6 (AC_VO) in the security descriptor
   (byte 6, bits 4-6), the TID the access point uses. **The queue,
   confirmed from source:** the descriptor names its queue explicitly in
@@ -3338,7 +3338,7 @@ non-QoS:
   (`nicTxComposeSecurityFrameDesc`), and with the station record
   non-QoS the firmware builds a non-QoS header, so on this boot the TID
   is unlikely to reach the air at all.
-- [0285](../../patches/proposals/0285-wifi-mt6797-never-skip-a-refused-pre-key-frame-without-a-record.patch)
+- [0285](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0285-wifi-mt6797-never-skip-a-refused-pre-key-frame-without-a-record.patch)
   (logging only): a refused pre-key frame always leaves a record, with
   refusals on their own bound of 64 and the header line independent of
   configuration.
@@ -3425,7 +3425,7 @@ checks. 0288 counts a refusal only when both have refused.
 ## 28. Boot R (predeclared, 2026-10-25): QoS data admitted at the receive checks, one variable
 
 **The change.**
-[0289](../../patches/proposals/0289-wifi-mt6797-admit-QoS-data-on-any-TID-at-the-receive-checks.patch):
+[0289](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0289-wifi-mt6797-admit-QoS-data-on-any-TID-at-the-receive-checks.patch):
 with WMM, both the pairwise and the group receive check admit a QoS data
 frame on any TID whose QoS control holds only that TID (normal
 acknowledgment, no A-MSDU, no EOSP) and agrees with descriptor byte 9's
@@ -3436,7 +3436,7 @@ firmware delivers for data, QoS or not, so a native QoS data frame stays
 refused and named. The records' QoS declaration stays off; the 0x4c
 descriptor, the depth (12) and the ledger are untouched. Riding along,
 logging only:
-[0288](../../patches/proposals/0288-wifi-mt6797-name-every-data-frame-both-receive-checks-refuse.patch)
+[0288](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0288-wifi-mt6797-name-every-data-frame-both-receive-checks-refuse.patch)
 names every frame both checks refuse (the first 64 of a lifetime): the
 descriptor bytes and group set, the frame control, QoS control and HT
 control, the PN's order against the receive context, and the first field
@@ -3590,14 +3590,14 @@ boots K–N, whose SSH connected, it is false. Tests:
 
 **The changes, one declared boot (the owner's order).**
 
-- [0290](../../patches/proposals/0290-wifi-mt6797-discard-the-group-LLC-mismatch-class-as-the-vendor-does-and-name-status-bits.patch)
+- [0290](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0290-wifi-mt6797-discard-the-group-LLC-mismatch-class-as-the-vendor-does-and-name-status-bits.patch)
   (receive): the CCMP path recognises the group LLC-mismatch class with
   the existing `data-rx.h` decoder and discards it as the vendor does.
   It is never delivered, the group PN is unchanged, and the first eight
   are named with the type or length word (`join data LLC mismatch
   discarded: ... type=`). Every refusal record also names the status
   bits that differ from `0xc000` (`status=llc-mis`, and so on).
-- [0291](../../patches/proposals/0291-wifi-mt6797-transmit-QoS-data-on-any-TID-each-refusal-named.patch)
+- [0291](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0291-wifi-mt6797-transmit-QoS-data-on-any-TID-each-refusal-named.patch)
   (transmit): QoS data is admitted on any TID 0–7 with normal
   acknowledgment, no A-MSDU and no EOSP, and counted per TID
   (`tx_tid=`). The descriptor stays TID 0 on TC1, the vendor's non-QoS
@@ -3671,7 +3671,7 @@ population where A-MPDU sub-frames and block-ack sessions appear, all
 of them per TID.
 
 The fix is
-[0292](../../patches/proposals/0292-wifi-mt6797-keep-one-CCMP-replay-counter-per-TID.patch),
+[0292](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0292-wifi-mt6797-keep-one-CCMP-replay-counter-per-TID.patch),
 its own change, predeclared as security-relevant in §30.
 
 **Throughput: WMM cost no measurable throughput.**
@@ -3728,7 +3728,7 @@ the full five-chunk measurement, a clean verdict). Three confirmations:
 ## 30. Boot T (predeclared, 2026-10-25): one CCMP replay counter per TID, a security-relevant change
 
 **The change.**
-[0292](../../patches/proposals/0292-wifi-mt6797-keep-one-CCMP-replay-counter-per-TID.patch)
+[0292](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0292-wifi-mt6797-keep-one-CCMP-replay-counter-per-TID.patch)
 is security-relevant and declared as such. Both the pairwise and the
 group context keep eight replay counters, indexed from descriptor byte
 9's TID nibble (`ucTidSecMode` bits 0–3), the same per-TID keying as the
@@ -3874,7 +3874,7 @@ refusals for a change of shape.
 ## 31. Boot U (predeclared, 2026-10-25): HT capability advertised, the descriptor unchanged
 
 **The change.**
-[0293](../../patches/proposals/0293-wifi-mt6797-advertise-HT-on-5-GHz-with-the-data-rate-still-fixed.patch)
+[0293](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0293-wifi-mt6797-advertise-HT-on-5-GHz-with-the-data-rate-still-fixed.patch)
 (`MT6797_HT_CAPABILITY`, set in the lifecycle fragment) is the cheap HT
 entry, capabilities only.
 
@@ -3967,7 +3967,7 @@ at best.
 ## 32. Boot V (predeclared, 2026-10-25): receive batching re-admitted on boot U's tree
 
 **The change.** `CONFIG_MT6797_HIF_RX_BATCH=y` in the lifecycle fragment,
-with [0268](../../patches/proposals/0268-wifi-mt6797-receive-by-the-enhanced-status-block-and-aggregated-reads.patch)
+with [0268](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0268-wifi-mt6797-receive-by-the-enhanced-status-block-and-aggregated-reads.patch)
 unchanged and still in the series. Once per pass it reads the enhanced
 status block, then reads each queue's frames in one aggregated
 data-port transfer. When it was measured (boot 4 of 0268) it was
@@ -4103,7 +4103,7 @@ guard-interval and LDPC bits stay clear (the long guard interval we
 advertise). The option's range stopped at `0x4f`, so `0x87` would have
 been refused by the configuration and silently replaced by the 6 Mbit/s
 default.
-[0294](../../patches/proposals/0294-wifi-mt6797-admit-an-HT-rate-code-as-the-fixed-data-rate.patch)
+[0294](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0294-wifi-mt6797-admit-an-HT-rate-code-as-the-fixed-data-rate.patch)
 widens the range to the vendor's 8-bit codes and documents the HT mode;
 no code changes. Management and security frames keep OFDM 6 Mbit/s.
 Everything else is boot V's tree: batching on, HT advertised, the
@@ -4259,7 +4259,7 @@ the aggregation after it, so a later block-ack failure cannot be
 attributed to the records.
 
 **The change.** `CONFIG_MT6797_WMM_QOS_RECORDS=y` (off since boot P) and
-[0295](../../patches/proposals/0295-wifi-mt6797-declare-the-access-point-s-HT-in-the-post-association-records.patch)
+[0295](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0295-wifi-mt6797-declare-the-access-point-s-HT-in-the-post-association-records.patch)
 `CONFIG_MT6797_HT_RECORDS=y` in the lifecycle fragment, on boot W's tree.
 The fields follow the vendor structures (`nic_cmd_event.h`, the vendor's kernel).
 Only the post-association records change, the ones the vendor AIS path
@@ -4448,7 +4448,7 @@ Rate adaptation (parked on an unanswered firmware question) and power
 save (an idle and latency item) stay off the throughput queue.
 
 **The change.**
-[0296](../../patches/proposals/0296-wifi-mt6797-let-the-firmware-aggregate-transmit-to-an-HT-access-point.patch)
+[0296](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0296-wifi-mt6797-let-the-firmware-aggregate-transmit-to-an-HT-access-point.patch)
 (`CONFIG_MT6797_TX_AMPDU=y` in the lifecycle fragment, on boot X's tree):
 in the state-3 station record that declares the access point's HT,
 

@@ -30,7 +30,7 @@ Executable drafts remain private and refuse execution at their staging paths;
 promotion requires a durable disabled gate. Offline fixtures cannot supply those
 runtime facts. The
 [queue](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/project/experiment-queue.json) inventories readiness; the
-[roadmap](../../../docs/ROADMAP.md) alone schedules work.
+[roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) alone schedules work.
 
 ## Hypothesis and existing evidence
 

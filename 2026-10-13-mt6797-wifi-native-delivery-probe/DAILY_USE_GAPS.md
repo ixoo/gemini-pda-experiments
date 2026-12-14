@@ -12,7 +12,7 @@ Daily use here means the station:
 - carries ordinary traffic, idle or busy.
 
 The demonstrated base is in
-[HARDWARE_SUPPORT](../../docs/HARDWARE_SUPPORT.md) and the
+[HARDWARE_SUPPORT](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md) and the
 [lifecycle result](LIFECYCLE_RESULT.md): repeated WPA2-PSK lifetimes on one
 boot, reconnection after the access point's own loss, and the
 [boot AV](THROUGHPUT_SERIES_RESULT.md#rate-control-against-the-fixed-rate-2026-10-27-boot-av)

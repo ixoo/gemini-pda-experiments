@@ -139,15 +139,15 @@ Candidate AP uses exact Candidate AO lineage:
 
 New logical patches:
 
-- [`0099`](../../patches/v7.1.3/0099-dt-bindings-mediatek-gate-MT6797-I2C-with-DVFSP-handoff.patch)
+- [`0099`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0099-dt-bindings-mediatek-gate-MT6797-I2C-with-DVFSP-handoff.patch)
   adds the access-controller binding contract;
-- [`0100`](../../patches/v7.1.3/0100-soc-mediatek-require-ready-MT6797-DVFSP-handoff-supplier.patch)
+- [`0100`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0100-soc-mediatek-require-ready-MT6797-DVFSP-handoff-supplier.patch)
   adds the supplier API, terminal bind gate, consumer clock validation and
   compile-only PM callbacks;
-- [`0101`](../../patches/v7.1.3/0101-i2c-mediatek-require-MT6797-DVFSP-handoff.patch)
+- [`0101`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0101-i2c-mediatek-require-MT6797-DVFSP-handoff.patch)
   places the readiness check before I2C resources/MMIO initialization and adds
   durable quietness counters;
-- [`0102`](../../patches/v7.1.3/0102-arm64-dts-mediatek-enable-childless-Gemini-I2C6-after-handoff.patch)
+- [`0102`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0102-arm64-dts-mediatek-enable-childless-Gemini-I2C6-after-handoff.patch)
   removes active I2C6 policy/children and adds the access-controller link.
 
 The selected series is

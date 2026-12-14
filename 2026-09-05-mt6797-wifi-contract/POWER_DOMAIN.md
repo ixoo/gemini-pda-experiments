@@ -98,10 +98,10 @@ must hold the independent reset across island activation until preparation
 has succeeded, and must propagate failure before releasing it.
 Selected reset helper.
 
-Local [patch 0090](../../patches/v7.1.3/0090-watchdog-mtk-expose-MT6797-TOPRGU-resets.patch)
+Local [patch 0090](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0090-watchdog-mtk-expose-MT6797-TOPRGU-resets.patch)
 already describes TOPRGU CONMCU bit 12; it is an existing
 integration input, not a new reset provider to duplicate. Local MT6351
-[patch 0015](../../patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
+[patch 0015](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
 describes VCN rails, but its ordinary enable/voltage operations do not
 provide the wrapper's VCN28 hardware-control selection. Its VCN33 BT/Wi-Fi
 entries also share one voltage selector while exposing distinct enable
@@ -112,8 +112,8 @@ The WMT, WLAN and existing power owners also share the windows described in
 [OWNERSHIP.md](OWNERSHIP.md). Reuse the existing SPM, infracfg and TOPRGU
 providers. A second whole-window mapping or a whole AP-DMA reset would create
 resource conflicts. Local patches
-[0047](../../patches/v7.1.3/0047-pmdomain-mediatek-add-MT6797-MFG-domains.patch)
-and [0050](../../patches/v7.1.3/0050-pmdomain-mediatek-use-MT6797-MFG-52MHz-preclock.patch)
+[0047](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0047-pmdomain-mediatek-add-MT6797-MFG-domains.patch)
+and [0050](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0050-pmdomain-mediatek-use-MT6797-MFG-52MHz-preclock.patch)
 separately extend MFG SRAM offsets
 and preclocks; they neither implement nor admit CONN.
 
@@ -201,7 +201,7 @@ not authorize a new register probe or device session.
 
 This leaves a concrete kernel destination and admission behavior to implement,
 with the island data already determined. It does not wait for A72, a new
-baseline boot or calibration history. The [roadmap](../../docs/ROADMAP.md)
+baseline boot or calibration history. The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md)
 alone orders the remaining work. No candidate, device readiness or hardware
 support is promoted.
 

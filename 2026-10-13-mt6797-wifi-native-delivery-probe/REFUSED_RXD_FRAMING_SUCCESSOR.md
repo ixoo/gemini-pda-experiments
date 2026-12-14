@@ -89,7 +89,7 @@ normal review; this internal non-certifying archive is not an upstream submissio
 
 ## Authored C9 input
 
-[Proposal 0199](../../patches/proposals/0199-wifi-mt6797-retain-refused-descriptor-framing-hints.patch)
+[Proposal 0199](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0199-wifi-mt6797-retain-refused-descriptor-framing-hints.patch)
 adds the two fields and validity bit to the HIF result, guarded capture within
 the existing refusal, and one separate MAC failure line. It adds no helpers,
 cache or register access. Other source files and all MAC code outside the

@@ -76,7 +76,7 @@ inconclusive static result into a new requirement for non-default RF bytes.
 [NORMAL_COMMAND.md](NORMAL_COMMAND.md) owns the completed host transaction
 helper and its submission-versus-observation boundary. This investigation adds
 no radio action budget, device operation or global hardware-admission gate.
-Ordered work remains owned by [the roadmap](../../docs/ROADMAP.md).
+Ordered work remains owned by [the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 Validation was read-only retained-file inspection and source/tool capability
 review. No calibration precedence, decoded handler, firmware/record pairing,

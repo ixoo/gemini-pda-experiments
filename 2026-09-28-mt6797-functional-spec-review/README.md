@@ -22,7 +22,7 @@ and [bounded WPA2 lifecycle](../2026-10-07-mt6797-wifi-phase-b-join/RUNTIME_31_R
 supersede the earlier first-execution prerequisites below. Retain the example
 errors, mode-specific framing, global DMA visibility and acquisition caveats
 as documentary constraints; they neither revoke those results nor select a
-new boot. The [roadmap](../../docs/ROADMAP.md) owns current ordering.
+new boot. The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) owns current ordering.
 
 ## Question and provenance
 
@@ -41,11 +41,11 @@ page image or copied implementation is included here; this note records
 independently written analysis and technical facts. The source remains private.
 
 Repository baseline when recording: `0611803028c1ce5f28af221557602573557e0097`.
-Comparison inputs are the [Wi-Fi contract](../../docs/hardware/mt6797-wifi.md),
+Comparison inputs are the [Wi-Fi contract](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-wifi.md),
 [HIF DMA analysis](../2026-09-05-mt6797-wifi-contract/HIF_DMA_CONTRACT.md),
 [PIO design](../2026-09-05-mt6797-wifi-contract/PIO_TRANSPORT_DESIGN.md),
 [INIT RX span](../2026-09-05-mt6797-wifi-contract/INIT_CREDITS_RX.md),
-[I2C6 boundary](../../docs/hardware/da921x-i2c6-a72.md) and
+[I2C6 boundary](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/da921x-i2c6-a72.md) and
 [thermal freshness audit](../2026-09-04-mt6797-thermal-snapshot/SENSOR_FRESHNESS_AUDIT.md).
 These records retain their own source and hardware provenance. Agreement with
 this document does not prove that their vendor sources are independent of it.
@@ -116,11 +116,11 @@ The reference strengthens existing transport and shared-resource reasoning.
 It does not resolve CONSYS writer exclusion, effective EMI domain routing,
 overlapping-region priority, HIF ADDR2/fabric translation, rail sequencing or
 thermal freshness. Low FIFO addresses in examples cannot settle the bit-32
-alias question. The [support matrix](../../docs/HARDWARE_SUPPORT.md) receives
+alias question. The [support matrix](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md) receives
 no promotion; existing candidate and session budgets remain unchanged.
 
 The follow-up proposed at review time was HIF executor review, then PIO
 execution after EMI/power ownership, with DMA visibility/translation and
 thermal acquisition treated separately. See the reconciliation above for work
-that subsequently landed and the [roadmap](../../docs/ROADMAP.md) for current
+that subsequently landed and the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) for current
 ordering. Firmware/calibration bytes and source document stay private.

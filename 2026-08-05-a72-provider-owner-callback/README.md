@@ -35,12 +35,12 @@ remain closed.
 
 ## Provenance
 
-- Patch: [0172](../../patches/v7.1.3/0172-arm64-add-provider-owner-callback-refusal-boundary.patch)
+- Patch: [0172](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0172-arm64-add-provider-owner-callback-refusal-boundary.patch)
 - Patch SHA-256: `becd82625a362af8bf46e91cfb6bfe439fc72b6fec612fcbd3c2eaf9d7b1ce87`
 - Patch bytes: `13512`
 - Source commit used to generate the patch: `826f6ef07`
 - Profile: `a72-p24-provider-owner-refusal`
-- Series: [canonical series](../../patches/series)
+- Series: [canonical series](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/series)
 - Validated repository commit: `5e6c3f07915aa2816ebd918c82057fb1683bfc46`
 
 ## Safety and nonclaims

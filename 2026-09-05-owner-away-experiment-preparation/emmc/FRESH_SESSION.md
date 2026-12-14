@@ -63,4 +63,4 @@ and wait for recovery instructions; do not restart it on your own.
 
 This wording is prepared, not delivered as a request to boot. Any shutdown needed
 before physical selection remains a separately coordinated action. The owning
-[roadmap](../../../docs/ROADMAP.md) determines subsequent work order.
+[roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) determines subsequent work order.

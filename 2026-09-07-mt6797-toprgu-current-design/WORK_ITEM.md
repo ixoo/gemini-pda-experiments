@@ -10,9 +10,9 @@
   MT6797-wide ownership of restart bit 4 and priority relative to PSCI. Sol
   Medium integration review follows before implementation.
 - **Frozen inputs:** repository parent `bcfce71133dd70d80b60988000df0a8eb836df19`;
-  historical patches [0081](../../patches/v7.1.3/0081-watchdog-mtk-set-MT6797-auto-restart-mode.patch),
-  [0087](../../patches/v7.1.3/0087-watchdog-mtk-prioritize-MT6797-TOPRGU-restart.patch)
-  and [0090](../../patches/v7.1.3/0090-watchdog-mtk-expose-MT6797-TOPRGU-resets.patch);
+  historical patches [0081](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0081-watchdog-mtk-set-MT6797-auto-restart-mode.patch),
+  [0087](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0087-watchdog-mtk-prioritize-MT6797-TOPRGU-restart.patch)
+  and [0090](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0090-watchdog-mtk-expose-MT6797-TOPRGU-resets.patch);
   the [2026-09-05 TOPRGU readiness assessment](../2026-09-05-mt6797-toprgu-upstream-preparation/README.md)
   and [source receipt](../2026-09-05-mt6797-toprgu-upstream-preparation/results/source-review.json);
   Candidate AB's [experiment](../2026-07-20-mt6797-kernel-restart-diagnostic/README.md)

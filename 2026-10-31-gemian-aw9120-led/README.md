@@ -38,7 +38,7 @@ that Gemian reaches it through a private `/proc` ABI rather than the LED class.
   `aw9120_led@2c` child absent from the public board source.
 - Retained Gemian boot logs and the live I2C client list:
   [i2c reuse audit](../2026-07-14-upstream-mt6797-coverage-audit/results/i2c-mt6797-controller-reuse-20260714.txt).
-- Live baseline: [Gemian hardware baseline](../../docs/hardware/gemini-gemian-baseline.md#aw9120-indicator-leds).
+- Live baseline: [Gemian hardware baseline](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md#aw9120-indicator-leds).
 
 ## Safety assessment
 
@@ -124,7 +124,7 @@ appearance, and whether an external Gemian component calls `SetCapsLock`.
 
 ## Follow-up
 
-- Durable summary: [AW9120 indicator LEDs](../../docs/hardware/aw9120-led.md).
+- Durable summary: [AW9120 indicator LEDs](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/aw9120-led.md).
 - Next discriminating step: read the live `/proc/aw9120_reg` dump and the
   class LED `max_brightness` values without writing, then light one known
   channel (block 1 green, 3.5 mA, low PWM) in an attended session.

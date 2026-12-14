@@ -5,7 +5,7 @@ uncertain transition error. After a failed OFF callback, generic PM-domain
 state may remain ON and skip a later ON callback. A future shared CONSYS owner
 therefore needs to check the latch after resume and before every hardware use.
 
-The [query patch](../../patches/proposals/0013-pmdomain-mediatek-expose-retained-child-domain-fault.patch)
+The [query patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0013-pmdomain-mediatek-expose-retained-child-domain-fault.patch)
 adds `mtk_pm_domain_fault()` for a valid, attached direct-control domain. It
 returns the retained error, zero when none has been latched, `-EOPNOTSUPP`
 for a domain without the retention flag, and `-EINVAL` for a null or

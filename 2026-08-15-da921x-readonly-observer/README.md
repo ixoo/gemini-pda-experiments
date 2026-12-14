@@ -189,7 +189,7 @@ evidence. The failure boundary is before the available runtime transports.
 
 ## Follow-up
 
-See the ordered next action in [`docs/ROADMAP.md`](../../docs/ROADMAP.md). Do not
+See the ordered next action in [`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). Do not
 repeat the observer image. Use one matched current-tree provider-only control
 with the observer disabled to distinguish the added four live reads from a
 pre-existing current-kernel/container regression. Provider setters, hardware

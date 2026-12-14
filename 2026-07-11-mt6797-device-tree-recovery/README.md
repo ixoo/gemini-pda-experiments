@@ -63,7 +63,7 @@ semantics and identify downstream binding conventions.
   `0x6b` is the running charger driver.
 
 The durable interpreted output is the
-[MT6797 live resource map](../../docs/hardware/mt6797-live-resource-map.md).
+[MT6797 live resource map](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-live-resource-map.md).
 
 ## Limitations
 

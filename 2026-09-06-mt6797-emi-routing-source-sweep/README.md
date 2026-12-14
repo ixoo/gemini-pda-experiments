@@ -136,4 +136,4 @@ explicit MT6797 arbitration rule with applicability conditions. An independent,
 separately admitted observation of active regions at the WLAN-loading epoch is
 still required after any source-only rule resolution. This is not a proposed
 MMIO probe, fault trigger or permission to execute one. No adjacent work starts
-here; [the roadmap](../../docs/ROADMAP.md) remains the sole ordered-work owner.
+here; [the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) remains the sole ordered-work owner.

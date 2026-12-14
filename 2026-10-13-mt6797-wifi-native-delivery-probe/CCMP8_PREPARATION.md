@@ -30,7 +30,7 @@ all existing named profiles and series remain unchanged.
 The [build record](results/ccmp8-build-validation.json) records package and
 source checks. Compilation covered the kernel and 123 DTBs; ordinary package
 validation and fetch verified the exact inventory and provenance. No DT change
-or schema test. The [compositor](build-ccmp-candidate-8.py) pins the real package,
+or schema test. The [compositor](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-candidate-8.py) pins the real package,
 C32 parent, configuration and exact private 64-member RAM root. No fabricated
 receipt or substitute parent. All six private candidate members independently
 match size/hash/mode. Config, DT and RAM identities equal C7 byte-for-byte;

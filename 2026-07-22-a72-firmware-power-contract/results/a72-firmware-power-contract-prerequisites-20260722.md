@@ -279,7 +279,7 @@ The capture must answer these decision-changing questions:
 ## 8. Why draft patch 0093 remains unselectable
 
 Draft patch
-[`0093-soc-mediatek-enable-MT6797-A72-power-sequence.patch`](../../../patches/v7.1.3/0093-soc-mediatek-enable-MT6797-A72-power-sequence.patch)
+[`0093-soc-mediatek-enable-MT6797-A72-power-sequence.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0093-soc-mediatek-enable-MT6797-A72-power-sequence.patch)
 has SHA-256 `25919426c790a8f34945070c5f76aea678470708de0c2204c0691a19c41c936f`.
 It must not be edited in place or selected because:
 

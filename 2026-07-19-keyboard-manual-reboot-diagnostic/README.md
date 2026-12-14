@@ -64,7 +64,7 @@ matrix polling/keymap, CPU, storage, USB, or network hardware policy.
 The profile
 `observability-fbcon-rotation-keyboard-wrrd-manual-reboot` applies the exact W
 fragment stack, followed by
-[`configs/gemini-keyboard-manual-reboot.fragment`](../../configs/gemini-keyboard-manual-reboot.fragment).
+[`configs/gemini-keyboard-manual-reboot.fragment`](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-keyboard-manual-reboot.fragment).
 Its resolved forced command line must equal W's command line after deleting
 only the single `console=tty2` token. The resulting console list is exactly:
 

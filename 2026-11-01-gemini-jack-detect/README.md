@@ -20,7 +20,7 @@ then follows three unplug and replug cycles, with one PMIC interrupt per change.
 
 It is falsified if the control does not follow the jack or the interrupt never
 fires. Telling a headset from headphones, the headset microphone and the buttons
-are later stages of the [driver plan](../../docs/hardware/mt6351-accdet.md).
+are later stages of the [driver plan](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6351-accdet.md).
 
 ## Why not first read the stock IRQ counts
 
@@ -153,6 +153,6 @@ a jack event yet.
 
 ## Follow-up
 
-- [MT6351 ACCDET contract and driver plan](../../docs/hardware/mt6351-accdet.md)
+- [MT6351 ACCDET contract and driver plan](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6351-accdet.md)
 - Cheap check on any fresh boot: load and play once with the headphones out, then read the count.
 - Next stages: headset classification with the detection unit, the headset microphone, the buttons.

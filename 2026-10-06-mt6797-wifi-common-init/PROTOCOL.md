@@ -94,4 +94,4 @@ reviewed recovery. A WLAN-stage failure behaves as in the earlier scan boots.
 - **Common init passes, scan still zero.** Common init is not sufficient on its
   own; compare the remaining vendor differences offline.
 - Unexpected heat, power or recovery behaviour: follow
-  [SAFETY.md](../../docs/SAFETY.md).
+  [SAFETY.md](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md).

@@ -13,7 +13,7 @@ CPU-online refusal.
 That boot observed HPS disabled and CPU0–4 online. Its early command line and
 initial SMP log had already wrapped out of the retained console, so the exact
 boot-limit cause remains an inference. The
-[historical LK handoff](../../docs/hardware/gemini-gemian-baseline.md#boot-handoff-and-storage-boundary)
+[historical LK handoff](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md#boot-handoff-and-storage-boundary)
 and the freshly checked source explain a narrow candidate correction.
 
 At the vendor's LK, the non-FPGA

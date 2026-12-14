@@ -10,16 +10,16 @@
 | Device variant | Planet Gemini PDA, MT6797 |
 | Date(s) | 2026-08-05 |
 | Investigator(s) | Julien Etienne; OpenAI Codex |
-| Tracking issue | [Roadmap A41](../../docs/ROADMAP.md) |
+| Tracking issue | [Roadmap A41](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) |
 | Kernel | Linux `7.1.3` |
 | Implementation state | `PARTIAL_FAIL_CLOSED` |
 | A41 complete | `no` |
 
 ## Question or hypothesis
 
-Do patches [0148](../../patches/v7.1.3/0148-arm64-add-a-fail-closed-late-CPU-profile-lifecycle.patch)
-and [0149](../../patches/v7.1.3/0149-arm64-mediatek-register-blocked-MT6797-A72-profile.patch),
-when applied after the exact [patch 0092](../../patches/v7.1.3/0092-arm64-mediatek-gate-MT6797-A72-PSCI-boot.patch)
+Do patches [0148](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0148-arm64-add-a-fail-closed-late-CPU-profile-lifecycle.patch)
+and [0149](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0149-arm64-mediatek-register-blocked-MT6797-A72-profile.patch),
+when applied after the exact [patch 0092](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0092-arm64-mediatek-gate-MT6797-A72-PSCI-boot.patch)
 reject gate, add a default-off and isolated A41 profile that is blocked before
 READY or any production capability mutation while the existing veto continues
 to prevent CPU_ON?
@@ -39,7 +39,7 @@ commit path exists, that CPU8 or CPU9 can start, or that A41 is complete.
 - Exact pre-`0148` source commit:
   `df9447fb8be9b03a643b00111dd25f6ce62be719` (tree
   `265ffcaf56d7ec453e0dd017f19a5373a13960ba`).
-- Selected repository [manifest profile](../../kernel/manifest.json):
+- Selected repository [manifest profile](https://github.com/ixoo/gemini-pda-linux/blob/main/kernel/manifest.json):
   `observability-fbcon-rotation-keyboard-wrrd-manual-reboot-smp8-a72-reject-gate-a41`.
 - Selected profile
   [fragment](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/configs/gemini-a72-a41.fragment): default-off A41 selection
@@ -48,9 +48,9 @@ commit path exists, that CPU8 or CPU9 can start, or that A41 is complete.
   [`patches/series-a72-reject-gate-a41`](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/patches/series-a72-reject-gate-a41).
 - Pre-A41 reject-gate source-state identity:
   `2ef15df475d00e5ae0f85a1f25866cd4267a407af974b5c8cf992ad2e15e0a9b`.
-- Patch SHA-256 values: [0148](../../patches/v7.1.3/0148-arm64-add-a-fail-closed-late-CPU-profile-lifecycle.patch)
+- Patch SHA-256 values: [0148](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0148-arm64-add-a-fail-closed-late-CPU-profile-lifecycle.patch)
   `953a990c6c9f0f91822b9923a2adf6ebf71e326ea5c570dd133c4178059750fb`;
-  [0149](../../patches/v7.1.3/0149-arm64-mediatek-register-blocked-MT6797-A72-profile.patch)
+  [0149](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0149-arm64-mediatek-register-blocked-MT6797-A72-profile.patch)
   `3c0911601d73ba73cce6a122d62df4e4f0273aeb9474e81c871aba2214feadc0`.
 - Ordered configuration-input SHA-256:
   `ef8a5a3fe57629be71f466008afad67183f5184f9acc2faaddff999c6fe4048e`.
@@ -158,6 +158,6 @@ support and is not a boot candidate.
 
 ## Follow-up
 
-[The roadmap](../../docs/ROADMAP.md) remains the sole owner of ordered project
+[The roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) remains the sole owner of ordered project
 work. This record does not authorize a build, deployment, boot, CPU_ON attempt,
 or device action.

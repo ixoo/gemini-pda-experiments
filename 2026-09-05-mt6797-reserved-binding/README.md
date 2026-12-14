@@ -10,7 +10,7 @@
 | Device variant | Gemini PDA target; no device accessed |
 | Date | 2026-09-05 |
 | Investigator | Codex-assisted implementation; non-certifying archive |
-| Tracking | [Roadmap](../../docs/ROADMAP.md) |
+| Tracking | [Roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) |
 
 ## Question and provenance
 
@@ -110,4 +110,4 @@ this descriptor while continuing to refuse active entry. The host shims do not
 prove actual Linux reference behavior, linkage, boot resource correctness, or
 hardware support. The subsequent [Buildbox acceptance](BUILD_RESULT.md) records
 real kernel compilation, source/object identities and linkage. No physical test
-ran. Ordered follow-up remains in the [roadmap](../../docs/ROADMAP.md).
+ran. Ordered follow-up remains in the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

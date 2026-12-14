@@ -34,12 +34,12 @@ inference:
 | Question | Read value | Consequence |
 | --- | --- | --- |
 | Lane rate (H3) | `PLL_CON2` `0x43b13b13`, `PLL_CON0` `0xf0002001` | Exactly 880 Mbit/s. Mode clock 146667 kHz |
-| S2Q field (the [bsg100 audit](../2026-07-13-bsg100-gemini-linux-comparison/results/fbcon-commit-035d4b0-20260716.md) flagged a mismatch) | `0x2000` | [0039](../../patches/v7.1.3/0039-phy-mediatek-add-MT6797-MIPI-DSI-TX-support.patch) writes this value; the vendor's bit layout agrees |
+| S2Q field (the [bsg100 audit](../2026-07-13-bsg100-gemini-linux-comparison/results/fbcon-commit-035d4b0-20260716.md) flagged a mismatch) | `0x2000` | [0039](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0039-phy-mediatek-add-MT6797-MIPI-DSI-TX-support.patch) writes this value; the vendor's bit layout agrees |
 | D-PHY timing | `TIMCON0-3` `0x080f0708 0x10280c20 0x0a280100 0x00102406` | Use these at 880 Mbit/s |
 | Video timing | VSA 3, VBP 15, VFP 10, word counts 28/148/116 | Vendor formula confirmed. Patch 0043's mode had them in the wrong slots |
 | Link mode | `MODE_CTRL` 3, `TXRX_CTRL` `0x1003c` | Burst, four lanes, clock LP between lines, EOT on |
-| Routes | The MMSYS selector values | The [0031](../../patches/v7.1.3/0031-soc-mediatek-mtk-mmsys-add-MT6797-routes-and-resets.patch) table gives exactly these for the 12-block path |
-| Mutex | `M0_MOD` `0x5fcb400`, `M0_SOF` `0x41` | [0029](../../patches/v7.1.3/0029-soc-mediatek-mtk-mutex-add-MT6797-support.patch)'s bits match, plus PWM0, which the path omits |
+| Routes | The MMSYS selector values | The [0031](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0031-soc-mediatek-mtk-mmsys-add-MT6797-routes-and-resets.patch) table gives exactly these for the 12-block path |
+| Mutex | `M0_MOD` `0x5fcb400`, `M0_SOF` `0x41` | [0029](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0029-soc-mediatek-mtk-mutex-add-MT6797-support.patch)'s bits match, plus PWM0, which the path omits |
 | OVL cascade | `DATAPATH_CON` 1, 5, 5 | Both two-layer overlays need background input; the common code set it on one |
 | Reset | `LCM_RST_B` 1 | Out of reset through MMSYS, as the source says |
 
@@ -48,7 +48,7 @@ NT36672 path through a full suspend, `lcm_poweron`, the bias writes and
 `lcm_resume` at 3.3 s, on every boot, and works afterward. So the table in the
 vendor kernel drives this unit's panel, whatever the silicon. It is behaviour, not
 identity. The retained binary of that vendor kernel holds that table: all 181 writes
-in [0043](../../patches/v7.1.3/0043-drm-panel-novatek-nt36672e-add-gemini-descriptor.patch)
+in [0043](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0043-drm-panel-novatek-nt36672e-add-gemini-descriptor.patch)
 match, byte for byte and in order, at one 72-byte-entry table followed by sleep-out.
 So the generated table is the one this unit runs.
 
@@ -58,12 +58,12 @@ findings are used here, reimplemented, after reading the code they apply to:
 
 - **DSI interrupt.** It is unmasked at probe while the loader's engine is live. On
   its unit that hung CPU0. Fixed by keeping it masked until the engine is reset
-  ([0495](../../patches/proposals/0495-drm-mediatek-dsi-keep-the-IRQ-masked-until-the-engin.patch)).
+  ([0495](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0495-drm-mediatek-dsi-keep-the-IRQ-masked-until-the-engin.patch)).
 - **Command mode.** The engine reset does not clear video mode, so a transfer waits
-  for a `VM_DONE` that never comes ([0496](../../patches/proposals/0496-drm-mediatek-dsi-select-command-mode-after-the-engin.patch)).
+  for a `VM_DONE` that never comes ([0496](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0496-drm-mediatek-dsi-select-command-mode-after-the-engin.patch)).
 - **First frame interrupt.** It can arrive before the CRTC has a state. Its fix
   enables then disables the OVL clock at probe, which would close the gate under the
-  loader's running scanout. [0503](../../patches/proposals/0503-drm-mediatek-quiesce-OVL-and-RDMA-interrupts-only-be.patch)
+  loader's running scanout. [0503](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0503-drm-mediatek-quiesce-OVL-and-RDMA-interrupts-only-be.patch)
   quiesces only behind a gate it finds open, and leaves the gate alone.
 
 ## T0: the loader's state on the mainline station
@@ -99,14 +99,14 @@ Three bugs stopped it there:
 
 - The master failed with "Failed to find disp-mutex node": the MT6797 mutex was in
   `mtk-mutex` but not in the DRM component table. No bind or modeset ran. Fixed by
-  [0504](../../patches/proposals/0504-drm-mediatek-recognise-the-MT6797-display-mutex.patch).
+  [0504](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0504-drm-mediatek-recognise-the-MT6797-display-mutex.patch).
 - Unload oopsed in `__mtk_clk_simple_remove`, an upstream gap: remove lacks probe's
   fallback for drivers registered without a DT match. It left that boot's `mtk-mmsys`
   stuck and the kernel tainted. Fixed by
-  [0505](../../patches/proposals/0505-clk-mediatek-find-the-clock-description-on-remove-wi.patch),
+  [0505](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0505-clk-mediatek-find-the-clock-description-on-remove-wi.patch),
   built-in code, so it needs an image.
 - A WARN in `mipi_dsi_detach` when the host unloads first, fixed by
-  [0506](../../patches/proposals/0506-drm-panel-nt36672e-don-t-detach-twice-when-the-host.patch).
+  [0506](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0506-drm-panel-nt36672e-don-t-detach-twice-when-the-host.patch).
 
 The script's rc hid the failed unload, so it now exits non-zero on one.
 
@@ -165,9 +165,9 @@ T6 needs its own evidence first: the bias chip's readback and how to drive
   the live level, with no one at the device.
 - [`kms-frame.c`](kms-frame.c): sets the first output to a test frame, measures flips.
   `aarch64-linux-gnu-gcc -O2 -static -o kms-frame kms-frame.c`.
-- Patches [0495](../../patches/proposals/0495-drm-mediatek-dsi-keep-the-IRQ-masked-until-the-engin.patch)
-  to [0503](../../patches/proposals/0503-drm-mediatek-quiesce-OVL-and-RDMA-interrupts-only-be.patch),
-  and [`gemini-a53-station-display.fragment`](../../configs/gemini-a53-station-display.fragment),
+- Patches [0495](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0495-drm-mediatek-dsi-keep-the-IRQ-masked-until-the-engin.patch)
+  to [0503](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0503-drm-mediatek-quiesce-OVL-and-RDMA-interrupts-only-be.patch),
+  and [`gemini-a53-station-display.fragment`](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station-display.fragment),
   in the `mt6797-a53-station-a72` profile only.
 
 ## Observations
@@ -291,14 +291,14 @@ frame tests did not reach:
 
 - **The MM root clock.** Binding without `keep_firmware_fb` unregisters `simplefb`, the
   only holder of `mm_sel`. With the display off the root would close, and the gate check
-  in [0503](../../patches/proposals/0503-drm-mediatek-quiesce-OVL-and-RDMA-interrupts-only-be.patch)
+  in [0503](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0503-drm-mediatek-quiesce-OVL-and-RDMA-interrupts-only-be.patch)
   reads MMSYS registers that need it. So MMSYS now holds it
-  ([0507](../../patches/proposals/0507-soc-mediatek-mmsys-optionally-hold-a-root-clock.patch)),
+  ([0507](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0507-soc-mediatek-mmsys-optionally-hold-a-root-clock.patch)),
   the state T3 passed in.
 - **Blanking.** The station blanks the console after two idle minutes, which `simplefb`
   ignored and only `lid-guard` acted on. Under DRM it turns the output off. An adopted
   panel would stay initialised and display-on with no signal for as long as the blank
-  lasts. [0508](../../patches/proposals/0508-drm-panel-nt36672e-put-an-adopted-Gemini-panel-to-sl.patch)
+  lasts. [0508](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0508-drm-panel-nt36672e-put-an-adopted-Gemini-panel-to-sl.patch)
   sends the vendor's `0x28`, 50 ms, `0x10`, 120 ms, and on the way back `0x11`, 120 ms,
   `0x29`, 10 ms, decided from the panel's own power mode. These are the first panel
   writes from Linux. Read: the vendor's suspend and delays. Inferred, new to this panel:
@@ -309,11 +309,11 @@ frame tests did not reach:
 Boot `444a7d22`, image `34306c22`, package `27f7a9b2`. The console moved to the DRM
 framebuffer, came back after a master and after a reload, and flips ran at 54.00 per
 second. It also tainted with a WARNING, and every DSI transfer timed out. The cause
-is the interaction of [0495](../../patches/proposals/0495-drm-mediatek-dsi-keep-the-IRQ-masked-until-the-engin.patch)
+is the interaction of [0495](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0495-drm-mediatek-dsi-keep-the-IRQ-masked-until-the-engin.patch)
 with the order in `mtk_dsi_probe()`: registering the DSI host binds the whole device,
 and with an fbdev client runs the first modeset, before probe has requested the
 interrupt. The earlier tests had no client, so their modeset came later. Fixed by
-[0509](../../patches/proposals/0509-drm-mediatek-dsi-finish-probe-s-setup-before-registe.patch).
+[0509](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0509-drm-mediatek-dsi-finish-probe-s-setup-before-registe.patch).
 
 Because the first prepare failed, DRM skipped every later unprepare, so display-off and
 sleep-in were never sent. What went to the panel, unconfirmed since no completion
@@ -360,18 +360,18 @@ kernel does it, with no daemon:
 - **Lid bug.** Four lid events ended in a refcount underflow and the backlight device
   disappeared, leaving the PWM driving behind a sleeping panel. `gemini-lid` called
   `put_device()` on `backlight_device_get_by_type()`'s result, which takes no reference.
-  Fixed by [0513](../../patches/proposals/0513-input-gemini-lid-drop-a-reference-the-lid-never-took.patch).
+  Fixed by [0513](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0513-input-gemini-lid-drop-a-reference-the-lid-never-took.patch).
 - **Any blank takes the backlight with it.** The panel node names the backlight, the
   upstream link: DPMS off disables it before the video stops, DPMS on enables it after.
 - **The lid blanks the display.** `gemini-lid` turns the backlight off and blanks the
   console in a hold that a key from another input device cannot wake
-  ([0515](../../patches/proposals/0515-vt-let-a-driver-hold-the-console-blank.patch),
-  [0516](../../patches/proposals/0516-input-gemini-lid-blank-the-console-while-the-lid-is.patch)).
+  ([0515](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0515-vt-let-a-driver-hold-the-console-blank.patch),
+  [0516](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0516-input-gemini-lid-blank-the-console-while-the-lid-is.patch)).
 - **A bind behind a blanked console.** `fbcon_init()` sets the mode whether or not the
-  console is blanked, which would light the panel behind a closed lid. [0521](../../patches/proposals/0521-fbcon-keep-a-blanked-console-blanked-when-taking-ove.patch)
-  blanks the new framebuffer as the takeover finishes. [0522](../../patches/proposals/0522-input-gemini-lid-always-leave-the-display-on-when-un.patch)
+  console is blanked, which would light the panel behind a closed lid. [0521](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0521-fbcon-keep-a-blanked-console-blanked-when-taking-ove.patch)
+  blanks the new framebuffer as the takeover finishes. [0522](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0522-input-gemini-lid-always-leave-the-display-on-when-un.patch)
   leaves the display on when `gemini-lid` unloads.
-- **The PWM stayed enabled at duty 0.** [0514](../../patches/proposals/0514-pwm-mtk-disp-turn-the-MT6797-block-off-at-duty-0.patch)
+- **The PWM stayed enabled at duty 0.** [0514](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0514-pwm-mtk-disp-turn-the-MT6797-block-off-at-duty-0.patch)
   clears the enable bit at level 0, as the vendor does.
 - **The native path only helps when loaded.** `display-start` in the RAM root loads the
   modules at boot, subject to the owner's decision. It loads in the background so it cannot
@@ -535,7 +535,7 @@ gets its IOMMU (M4U). We leave the DMA mask alone: nothing here shows the OVL ca
 
 ## Pre-rotated client buffers for direct scanout (VM only, 2026-11-14)
 
-The display cannot rotate the scanout ([3.6](../../docs/hardware/display-panel.md#36-rotation-in-hardware)),
+The display cannot rotate the scanout ([3.6](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/display-panel.md#36-rotation-in-hardware)),
 so a full-screen client can skip the compositor's pass only if it draws already rotated
 and says so with `wl_surface.set_buffer_transform`. Neither side does that today:
 
@@ -783,5 +783,5 @@ because none affects the station and nothing boots until they are retested:
 ## Follow-up
 
 T6 is not started. Durable facts are in
-[display and panel](../../docs/hardware/display-panel.md) and demonstrated support in
-[HARDWARE_SUPPORT](../../docs/HARDWARE_SUPPORT.md).
+[display and panel](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/display-panel.md) and demonstrated support in
+[HARDWARE_SUPPORT](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md).

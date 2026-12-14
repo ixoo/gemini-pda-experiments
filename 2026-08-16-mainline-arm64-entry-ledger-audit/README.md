@@ -200,4 +200,4 @@ Continue in the authorized successor experiment: validate its default-off
 patch/profile and negative mutations, commit and push the exact input, build on
 Buildbox, construct one candidate, restate the hypothesis and decision map,
 deploy only to `boot2`, shut down, and spend one physical selection. The
-ordered project path remains in [`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+ordered project path remains in [`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

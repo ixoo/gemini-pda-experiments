@@ -3,7 +3,7 @@
 Completed once; see [CCMP4 result and source limits](CCMP4_RESULT.md).
 This preparation record is not authorization to repeat the candidate.
 
-ROOT materially approved exact [0194](../../patches/proposals/0194-wifi-mt6797-retain-failure-only-staged-type-word.patch),
+ROOT materially approved exact [0194](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0194-wifi-mt6797-retain-failure-only-staged-type-word.patch),
 SHA256 `96443818f38fb74e5f09362d7216c9b42f09a349beb23cd06cb3e442fe968701`,
 body `ea1cf2930372c8dc26b1531b44ac7f0b50541d0d9ad52438b36791423c28c9db`,
 source `b5969e62f02486f70fec2f202e21ec3e724286d9`, parente1ecfcd9.
@@ -104,7 +104,7 @@ Resolved config483e0165 is byte-identical to CCMP3. All actual built driver
 files equal exact approved sourceb5969e62, including all three reviewed hashes.
 Compilation/validation is not hardware framing, producer or Wi-Fi support.
 
-[Fresh compositor](build-ccmp-candidate-4.py) changes only real package/input/
+[Fresh compositor](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-candidate-4.py) changes only real package/input/
 profile/series/source/patch pins from frozen CCMP3. C32/private64 RAM inventory,
 config/DT/PSCI/clock/container/header/padding/disk gates unchanged. ROOT executes:
 
@@ -127,9 +127,9 @@ installed Python3.13 and passed; this is an interpreter correction, not code or
 kernel change. Use Python3.10+ throughout CLI, child tools and derived-shell
 validation/receipt steps; do not rely on a system3.9 executable named python3.
 
-[Host4 namespaces](passive-host-ccmp4.py) and [actual failure-main fixture](tests/ccmp4-no-scan-host-test.py)
+[Host4 namespaces](passive-host-ccmp4.py) and [actual failure-main fixture](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp4-no-scan-host-test.py)
 pass fresh root routing/genuine no-scan/started-child guards; private executor
-mocked, no device test. [Config oracle](tests/ccmp4-composition-test.py) passes
+mocked, no device test. [Config oracle](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp4-composition-test.py) passes
 actual package/C32 configuration equality and inherited negative gates. Final
 receipt/private64/full installer/capture/session offline preflights belong to
 ROOT after truthful binding. Completed tools/candidates/evidence stay unchanged.
@@ -185,7 +185,7 @@ parser requires24 bytes). No other hint/tail/postread/repair, budget increase,
 WHCR access, normal PN shortcut, unchecked GTK/rekey/reuse or unchanged retry.
 Preserve faults and available evidence/quiescence before one reviewed recovery.
 
-[Actual wiring/refusal fixture](tests/ccmp4-wiring-test.py) passes receipt/runtime
+[Actual wiring/refusal fixture](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp4-wiring-test.py) passes receipt/runtime
 copy, private binder/fresh roots, actual lower namespaces/installer program+
 digest/receipt routing, nonexistent-candidate CLI refusal, helper single spawn,
 and passive-session private64/supplicant/CLI requirement routing. These are host

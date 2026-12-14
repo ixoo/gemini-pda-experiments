@@ -107,7 +107,7 @@ Analyze the private capture in the RE VM. Preserve all unique evidence before
 any subsequent recovery. This control admits its single normal restart; a
 timeout does not authorize a second selection or an unreviewed fallback.
 
-Standing [project device authorization](../../docs/SAFETY.md#standing-project-device-authorization)
+Standing [project device authorization](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md#standing-project-device-authorization)
 covers this reviewed installation/control. Hardware support, successful export
 and a WLAN cycle remain unproven.
 

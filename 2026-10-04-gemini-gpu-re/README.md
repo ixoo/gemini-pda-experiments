@@ -28,7 +28,7 @@ What does the stock Gemian kernel actually do to power, clock, supply and
 scale the Mali GPU, and what does that imply for the disabled Panfrost
 integration already carried in this repository (patches 0047–0051 and
 0058–0059)? The roadmap's
-[GPU step](../../docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps) lists the
+[GPU step](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps) lists the
 MFG power domains, the RT5735 VGPU regulator and safe OPPs as prerequisites.
 This record answers, from the pinned public vendor source and the pinned Linux
 7.1.3 tree, which vendor steps the local patches already reproduce, which ones
@@ -101,7 +101,7 @@ userspace support for T880 is recalled, not re-verified, and is marked as such.
   one or two clocks named `core`/`bus`, one `mali-supply`, one `power-domains`
   entry, one or two `resets` and an OPP table
   ([`arm,mali-midgard.yaml` lines 55–58, 67–78, 83–90](https://github.com/gregkh/linux/blob/v7.1.3/Documentation/devicetree/bindings/gpu/arm,mali-midgard.yaml#L55-L90)).
-  Local [patch 0058](../../patches/v7.1.3/0058-drm-panfrost-add-MT6797-platform-data.patch)
+  Local [patch 0058](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0058-drm-panfrost-add-MT6797-platform-data.patch)
   adds `mediatek,mt6797-mali` with four named domains and relaxes
   `power-domains` to five. Mesa's Panfrost driver supports Midgard T760 and
   newer, which includes T860/T880, with OpenGL ES 3.1 (recalled, not
@@ -127,7 +127,7 @@ userspace support for T880 is recalled, not re-verified, and is marked as such.
   for core3, 1258–1342
   for MFG and 1344–1405
   for MFG_ASYNC). Local
-  [patch 0047](../../patches/v7.1.3/0047-pmdomain-mediatek-add-MT6797-MFG-domains.patch)
+  [patch 0047](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0047-pmdomain-mediatek-add-MT6797-MFG-domains.patch)
   encodes exactly these offsets, masks and the async → mfg → core0..3
   hierarchy.
 - **F4. Register write order differs slightly from generic mainline SCPSYS, and
@@ -168,7 +168,7 @@ userspace support for T880 is recalled, not re-verified, and is marked as such.
   gate are not.** Every MFG power gate names `mfg_52m_sel` as its `pre_clk`,
   prepared before and released after each switch
   (`clk-mt6797-pg.c` lines 2417–2440, 2530–2535);
-  local [patch 0050](../../patches/v7.1.3/0050-pmdomain-mediatek-use-MT6797-MFG-52MHz-preclock.patch)
+  local [patch 0050](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0050-pmdomain-mediatek-use-MT6797-MFG-52MHz-preclock.patch)
   does the same through `CLK_MFG_52M`. In addition the Mali platform init
   re-parents `mfg_52m_sel` to `univpll2_d8` (`mtk_config_platform.c` lines
   661–662, 714–716), and every power-on enables `infra_mfg_vcg` ("mfg52m-vcg",
@@ -205,7 +205,7 @@ userspace support for T880 is recalled, not re-verified, and is marked as such.
   (lines 358–366; `mtk_kbase_spm.h` lines 71–73).
   The `MFG_BG3D` gate at set/clear/status `0x4`/`0x8`/`0x0` is unchanged from the
   clock/power record and is what local
-  [patch 0048](../../patches/v7.1.3/0048-clk-mediatek-add-MT6797-MFGSYS.patch) exposes.
+  [patch 0048](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0048-clk-mediatek-add-MT6797-MFGSYS.patch) exposes.
   Mainline Panfrost writes none of the `0x13000000` block.
 - **F9. The only reset the vendor applies in the normal path is a one-shot
   TOPRGU `MFG_RST` pulse at platform init.** `toprgu_mfg_reset()` sets and,
@@ -282,7 +282,7 @@ userspace support for T880 is recalled, not re-verified, and is marked as such.
   (line 111).
   Mainline `mt6797.dtsi` has `i2c7@11010000` on the same clocks, disabled
   ([lines 362–375](https://github.com/gregkh/linux/blob/v7.1.3/arch/arm64/boot/dts/mediatek/mt6797.dtsi#L362-L375));
-  local [patch 0051](../../patches/v7.1.3/0051-regulator-add-Richtek-RT5735-VSEL0-support.patch)
+  local [patch 0051](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0051-regulator-add-Richtek-RT5735-VSEL0-support.patch)
   adds a disabled `regulator@1c`.
 - **F14. Register map and vendor initial configuration.** From
   `rt5735.h` lines 7–45:
@@ -428,7 +428,7 @@ userspace support for T880 is recalled, not re-verified, and is marked as such.
   the `mediatek,mt6797-mali` platform data and a disabled `gpu@13040000` with
   `clocks = <&mfgsys CLK_MFG_BG3D>` (`core`), the four core domains and
   `mali-supply = <&rt5735_vgpu>`, no OPP table, no reset, no `bus` clock
-  ([patch 0059](../../patches/v7.1.3/0059-arm64-dts-mediatek-add-disabled-MT6797-Panfrost-node.patch)).
+  ([patch 0059](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0059-arm64-dts-mediatek-add-disabled-MT6797-Panfrost-node.patch)).
   `configs/gemini.fragment` enables `COMMON_CLK_MT6797_MFGSYS` and
   `REGULATOR_RT5735` (lines 20, 52) but contains no `CONFIG_DRM`,
   `CONFIG_DRM_PANFROST` or `CONFIG_PM_DEVFREQ`, and the handoff fragment
@@ -462,7 +462,7 @@ attributable. None is admitted by this record.
    `0x10001228` bits 21/23 with the GPU runtime-suspended (expect set) and
    active (expect clear). The mask has source support; safety of its placement
    at the MFG boundary remains untested.
-   **Prepared, 2026-10-06:** [gpu/0001](../../patches/v7.1.3/gpu/0001-pmdomain-mediatek-scpsys-protect-the-MT6797-MFG-bus-on-power-transitions.patch)
+   **Prepared, 2026-10-06:** [gpu/0001](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/gpu/0001-pmdomain-mediatek-scpsys-protect-the-MT6797-MFG-bus-on-power-transitions.patch)
    sets `bus_prot_mask = BIT(21) | BIT(23)` on `MT6797_POWER_DOMAIN_MFG`
    (W=1 clean, checkpatch strict clean). It is in the canonical series.
    The later offline GPU profile selects it;

@@ -42,11 +42,11 @@ Whether it also answers the upstream interface stays untested; the chip's trim
 table has no NT36672A entry.
 
 The separate driver already exists as patch
-[0075](../../patches/v7.1.3/0075-input-touchscreen-novatek-add-NT36772-backend.patch),
+[0075](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0075-input-touchscreen-novatek-add-NT36772-backend.patch),
 compile-tested only, in the station series but not in the station config. Reading
 it against the public vendor driver (the vendor's kernel) and the retained live DTB
 found what would stop a first run, fixed in
-[0474](../../patches/proposals/0474-Input-novatek-nt36xxx-follow-the-vendor-s-bring-up-s.patch):
+[0474](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0474-Input-novatek-nt36xxx-follow-the-vendor-s-bring-up-s.patch):
 
 | Found | Change |
 | --- | --- |
@@ -56,13 +56,13 @@ found what would stop a first run, fixed in
 | The interrupt was requested before the input device was registered | Reordered |
 | A first run's discriminating values were not logged | Trim, firmware block, project ID and failed event reads logged |
 
-[0475](../../patches/proposals/0475-arm64-dts-mediatek-gemini-station-describe-the-touch.patch)
+[0475](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0475-arm64-dts-mediatek-gemini-station-describe-the-touch.patch)
 adds the node to the station device tree:
 
 - `&i2c4` at 400 kHz, as in the vendor DTB, with no pad state. The vendor node
   sets none, and the SoC has three I2C4 routes, so firmware's mux is left alone.
 - GPIO85 as EINT8, rising; the node first also disabled the bias, which 0479
-  removed (see T1). [0377](../../patches/proposals/0377-pinctrl-mediatek-mt6797-use-the-EINT-mux-mode-on-ded.patch)
+  removed (see T1). [0377](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0377-pinctrl-mediatek-mt6797-use-the-EINT-mux-mode-on-ded.patch)
   already makes this pad deliver, as shown on EINT10.
 - No supplies. The vendor DTB names `vtouch-supply` as `vldo28` on the wrapper
   node, but the chip driver never uses a regulator, and the Gemian baseline
@@ -71,7 +71,7 @@ adds the node to the station device tree:
   inference, tested here.
 - No reset line. The vendor driver defines a GPIO output macro and never calls
   it, so GPIO68 stays unclaimed. The earlier inventory's statement that the
-  driver drives it is corrected in the [hardware document](../../docs/hardware/touchscreen.md).
+  driver drives it is corrected in the [hardware document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/touchscreen.md).
 
 A new boot is needed once, because the running device tree has I2C4 disabled and
 the running image has no such module. After that the module can be swapped with
@@ -155,7 +155,7 @@ novatek-nt36xxx 1-0062: firmware 0x05, project 0x0101, 1080x2160
 the one that worked. It is the `bias-disable` of the pad state, which returns
 `-ENOTSUPP` because MT6797's pin data has no pull registers; the pad setup that
 matters happens when the interrupt is requested.
-[0479](../../patches/proposals/0479-arm64-dts-mediatek-gemini-station-drop-the-touchscre.patch)
+[0479](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0479-arm64-dts-mediatek-gemini-station-drop-the-touchscre.patch)
 removes the property; the [load check](#load-check-boot-fccba04c-image-96338704-module-34328321)
 below no longer shows the error.
 
@@ -232,11 +232,11 @@ Taking that matrix back through the old mapping gives what niri expects:
 x = raw x max - 1 - raw x and y = raw y max - 1 - raw y, the raw axes inverted on
 both sides. That is an inference from one confirmed matrix.
 
-[0647](../../patches/proposals/0647-Input-novatek-nt36xxx-report-the-panel-s-own-coordin.patch)
+[0647](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0647-Input-novatek-nt36xxx-report-the-panel-s-own-coordin.patch)
 drops the driver's rotation: it reports raw x and y over the firmware's 1080x2160
 through `touchscreen_report_pos()`, which applies the standard
 `touchscreen-inverted-*` and `touchscreen-swapped-x-y` properties.
-[0648](../../patches/proposals/0648-arm64-dts-mediatek-gemini-station-invert-the-touchsc.patch)
+[0648](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0648-arm64-dts-mediatek-gemini-station-invert-the-touchsc.patch)
 sets `touchscreen-inverted-x` and `touchscreen-inverted-y` in the station tree. The
 module compiled with no warnings at `W=1` in the VM; the DT schemas were not run.
 Package, not yet run: commit `37c50274`, which also carries the display session's

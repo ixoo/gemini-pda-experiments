@@ -170,4 +170,4 @@ disconnected, and register-data writes disabled or unreachable. Build only on
 buildbox, then validate registration, read-only state reporting, cleanup, and
 the full serviceability baseline before considering any bounded write.
 The ordered action is maintained in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

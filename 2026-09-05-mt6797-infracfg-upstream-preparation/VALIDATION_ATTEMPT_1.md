@@ -109,7 +109,7 @@ The original failure and partial-output deletion are retained. No limit increase
 retry or source/build repair was performed. Any future schema window needs a
 reviewed distinction between bounded diagnostic output and legitimate generated
 schema size, with refusal fixtures and preserved exact kernel inputs. Ordered
-follow-up remains in the [roadmap](../../docs/ROADMAP.md#upstream-delivery-gate).
+follow-up remains in the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#upstream-delivery-gate).
 
 ## Later checker review: receipt snapshot correction
 

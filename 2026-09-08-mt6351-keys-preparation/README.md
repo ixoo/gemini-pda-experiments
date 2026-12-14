@@ -30,15 +30,15 @@ needed for this input topic.
 The [named series](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/patches/series-mt6351-keys-compile) retains the twelve
 MFD/regulator prerequisites unchanged, followed by:
 
-1. [Failed key reads](../../patches/upstream-4d7d9486/keys/0001-Input-mtk-pmic-keys-ignore-failed-state-reads.patch):
+1. [Failed key reads](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/keys/0001-Input-mtk-pmic-keys-ignore-failed-state-reads.patch):
    report the transport error and emit no input event from unavailable data.
-2. [Reset setup errors](../../patches/upstream-4d7d9486/keys/0002-Input-mtk-pmic-keys-propagate-reset-setup-errors.patch):
+2. [Reset setup errors](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/keys/0002-Input-mtk-pmic-keys-propagate-reset-setup-errors.patch):
    return a failed reset-policy update and stop probe before input registration.
-3. [Binding](../../patches/upstream-4d7d9486/keys/0003-dt-bindings-input-mediatek-pmic-keys-add-MT6351.patch):
+3. [Binding](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/keys/0003-dt-bindings-input-mediatek-pmic-keys-add-MT6351.patch):
    add the MT6351 key compatible to the existing schema.
-4. [Driver data](../../patches/upstream-4d7d9486/keys/0004-Input-mtk-pmic-keys-add-MT6351-data.patch):
+4. [Driver data](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/keys/0004-Input-mtk-pmic-keys-add-MT6351-data.patch):
    add the confirmed register fields and separate-release behavior.
-5. [MFD resources](../../patches/upstream-4d7d9486/keys/0005-mfd-mt6397-add-MT6351-key-resources.patch):
+5. [MFD resources](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/keys/0005-mfd-mt6397-add-MT6351-key-resources.patch):
    supply four named IRQs and the chip-specific key cell.
 
 The first two fixes also affect previously supported chips. They introduce no

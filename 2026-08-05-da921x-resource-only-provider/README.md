@@ -36,7 +36,7 @@ support.
 
 ## Provenance
 
-- Patch: [0170](../../patches/v7.1.3/0170-regulator-add-legacy-DA921x-resource-only-provider.patch)
+- Patch: [0170](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0170-regulator-add-legacy-DA921x-resource-only-provider.patch)
 - Prepared source commit: `f2e79a385`
 - Parent: [legacy identification-only integration](../2026-07-29-da921x-legacy-bind/README.md)
 - Profile: `da921x-resource-only-provider`

@@ -293,7 +293,7 @@ parent passed. This is target evidence, not a mainline READY or policy result.
 ## Follow-up
 
 Continue only through the ordered action in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md): use the recovered exact target
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md): use the recovered exact target
 values to define the mainline attestation schema and enumerate the still-
 missing system/policy evidence and architecture-owned capability commit. Do
 not repeat either Gemian image or issue a new CPU request before that closure

@@ -177,5 +177,5 @@ concurrent-load repeatability, not production-online CPU support.
 ## Follow-up
 
 Do not run this exact artifact again. Continue from the changed Gate 8 action in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md); CPU_OFF and later power boundaries
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md); CPU_OFF and later power boundaries
 remain prohibited.

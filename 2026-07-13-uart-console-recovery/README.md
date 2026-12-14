@@ -233,7 +233,7 @@ transmitted by this experiment.
   `ttyMT0` names.
 - Keep UART0 in PIO mode for the first boot. Recover AP-DMA channel/IRQ and
   pinctrl sleep/wake behavior separately before adding generic DMA properties.
-- Update the UART row in [`docs/HARDWARE_SUPPORT.md`](../../docs/HARDWARE_SUPPORT.md)
+- Update the UART row in [`docs/HARDWARE_SUPPORT.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md)
   and the baseline only from an actual mainline boot capture.
 - See the [source validation](results/mainline-uart-source-validation.txt)
   for exact hashes and the reuse decision.

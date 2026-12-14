@@ -10,7 +10,7 @@
 | Device variant | Named Gemini PDA development unit, mainline station on boot2 |
 | Date(s) | 2026-11-08 |
 | Investigator(s) | Julien Etienne |
-| Tracking issue | none; [roadmap](../../docs/ROADMAP.md) section 2, Power |
+| Tracking issue | none; [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) section 2, Power |
 
 ## Question or hypothesis
 
@@ -88,7 +88,7 @@ DA921x rails the DVFS and A72 code use.
 window, which should reproduce about 96 mA, and against S's s2idle figure. Far below
 96 mA: the vendor program delivers, and S2/S3 (CPU0 powered down, deep idle) are
 worth building. Near 96 mA: the flags or the PMIC sleep slots did not take, and S2
-decides. The [PCM decode](../../docs/hardware/mt6797-spm-programs.md) runs in
+decides. The [PCM decode](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-programs.md) runs in
 parallel and decides whether a project-written program is feasible.
 
 ### Phase 2: the boot gates, no new image

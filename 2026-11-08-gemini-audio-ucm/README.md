@@ -34,7 +34,7 @@ mixer wrong, or a tone is not heard on the selected output.
 - [`HiFi.conf`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-11-08-gemini-audio-ucm/ucm2/Gemini/HiFi.conf), and its entry,
   [`mt6797-mt6351.conf`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-11-08-gemini-audio-ucm/ucm2/conf.d/mt6797-mt6351/mt6797-mt6351.conf). The entry's directory
   assumes the card's driver name is `mt6797-mt6351`; the test prints it.
-- The [card routing](../../patches/proposals/0399-ASoC-mt6797-add-the-Gemini-speaker-amplifiers.patch)
+- The [card routing](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0399-ASoC-mt6797-add-the-Gemini-speaker-amplifiers.patch)
   feeds the AW8736 inputs from the headphone outputs, as stock's `OpenSpeakerPath` does. So both
   outputs use PCM 0, and they differ only in `Speaker Switch` and `Headphone Switch`. When the
   speakers play, a plugged-in headphone gets the same signal, and `Headphone Volume` sets both levels.
@@ -212,7 +212,7 @@ The speaker amplifiers are nearly all of the playback cost, and they are on only
 path, so the saving is in closing idle streams; PipeWire suspends idle nodes after a few seconds. A stream
 open across a system suspend breaks: `0671` only stops and restarts the AFE, and a resumed stream is not
 given its memif addresses again.
-[`0754`](../../patches/proposals/0754-ASoC-mediatek-mt6797-keep-open-streams-working-acros.patch) saves and
+[`0754`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0754-ASoC-mediatek-mt6797-keep-open-streams-working-acros.patch) saves and
 restores them with the rate, format and routing registers. With it a stream left open across s2idle carries on after
 resume: ALSA re-prepares it, since the AFE does not support a native resume.
 
@@ -241,7 +241,7 @@ music reaches the DAC far below the −15 dBFS that tones stay clean at.
 and garbled, which fits the memif reading the low 24 bits of each 32-bit word: −48 dBFS is 2⁻⁸, where
 that starts to wrap. In the driver, `mtk_memif_set_format()` handles S32_LE by setting the memif's HD
 align bit, but the MT6797 memif table names no align register, so the write lands in register 0,
-`AUDIO_TOP_CON0`, bit 0. [`0712`](../../patches/proposals/0712-ASoC-mediatek-mt6797-describe-the-memif-HD-alignment.patch)
+`AUDIO_TOP_CON0`, bit 0. [`0712`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0712-ASoC-mediatek-mt6797-describe-the-memif-HD-alignment.patch)
 gives each memif its bit in `AFE_MEMIF_HDALIGN`. Capture has the same fault, so a PipeWire microphone
 source in S32_LE would be 48 dB too quiet until it lands. The level and bass readings above are
 withdrawn: the tones never used S32_LE.
@@ -251,7 +251,7 @@ withdrawn: the tones never used S32_LE.
 The rough start is an ordering fault. DAPM sorts output drivers of one type by register before
 component, so the amplifiers, with no register, power up before the headphone outputs that feed them,
 and the outputs' power-up transient reaches the speakers. Power-down is already in the right order.
-[`0707`](../../patches/proposals/0707-ASoC-aw8738-switch-the-amplifier-on-after-the-output.patch)
+[`0707`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0707-ASoC-aw8738-switch-the-amplifier-on-after-the-output.patch)
 gives the amplifiers a later DAPM sub-sequence. With it the outputs power up first and the owner heard no
 clicks at start or stop.
 
@@ -266,4 +266,4 @@ jack under PipeWire, and pops at capture start.
 
 ## Follow-up
 
-- [Gemini audio](../../docs/hardware/gemini-audio.md)
+- [Gemini audio](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-audio.md)

@@ -15,7 +15,7 @@ needed. No historical profile was built.
 
 ## ROOT composition (offline, no extra assembly permission)
 
-Use [the compositor](build-ccmp-candidate.py) with the validated exact package and
+Use [the compositor](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-candidate.py) with the validated exact package and
 the existing private C32 parent. It checks all parent/package identities, the
 whole kernel config, unmodified board DT/SMC/clock contract, exact64-member RAM
 (only init release gate changes), boot container and exact full-partition padding.
@@ -147,7 +147,7 @@ wall10s-or-lower grant/finite drain/deauth/cleanup/recovery contracts remain.
   seal/regression and one reviewed recovery after ROOT verifies its identities.
 
 Focused [runtime negatives](tests/ccmp-runtime-test.py) and
-[actual namespace/installer/preparation tests](tests/ccmp-wiring-test.py) are host
+[actual namespace/installer/preparation tests](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp-wiring-test.py) are host
 simulations only. They cover exact receipt copies, fresh-root claims, binder/
 permission/missing/changed-receipt refusals, actual lower namespaces/private64
 requirements and derived real tool/digest routing, one-cycle helper ownership,

@@ -59,7 +59,7 @@ No binary analysis or new device read was performed for this review.
 
 ## Selected smallest successor
 
-[0196](../../patches/proposals/0196-wifi-mt6797-retain-terminal-ccmp-completion-observations.patch)
+[0196](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0196-wifi-mt6797-retain-terminal-ccmp-completion-observations.patch)
 adds a MAC-only, terminal-only diagnostic to the existing opt-in stable-CCMP
 epoch. It selects no repair. The concrete missing evidence is what the
 existing guard and per-port receive calls returned during the failed epoch.

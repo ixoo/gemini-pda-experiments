@@ -262,7 +262,7 @@ needed.
 - Recover the MT6797 SENINF/CSI/ISP register and DMA contract from vendor
   symbols, source, and controlled traces before adding a media-controller
   driver.
-- Update the camera row in [`docs/HARDWARE_SUPPORT.md`](../../docs/HARDWARE_SUPPORT.md)
+- Update the camera row in [`docs/HARDWARE_SUPPORT.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md)
   only after those contracts are independently validated.
 - Use the [mainline design boundary](results/mt6797-camera-mainline-design.md)
   to stage sensor, receiver, and capture work as separate reviewable changes;

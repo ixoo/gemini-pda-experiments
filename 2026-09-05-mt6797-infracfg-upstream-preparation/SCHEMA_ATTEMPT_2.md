@@ -66,4 +66,4 @@ integrator review pending; nothing rewrites the prior schema or QEMU refusals.
 These checks concern the focused infracfg binding and exact retained upstream
 inputs. They do not validate every schema in the source, establish new hardware
 support, settle upstream authorship/sign-off, or authorize another execution.
-Ordered follow-up belongs to the [roadmap](../../docs/ROADMAP.md#upstream-delivery-gate).
+Ordered follow-up belongs to the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#upstream-delivery-gate).

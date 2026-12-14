@@ -61,7 +61,7 @@ predicate/equality/poison/no-copy and evidence/recovery rules remain unchanged.
 
 ## Actual-source tests and limits
 
-[Focused runner](tests/ccmp-refused-type-test.py) reuses the existing
+[Focused runner](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp-refused-type-test.py) reuses the existing
 `run-native-metadata-test.py` compiler and `native-metadata-hif-test.c` transport/
 lifetime fixture, not a new I/O model. It compiles actual parent/child hif.c and
 extracts their actual MAC refusal log blocks, with pinned parent hashes.

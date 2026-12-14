@@ -192,4 +192,4 @@ Close B1 by proving an exact transaction-window exclusion contract for every
 firmware-side I2C6 writer, then close B2 for the native one-message two-byte
 write shape without opening the DA921x hardware-write gate prematurely. The
 authoritative ordered runtime and decision boundary remains
-[Roadmap Gate 6](../../docs/ROADMAP.md#6-prove-one-bounded-writable-operation).
+[Roadmap Gate 6](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#6-prove-one-bounded-writable-operation).

@@ -1,7 +1,7 @@
 # Fixed RX format prototype — UNBUILT, no runtime admission
 
 [Predeclared hypothesis/branches](RX_FORMAT_OWNERSHIP_SUCCESSOR.md) follow the
-[D2 enable-time refusal](SSH_D2_RESULT.md). [Proposal 0202](../../patches/proposals/0202-wifi-mt6797-compare-firmware-lifetime-fixed-RX-format.patch)
+[D2 enable-time refusal](SSH_D2_RESULT.md). [Proposal 0202](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0202-wifi-mt6797-compare-firmware-lifetime-fixed-RX-format.patch)
 is one logical ownership comparison on C10, excluding C11's observer. It is
 not a proven firmware fix. No candidate or kernel build; the owner's hold remains.
 
@@ -43,14 +43,14 @@ The bounded source commit in the patch header is an integration fixture, not a
 full Linux revision. Selected profile
 `mt6797-a53-wifi-ccmp-fixed-rx-format` inherits C10 and adds only 0202 and
 `CONFIG_MT6797_CCMP_FIXED_RX_FORMAT=y`. The separately approved 60-second
-[budget patch](../../patches/proposals/0203-wifi-mt6797-bound-first-fixed-format-window-to-60s.patch)
+[budget patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0203-wifi-mt6797-bound-first-fixed-format-window-to-60s.patch)
 is selected after 0202; it changes only the exact request and observation
 admission described in the [session plan](SESSION_0202_PLAN.md). Series preserve canonical order and skip
 the unrelated C11 observer. All 34 prior manifest profile definitions are unchanged.
 Patch applicability passed on retained C10 and the canonical C11 source successor.
 
-The [actual-source fixture](tests/run-fixed-format-test.py) and
-[C cases](tests/fixed-format-test.c) passed locally with ASan/UBSan:
+The [actual-source fixture](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/run-fixed-format-test.py) and
+[C cases](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/fixed-format-test.c) passed locally with ASan/UBSan:
 
 - 1482 focused cases: exact wire/payload, one-page accounting, split credits,
   every injected I/O/deadline failure in old-debt and mask phases, the real D2

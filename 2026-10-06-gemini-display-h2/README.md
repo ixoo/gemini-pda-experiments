@@ -29,7 +29,7 @@ power-sequencing effect.
 
 ## Change
 
-[display/0001](../../patches/v7.1.3/display/0001-pmdomain-mediatek-scpsys-optionally-adopt-the-boot-loader-domain-state.patch)
+[display/0001](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/display/0001-pmdomain-mediatek-scpsys-optionally-adopt-the-boot-loader-domain-state.patch)
 adds the default-off `CONFIG_MTK_SCPSYS_ADOPT_BOOT_STATE`. Each domain is
 registered in the state found:
 

@@ -167,4 +167,4 @@ source slice.
 ## Follow-up
 
 [`DESIGN.md`](DESIGN.md) is the exact implementation boundary. The repository-
-wide order remains in [Roadmap Gate 7](../../docs/ROADMAP.md#7-bring-up-cpu8).
+wide order remains in [Roadmap Gate 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8).

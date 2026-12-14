@@ -183,7 +183,7 @@ findings. [The full output](checkpatch.json) is retained; source-style cleanup
 belongs with the header owner and is not silently applied by this generator.
 No kernel, sparse, backend, QEMU or device test has run for this proposal.
 Compilation and hardware compatibility remain inconclusive. The next ordered
-project work remains owned by [the roadmap](../../docs/ROADMAP.md).
+project work remains owned by [the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 This isolated compilation scaffold should be removed when a reviewed genuine
 kernel HIF/resource-owner implementation incorporates these contracts and is

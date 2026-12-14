@@ -134,4 +134,4 @@ temperature, topology, and accounting channels.
 ## Follow-up
 
 The ordered Buildbox, candidate, and runtime gates are owned by
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

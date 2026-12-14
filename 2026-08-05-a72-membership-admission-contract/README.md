@@ -380,6 +380,6 @@ action is authorized.
 ## Follow-up
 
 Use this contract as an input to the ordered Gate 4 source work in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md). Preserve the existing CPU8/CPU9
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). Preserve the existing CPU8/CPU9
 CPU boot and disable vetoes until every implementation blocker has separately
 reviewed evidence and the contract is revalidated.

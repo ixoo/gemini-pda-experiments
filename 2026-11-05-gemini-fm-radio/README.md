@@ -64,7 +64,7 @@ These are statements of the public source, not observations of this device.
 | S5 | For an SoC CONSYS chip (type 1) the audio default is `FM_AUD_I2S`, CONSYS is I2S master at 32 kHz on the CONSYS pad (`FM_I2S_PAD_CONN`); that matches O4. The source comments the enable step "connsys FM 2 wire RX": the RF chip passes FM samples digitally to CONSYS, which drives the I2S | `fmradio/core/fm_config.c`, `fmradio/inc/fm_interface.h`, `mt6631_fm_lib.c` |
 | S6 | The MT6797 AFE takes that I2S on its second I2S input, slave, 16 bit, I2S format, pad select "from CONNSYS", runs the ASRC from 32 kHz to 44.1 or 48 kHz, applies hardware gain 1 and connects `I00/I01` to `O13/O14` (the DAC path to the MT6351) for hostless playback. The AWB variant captures the same input to memory. FM never uses an MT6351 analog input | `mt_soc_pcm_fm_i2s.c`, `..._awb.c` |
 | S7 | The driver supports a long antenna (in the headset cable) and a short one, chosen by a bit in `FM_MAIN_CG2_CTRL`. Nothing in O6 or O8 selects one | `mt6631_fm_lib.c` |
-| S8 | The FM-specific VCN28 step exists only in co-clock mode; Gemini's `WMT_SOC.cfg` has `co_clock_flag = 0`, so the common CONSYS power-on already covers the rail ([GNSS document](../../docs/hardware/gemini-gnss.md)) | WMT recovery source summary |
+| S8 | The FM-specific VCN28 step exists only in co-clock mode; Gemini's `WMT_SOC.cfg` has `co_clock_flag = 0`, so the common CONSYS power-on already covers the rail ([GNSS document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gnss.md)) | WMT recovery source summary |
 | S9 | The MT6631 library has a receive power-up only; the TX fields in the shared configuration are generic. FM itself transmits nothing | `mt6631_fm_lib.c` |
 
 ## Offline reverse engineering (2026-11-05)
@@ -72,7 +72,7 @@ These are statements of the public source, not observations of this device.
 A second pass read the rest of the MT6631 library and looked at the firmware
 statically in the project RE VM against the 2026-07-12 userspace extraction.
 Nothing was executed. The full contract is in the
-[FM document](../../docs/hardware/gemini-fm.md); what is new:
+[FM document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-fm.md); what is new:
 
 | # | Finding | Source |
 | --- | --- | --- |
@@ -105,10 +105,10 @@ Nothing was executed. The full contract is in the
 2. ~~Which antenna is wired?~~ The headset cable: plugging a headset in raised RSSI by about 23 dB (F2c).
 3. The redistribution rights of the two MT6631 FM files are unknown, as for the
    other CONSYS files; they would come from the owner's own Gemian as for the
-   v1 release ([firmware](../../docs/hardware/firmware.md)).
+   v1 release ([firmware](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md)).
 4. Whether the vendor's power-down leaves CONSYS fit for Wi-Fi without a reload.
    F1 suggests yes: three pings passed before the reload. One run, no stress.
-5. The mainline AFE has no I2S DAI at all ([audio document](../../docs/hardware/gemini-audio.md)),
+5. The mainline AFE has no I2S DAI at all ([audio document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-audio.md)),
    so FM audio needs a new second-I2S-input DAI with the ASRC. Its register
    layout has not been checked against the mainline `mt6797-reg.h`.
 6. Whether Planet's Android image ever offered FM on this hardware (owner
@@ -121,7 +121,7 @@ Nothing was executed. The full contract is in the
 
 | Part | Interface | Notes |
 | --- | --- | --- |
-| CONSYS owner | export task 1 attach and a WMT FM function control | as [0421](../../patches/proposals/0421-soc-mediatek-mt6797-consys-let-a-client-send-and-swi.patch) and [0511](../../patches/proposals/0511-soc-mediatek-mt6797-consys-let-Bluetooth-share-the-S.patch) did for GNSS and Bluetooth; register a child device |
+| CONSYS owner | export task 1 attach and a WMT FM function control | as [0421](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0421-soc-mediatek-mt6797-consys-let-a-client-send-and-swi.patch) and [0511](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0511-soc-mediatek-mt6797-consys-let-Bluetooth-share-the-S.patch) did for GNSS and Bluetooth; register a child device |
 | Tuner | V4L2 radio receiver, `/dev/radio0`, under `drivers/media/radio/`, `=m` | frequency, hardware seek, signal strength, mute, de-emphasis control; RDS later through `read()`. The TI `wl128x` driver is the closest precedent (FM on a shared combo transport). No `/dev/fm` ABI |
 | Audio | ASoC capture DAI for the AFE second I2S input from CONSYS, plus a hostless route to the ADDA playback path; an FM link in the Gemini card | new AFE work, separate series from the tuner |
 | Firmware | `request_firmware()` of the patch and coefficient files | not redistributed; `fm_cust.cfg` values become driver defaults |
@@ -149,14 +149,14 @@ The owner admitted F1 on 2026-11-05. This covers exactly the effects below, once
 anything else, including a retry, needs asking again.
 
 **Code:**
-[0581](../../patches/proposals/0581-soc-mediatek-mt6797-consys-let-the-FM-receiver-use-t.patch)
+[0581](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0581-soc-mediatek-mt6797-consys-let-the-FM-receiver-use-t.patch)
 lets task 1 attach and send, exports a WMT FM function control and registers an
 `mt6797-fm` child device.
-[0582](../../patches/proposals/0582-media-radio-add-a-first-MT6797-CONSYS-FM-receiver-dr.patch)
+[0582](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0582-media-radio-add-a-first-MT6797-CONSYS-FM-receiver-dr.patch)
 adds `radio-mt6797`, whose probe runs only the steps below and registers
 nothing. Its event parser keeps state across link frames and never refuses one.
 Each command waits 3 s for the event with the same opcode, as the vendor does.
-[`gemini-a53-station-fm.fragment`](../../configs/gemini-a53-station-fm.fragment)
+[`gemini-a53-station-fm.fragment`](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station-fm.fragment)
 builds it as a module in profile `mt6797-a53-station-a72`; it also lets the TV
 tuner core autoselect a dozen I2C tuner modules that nothing loads.
 
@@ -274,7 +274,7 @@ jack raises it clearly if the long antenna (the headset cable) is the one
 wired, as the reference design does.
 
 **Code:**
-[0583](../../patches/proposals/0583-media-radio-mt6797-tune-and-log-the-signal-strength-.patch)
+[0583](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0583-media-radio-mt6797-tune-and-log-the-signal-strength-.patch)
 adds two module parameters to `radio-mt6797`. Without `freq_khz` the module
 does exactly F1. With it, after the three identity reads probe runs:
 
@@ -286,7 +286,7 @@ does exactly F1. With it, after the three identity reads probe runs:
    Gemian file's (O2). Version 0 selects these files; any other version stops
    here, before the download.
 3. `0x92 = 0`, `0x90 = 0x40`, `0x90 = 0`, then the digital init and RF fine
-   tune batches (power-up steps 8 to 10 of the [FM document](../../docs/hardware/gemini-fm.md#power-up)).
+   tune batches (power-up steps 8 to 10 of the [FM document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-fm.md#power-up)).
    Step 11, the I2S output and the CONSYS audio trigger, is left out: no audio
    leaves the receiver.
 4. The vendor tune: its ramp-down first, then the channel register and the
@@ -422,7 +422,7 @@ spur avoidance, but that is inference.
 
 The first two need one more register value each, so refusing them was a
 simplification of this driver, not a hardware limit.
-[0587](../../patches/proposals/0587-media-radio-mt6797-tune-channels-with-the-TDD-mode-o.patch)
+[0587](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0587-media-radio-mt6797-tune-channels-with-the-TDD-mode-o.patch)
 now follows the vendor for both; only the nine 64 MHz clock channels are still
 refused.
 
@@ -434,11 +434,11 @@ two changes below; anything else needs asking again.
 The same test as F2, procedure, safety and decision table unchanged, with two
 more patches:
 
-- [0586](../../patches/proposals/0586-media-radio-mt6797-wait-for-both-tune-events.patch):
+- [0586](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0586-media-radio-mt6797-wait-for-both-tune-events.patch):
   the tune waits up to 3 s for both events, the empty acknowledgment and
   "done" with `1`, in either order, and logs the acknowledgment's length and
   the "done" payload. Anything else still fails the tune.
-- [0587](../../patches/proposals/0587-media-radio-mt6797-tune-channels-with-the-TDD-mode-o.patch):
+- [0587](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0587-media-radio-mt6797-tune-channels-with-the-TDD-mode-o.patch):
   the TDD cell mode and channel parameters above; the tune line names the mode
   and parameter. The owner's first station becomes tunable, so it can be used.
 
@@ -511,7 +511,7 @@ The owner admitted F2c on 2026-11-05: one load, the F2b effects plus the
 three changes below; anything else needs asking again.
 
 The F2 procedure, safety and decision table, with
-[0588](../../patches/proposals/0588-media-radio-mt6797-finish-the-vendor-power-up-before.patch):
+[0588](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0588-media-radio-mt6797-finish-the-vendor-power-up-before.patch):
 
 - **Last power-up step:** after the fine tune, the vendor's step 11 above. It
   turns the DSP's I2S output on into CONSYS. The AFE is not set up to take it,
@@ -610,7 +610,7 @@ tune, signal strength, controls, RDS blocks, and a seek built from the
 firmware's channel-quality reports?
 
 **Code:**
-[0589](../../patches/proposals/0589-media-radio-mt6797-make-it-a-V4L2-radio-receiver.patch)
+[0589](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0589-media-radio-mt6797-make-it-a-V4L2-radio-receiver.patch)
 turns `radio-mt6797` into a V4L2 radio receiver, `/dev/radioN`:
 
 - **Power:** the first open runs the whole F2c sequence: attach, function on,
@@ -756,7 +756,7 @@ stereo, so the indicator follows the vendor's blend and comes on with a
 stronger signal; (c) the indicator needs something the driver does not do.
 
 **Code:**
-[0590](../../patches/proposals/0590-media-radio-mt6797-log-the-stereo-registers-and-chan.patch)
+[0590](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0590-media-radio-mt6797-log-the-stereo-registers-and-chan.patch)
 implements `VIDIOC_LOG_STATUS`: it logs `0x6c`, `0x75`, `0x61`, `0x63` and
 `0x64`, then the firmware's full quality report for the tuned channel (RSSI,
 PAMD, PR, FPAMD, MR, ATDC, PRX, ATDEV, soft-mute gain, delta RSSI). The
@@ -893,22 +893,22 @@ answer the stereo question.
 
 Four patches, compile-checked only:
 
-- [0591](../../patches/proposals/0591-ASoC-mediatek-return-no-position-for-a-hostless-fron.patch):
+- [0591](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0591-ASoC-mediatek-return-no-position-for-a-hostless-fron.patch):
   the shared `mtk_afe_pcm_pointer()` indexed the memory-interface array by the
   CPU DAI id, which for a hostless front end lies past its end, so a status
   query or a write on any hostless stream read out of bounds. It now returns
   position 0 for such an id.
-- [0592](../../patches/proposals/0592-ASoC-mediatek-mt6797-add-the-CONSYS-I2S-input.patch):
+- [0592](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0592-ASoC-mediatek-mt6797-add-the-CONSYS-I2S-input.patch):
   a `CONNSYS_I2S` capture DAI on the second I2S input, with the vendor's
   register sequence from the design table: 16-bit I2S slave from the CONSYS
   pad, the I2S block at the output rate, the ASRC settings and enable, and
   the `PDN_I2S` clock as a supply. Stop bypasses the ASRC again.
-- [0593](../../patches/proposals/0593-ASoC-mediatek-mt6797-add-a-hostless-FM-path-to-the-d.patch):
+- [0593](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0593-ASoC-mediatek-mt6797-add-a-hostless-FM-path-to-the-d.patch):
   a "Hostless FM" front end and `I2S0_CH1`/`I2S0_CH2` switches on the
   `ADDA_DL_CH1`/`CH2` mixers (`AFE_CONN3` D0, `AFE_CONN4` D1). This skips the
   vendor's hardware gain 1, which only ramps the level; the receiver's volume
   control sets it instead. Smallest path first; the gain can follow if needed.
-- [0594](../../patches/proposals/0594-ASoC-mediatek-mt6797-mt6351-link-the-hostless-FM-pat.patch):
+- [0594](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0594-ASoC-mediatek-mt6797-mt6351-link-the-hostless-FM-pat.patch):
   the `Hostless_FM` front end and the `CONNSYS_I2S` back end in the
   `mt6797-mt6351` card, after the existing links; the Primary Codec link and
   its jack setup are untouched, as the audio session asked.
@@ -1187,7 +1187,7 @@ recording with the receiver forced to mono is the reference that the
 capture path itself keeps the channels apart.
 
 **Code:**
-- [0611](../../patches/proposals/0611-ASoC-mediatek-mt6797-let-UL2-record-the-CONSYS-I2S-i.patch):
+- [0611](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0611-ASoC-mediatek-mt6797-let-UL2-record-the-CONSYS-I2S-i.patch):
   `I2S0_CH1`/`CH2` inputs on the UL2 (AWB) capture mixers at `AFE_CONN5`/`6`,
   fed from `Connsys I2S`, as the vendor's FM recording (I00 to O05, I01 to
   O06). The `Capture_2` front end then records the FM input through the same
@@ -1282,6 +1282,6 @@ A scan that would measure the channels on several stations was prepared and not 
 
 ## Follow-up
 
-- [Hardware support](../../docs/HARDWARE_SUPPORT.md) row "GNSS and FM"
-  links here; the [firmware](../../docs/hardware/firmware.md) FM row is unchanged
+- [Hardware support](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md) row "GNSS and FM"
+  links here; the [firmware](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md) FM row is unchanged
   until F1.

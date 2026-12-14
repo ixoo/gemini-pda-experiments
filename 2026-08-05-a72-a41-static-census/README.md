@@ -34,7 +34,7 @@ hardware evidence and cannot close the capability-inventory blocker.
   `c3db9d87cf885b6e2313041e1e3b8b28ea8e98c1`, diff SHA-256
   `ab27efd5d334ac4fd18a41371db6efaf7d07bf5ead2df9991d612ba5ddcaf4c0`.
 - Format-patch:
-  [0152](../../patches/v7.1.3/0152-arm64-classify-static-MT6797-late-CPU-capabilities.patch),
+  [0152](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0152-arm64-classify-static-MT6797-late-CPU-capabilities.patch),
   SHA-256
   `61ff3351799c9313d89b4ab572f6511371e04f6c6f3625b3d730ad7d77b9abbf`.
   It uses a synthetic, non-certifying experiment author, has no
@@ -140,6 +140,6 @@ action, and hardware-support claims remain unauthorized.
 
 ## Roadmap boundary
 
-[The roadmap](../../docs/ROADMAP.md) remains the sole owner of ordered next
+[The roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) remains the sole owner of ordered next
 steps and exit criteria. No unchanged device boot can close the source and
 evidence gaps recorded here.

@@ -18,7 +18,7 @@ What does the stock Gemian kernel actually do with the MT6351 PMIC beyond
 charging: how it brings the wrapper up, what it writes into the PMIC at boot,
 which interrupts it uses, how the power key, RTC, restart and power-off work,
 and what that implies for the mainline description. The roadmap's
-[PMIC foundation step](../../docs/ROADMAP.md#ordered-gaps) left three items
+[PMIC foundation step](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#ordered-gaps) left three items
 open: the RTC BBPU reload question, the power-key long-press reset policy and
 a reviewed power-off path. This record answers them from the pinned public
 vendor source and the pinned Linux 7.1.3 tree, separates verified facts from
@@ -101,7 +101,7 @@ better witness for the running kernel.
   (`pmic_irq.c` lines 518–524 and 648–730).
   The local MFD patch's 64-entry enumeration matches the vendor table bit for
   bit, including the unused slots 8, 38, 39 and 53–63
-  ([patch 0010](../../patches/v7.1.3/0010-mfd-mt6397-add-MT6351-core-and-interrupt-support.patch),
+  ([patch 0010](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0010-mfd-mt6397-add-MT6351-core-and-interrupt-support.patch),
   `pmic_irq.c` lines 124–198).
 
 ### MT6351 identity and boot-time initialisation
@@ -173,14 +173,14 @@ better witness for the running kernel.
   `regulator-boot-on`, and marks these LDOs `boot-on`: `va18`, `vtcxo24`,
   `vusb33`, `vemc_3v3`, `vio28`, `vio18`, `vsram_proc`, `vxo22`, `va10`,
   `vdram` (`mt6797.dtsi` lines 417–774).
-  The local [regulator driver](../../patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
+  The local [regulator driver](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
   describes the same nine bucks and a single `VCN33`; the live mainline boot
   registered 40 regulators and consumed only VEMC and VIO18 (F1 result,
   lines 31–33). The Gemini board DT carries only the parent fix
-  ([patch 0062](../../patches/v7.1.3/0062-arm64-dts-mediatek-gemini-fix-MT6351-regulator-parent.patch))
+  ([patch 0062](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0062-arm64-dts-mediatek-gemini-fix-MT6351-regulator-parent.patch))
   and no rail constraints, so today every unused rail is protected only by the
   profiles' `regulator_ignore_unused` flag
-  ([roadmap shared dependencies table](../../docs/ROADMAP.md#shared-dependencies)).
+  ([roadmap shared dependencies table](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#shared-dependencies)).
 
   Conversion qualification: F8 reports the vendor descriptor table, not
   measured rail voltages. The [datasheet cross-check](../2026-09-28-mt6351-datasheet-review/README.md#highest-priority-finding-buck-voltage-conversion-conflict)
@@ -239,7 +239,7 @@ better witness for the running kernel.
   (`mtk-pmic-keys.c` lines 61–135, 302–318) and programs `pmic_rst_reg` from
   `power-off-time-sec`/`mediatek,long-press-mode` on every probe, so an
   absent property disables both hardware reset enables. MT6351 support exists
-  locally in [patch 0011](../../patches/v7.1.3/0011-Input-mtk-pmic-keys-add-MT6351-support.patch)
+  locally in [patch 0011](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0011-Input-mtk-pmic-keys-add-MT6351-support.patch)
   and the [keys topic](../2026-09-08-mt6351-keys-preparation/README.md); the
   MFD cell needs a matching enabled `keys` child to bind, and no Gemini key
   node exists yet.
@@ -255,7 +255,7 @@ better witness for the running kernel.
   `CLRPKY` 4, `RELOAD` 5, `CBUSY` 6. Mainline `rtc-mt6397` uses the same
   `BBPU`, `CBUSY`, key and `WRTGR_MT6397 = 0x3c`
   ([`rtc.h` lines 17–23](https://github.com/gregkh/linux/blob/v7.1.3/include/linux/mfd/mt6397/rtc.h#L17-L23)),
-  which is what the local [RTC patch 0012](../../patches/v7.1.3/0012-rtc-mt6397-add-MT6351-support.patch)
+  which is what the local [RTC patch 0012](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0012-rtc-mt6397-add-MT6351-support.patch)
   maps MT6351 onto.
 - **F15. The vendor `RELOAD` sequence is shared with chips that mainline
   already serves without it.** `hal_rtc_get_tick_time()` sets `KEY | RELOAD`,
@@ -322,9 +322,9 @@ better witness for the running kernel.
   `mtk_wdt` at 128 ([`psci.c` lines 309–330, 682](https://github.com/gregkh/linux/blob/v7.1.3/drivers/firmware/psci/psci.c#L309-L330),
   [`mtk_wdt.c` lines 228–245, 439](https://github.com/gregkh/linux/blob/v7.1.3/drivers/watchdog/mtk_wdt.c#L228-L245));
   the local watchdog patches
-  [0081](../../patches/v7.1.3/0081-watchdog-mtk-set-MT6797-auto-restart-mode.patch),
-  [0087](../../patches/v7.1.3/0087-watchdog-mtk-prioritize-MT6797-TOPRGU-restart.patch)
-  and [0543](../../patches/v7.1.3/0543-watchdog-mtk-minimal-MT6797-restart.patch)
+  [0081](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0081-watchdog-mtk-set-MT6797-auto-restart-mode.patch),
+  [0087](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0087-watchdog-mtk-prioritize-MT6797-TOPRGU-restart.patch)
+  and [0543](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0543-watchdog-mtk-minimal-MT6797-restart.patch)
   reproduce the vendor ordering and `AUTO_RESTART` contract, and the TOPRGU
   restart has completed an ordinary reboot on the device
   ([restart record](../2026-07-20-mt6797-kernel-restart-diagnostic/README.md)).
@@ -367,7 +367,7 @@ better witness for the running kernel.
   driver bound with 40 regulators and VEMC/VIO18 consumers (F1); TOPRGU
   restart completed an ordinary reboot (F19); no mainline boot has yet bound
   the RTC or key cells, delivered a PMIC interrupt to a consumer, read the RTC
-  or attempted power-off ([support matrix](../../docs/HARDWARE_SUPPORT.md)
+  or attempted power-off ([support matrix](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md)
   row "RTC, power keys, and power-off": `unknown`).
 
 ## Part 2: hypotheses, ranked by value per device minute

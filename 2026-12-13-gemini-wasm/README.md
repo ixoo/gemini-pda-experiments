@@ -15,7 +15,7 @@
 ## Question or hypothesis
 
 Can the QEMU model run in a browser, unmodified image and all, fast enough for the project's
-[website](../../docs/RELEASE_2_PLAN.md#website-and-a-clickable-gemini)? This first test stops at
+[website](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/RELEASE_2_PLAN.md#website-and-a-clickable-gemini)? This first test stops at
 a text prompt one can type at: it has no GPU, storage or Arch root.
 
 As for the model itself, nothing here is hardware evidence.
@@ -38,7 +38,7 @@ As for the model itself, nothing here is hardware evidence.
 
 No device is involved. The page is served to this machine only. The boot image holds the station's
 public SSH key, and is not to be published as it is
-([release plan](../../docs/RELEASE_2_PLAN.md#what-has-to-be-fixed-first)).
+([release plan](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/RELEASE_2_PLAN.md#what-has-to-be-fixed-first)).
 
 ## Associated code
 

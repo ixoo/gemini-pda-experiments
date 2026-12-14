@@ -49,7 +49,7 @@ now goes before `rtc`, whose context both trees share.
 ## Provenance and environment
 
 - Kernel: Linux 7.1.3, profile `mt6797-a53-station`, audio as modules
-  ([fragment](../../configs/gemini-a53-station.fragment)).
+  ([fragment](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station.fragment)).
 - Tools: alsa-lib and alsa-utils 1.2.12, static, not in Git.
 - AUDIO domain values: the `mtk-scpsys` entry for the same domain.
 
@@ -245,7 +245,7 @@ temporary bundle, not by the station at boot.
 
 ## Follow-up
 
-- [Gemini audio](../../docs/hardware/gemini-audio.md)
+- [Gemini audio](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-audio.md)
 - Next, in the [runtime sequence](../2026-10-04-gemini-audio-re/README.md#first-runtime-sequence):
   jack detection and headphone trim. Tapping each end of the device during a capture would
   map AIN0 and AIN2 when the owner is next present.

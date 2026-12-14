@@ -30,7 +30,7 @@ canonical order and all 32 profile checks pass.
 The [build record](results/ccmp9-build-validation.json) records provenance and
 built source hashes. Kernel and 123 DTBs compiled; ordinary package validation
 and fetch passed exact inventory/checksums. No DT change or schema test.
-The [compositor](build-ccmp-candidate-9.py) uses the real package and verified
+The [compositor](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-candidate-9.py) uses the real package and verified
 C32/private64 parent. All six private members independently match hash, size
 and mode. Config, DT and RAM equal C8 byte-for-byte; only the kernel changes.
 The [receipt](results/ccmp-stable-monitor-candidate-9.json) equals its

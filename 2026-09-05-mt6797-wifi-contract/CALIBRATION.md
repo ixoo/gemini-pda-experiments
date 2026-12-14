@@ -153,7 +153,7 @@ record, followed by its exact board/firmware applicability and actual
 application contract. This can be investigated from verified retained
 evidence without new acquisition. The [shared ownership](OWNERSHIP.md) and
 authenticated A53 recovery prerequisites remain independent blockers to
-active radio work. Ordering remains with [the roadmap](../../docs/ROADMAP.md).
+active radio work. Ordering remains with [the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 ## Exact source identities
 

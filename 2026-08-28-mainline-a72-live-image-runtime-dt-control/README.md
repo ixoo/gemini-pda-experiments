@@ -133,4 +133,4 @@ rejected; post-control-DT partitioning is next.
 ## Follow-up
 
 The ordered next action and decision branches are owned by
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md#7-bring-up-cpu8).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8).

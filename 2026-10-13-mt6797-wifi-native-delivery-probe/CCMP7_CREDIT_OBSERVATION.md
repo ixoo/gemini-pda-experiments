@@ -31,7 +31,7 @@ a longer deadline is justified without the missing distinction.
 
 ## Minimal source change
 
-[0197](../../patches/proposals/0197-wifi-mt6797-retain-terminal-credit-pairing-and-timeout-site.patch)
+[0197](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0197-wifi-mt6797-retain-terminal-credit-pairing-and-timeout-site.patch)
 extends C6's existing terminal history only:
 
 - Cache WTQCR7 and the full seven-field `mt6797_normal_release` result from

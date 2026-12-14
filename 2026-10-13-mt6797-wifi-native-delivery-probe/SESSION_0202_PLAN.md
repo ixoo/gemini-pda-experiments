@@ -29,7 +29,7 @@ fixed fields. ASan/UBSan passed locally against both source trees. The runner's
 Linux-only non-PIE flags are now conditional for local Clang. An initial local
 invocation failed at that compiler flag, before executing any case.
 
-The existing [joined-beacon fixture](tests/native-beacon-test.c) already covers
+The existing [joined-beacon fixture](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/native-beacon-test.c) already covers
 all 16 masks and padding, strict addresses/status/frame shape and truncation;
 it also passed against 0202 locally. The class7 keyed-beacon selector remains
 strict about its existing shape; it is not broadened to reinterpret class2 or
@@ -104,7 +104,7 @@ Current C10 limits, also retained by the ownership prototype:
 | Teardown 5,000 ms; grant tail 2,500 ms; command 100 ms; frame/drain 750 ms | Preserve these failure/cleanup limits; do not make timeouts disappear by increasing them. |
 
 Owner-approved first-stage preparation, implemented as a separate unbuilt
-[0203 patch](../../patches/proposals/0203-wifi-mt6797-bound-first-fixed-format-window-to-60s.patch):
+[0203 patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0203-wifi-mt6797-bound-first-fixed-format-window-to-60s.patch):
 request 65,000 ms and narrowly admit that request in the encoder; retain the
 matching token/channel grant validation and refuse a nominal 60-second trial
 unless at data opening at least 62,500 ms of granted ownership remains. Raise
@@ -357,7 +357,7 @@ is not that implementation.
 
 ## Corrected grant successor: 0205 prepared
 
-[0205](../../patches/proposals/0205-wifi-mt6797-retain-the-validated-channel-grant-horizon.patch)
+[0205](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0205-wifi-mt6797-retain-the-validated-channel-grant-horizon.patch)
 changes only the grant-event branch under `CCMP_60S_WINDOW`. It stores the full
 validated horizon separately from the unchanged join-phase deadline. A grant
 below 62,500 ms returns ERANGE before successful channel completion, association
@@ -399,7 +399,7 @@ byte-identical to GTK1; its 60-second window and every other limit are unchanged
 | Full boot2 image | `f567d6666b106d1ecc2eaadc12022ab27306b210eabd274aa1c44c2985b95e6e` |
 | Live kernel notes, exactly 84 bytes | `c1262456dede57a2594156919d1ba117019b82902c274b05f72e4989f92d3bba` |
 
-The [GTK2 compositor](build-ccmp-gtk2-candidate.py) retains the actual-parent,
+The [GTK2 compositor](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-gtk2-candidate.py) retains the actual-parent,
 inventory, configuration and container checks; the [real receipt](results/ccmp-stable-monitor-candidate-gtk2.json)
 equals its [runtime binding](runtime-ccmp-gtk2/results/candidate.json). All private
 members have verified size/hash/mode. ELF notes, System.map and packaged Image
@@ -502,8 +502,8 @@ finite-window duration increases, remain necessary for ten-minute acceptance.
 ## GTK3 source preparation: capacity and handoff observers
 
 The admitted successor is implemented as two logical archives:
-[0206 capacity](../../patches/proposals/0206-wifi-mt6797-bound-low-traffic-CCMP-observation-capacity.patch)
-and [0207 observers](../../patches/proposals/0207-wifi-mt6797-report-checked-key-classes-and-GTK-ARP-handoff.patch).
+[0206 capacity](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0206-wifi-mt6797-bound-low-traffic-CCMP-observation-capacity.patch)
+and [0207 observers](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0207-wifi-mt6797-report-checked-key-classes-and-GTK-ARP-handoff.patch).
 0206 applies the 1024 checked / 4096 all-RX / 2 MiB limits only to CCMP in the
 60-second selection, at prospective read, post-read admission, checked queue
 and state transition. Native ciphertext budgets remain 64 / 512 / 1 MiB;
@@ -552,7 +552,7 @@ The standard Buildbox build and package validator passed from `a32ddfce`:
 700 patches, package inventory
 `d960f2c6f48ad8a2be0a1ed5810485bc770a55022b8ff6a7cbd3516539c2a8cc`,
 unchanged GTK2 configuration. The [actual receipt](results/ccmp-stable-monitor-candidate-gtk3.json)
-and [compositor](build-ccmp-gtk3-candidate.py) bind this package and the capacity /
+and [compositor](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-gtk3-candidate.py) bind this package and the capacity /
 handoff archives. Kernel ELF notes, Image bounds and the sysfs exporter agree;
 the 84-byte identity differs from GTK2. Local composition, namespace/refusal,
 no-scan, retained installer and recovery-source checks pass. The new binding
@@ -637,7 +637,7 @@ Reason alone is a report, not proof of the physical cause. Preserve the same
 60-second low-traffic protocol and strict fault stop; do not repeat GTK3 unchanged.
 
 The diagnostic is implemented as
-[0208](../../patches/proposals/0208-wifi-mt6797-observe-refused-BSS-timeout-and-checked-RX-age.patch),
+[0208](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0208-wifi-mt6797-observe-refused-BSS-timeout-and-checked-RX-age.patch),
 selected only by the initial-GTK series. It adds one host timestamp at checked
 queue admission and observes exact timeout scalars only on the existing
 control-event refusal path. The control admission function is byte-identical;
@@ -770,7 +770,7 @@ not a gate for this low-traffic run. A future 0x16 uses the existing sequence an
 page-credit discipline at the owned post-association beacon/connection indication,
 before traffic, with disconnect/abort ownership; never inject it at data opening.
 
-[0209](../../patches/proposals/0209-wifi-mt6797-retain-owned-beacon-recency-at-refused-timeout.patch)
+[0209](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0209-wifi-mt6797-retain-owned-beacon-recency-at-refused-timeout.patch)
 implements the added clock and includes `beacon_known`, `beacon_count` and
 `beacon_age_ms` in the timeout observation. It reuses `join_beacons_delivered`
 (the existing queue-admission count, despite that legacy name) rather than

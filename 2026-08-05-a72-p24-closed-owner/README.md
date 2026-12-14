@@ -62,7 +62,7 @@ device.
 - [Kernel static review](results/kernel-static-review-20260805.txt)
 - [Offline integration validation](results/offline-validation-20260805.txt)
 - [Validator refresh](results/validator-refresh-20260806.txt)
-- [`0159` closed-owner patch](../../patches/v7.1.3/0159-arm64-add-closed-A72-transaction-owner-model.patch)
+- [`0159` closed-owner patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0159-arm64-add-closed-A72-transaction-owner-model.patch)
 
 No privileges or external dependencies are required.
 
@@ -170,5 +170,5 @@ deployment, CPU_ON request, or device action.
 
 ## Follow-up
 
-[The roadmap](../../docs/ROADMAP.md) alone owns ordered next steps. Production
+[The roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) alone owns ordered next steps. Production
 source and generic-hook integration require separate review and evidence.

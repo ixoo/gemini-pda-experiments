@@ -37,13 +37,13 @@ Generation, patch admission, profile choice and compilation remain separate
 from this initial host test. No existing runtime protocol is authorized for a
 changed image. A new candidate must bind its corrected source identity and
 retain all admission, accounting, cleanup and thermal-refusal constraints.
-Ordered work remains in the [roadmap](../../docs/ROADMAP.md).
+Ordered work remains in the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 
 ## Generated patch and compilation admission
 
 Clean published revision `7d8688815e8925258eb3cad635a94e5c6322645e` generated
-[patch 0541](../../patches/v7.1.3/0541-thermal-mediatek-correct-MT6797-offset-and-calibration-index.patch).
+[patch 0541](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0541-thermal-mediatek-correct-MT6797-offset-and-calibration-index.patch).
 The [generation receipt](results/v4-correction-generation.txt),
 [repeated exact-function tests](results/v4-correction-tests.txt), and
 [sanitized style check](results/v4-correction-checkpatch.txt) pass. Replay

@@ -117,7 +117,7 @@ separate from this experiment's host tooling.
 
 ## Firmware boundary
 
-The retained [firmware inventory](../../docs/hardware/firmware.md) records:
+The retained [firmware inventory](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md) records:
 
 | File | Bytes | SHA-256 | Present versus loaded |
 | --- | ---: | --- | --- |
@@ -181,7 +181,7 @@ Gen3 AHB SDIO-like is the supported source direction; the distinct
 [presence result](results/parent-presence.json) observes exact platform
 ancestry while OF metadata remains unavailable. Mainline Wi-Fi operation is **inconclusive**.
 Source ownership facts are recorded separately in the
-[durable hardware contract](../../docs/hardware/mt6797-wifi.md). Shared queue,
+[durable hardware contract](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-wifi.md). Shared queue,
 roadmap and existing hardware-map corrections are proposed in
 [HANDOFF.md](HANDOFF.md); those files remain integrator-owned.
 

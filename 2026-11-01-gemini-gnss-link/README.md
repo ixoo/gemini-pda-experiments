@@ -24,7 +24,7 @@ unaffected. No radio action is part of this test.
 
 ## Where the driver stands against the documents
 
-The [GNSS document](../../docs/hardware/gemini-gnss.md) and the
+The [GNSS document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gnss.md) and the
 [reverse-engineering record](../2026-11-01-gemini-gnss-re/README.md) list what a
 driver needs. Checked against the clean series (0390-0414):
 
@@ -78,9 +78,9 @@ Wi-Fi. This work reuses its engine, so its behaviour is not evidence here.
 
 ## What this step adds
 
-[0418](../../patches/proposals/0418-soc-mediatek-mt6797-consys-run-the-STP-link-for-task.patch)
+[0418](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0418-soc-mediatek-mt6797-consys-run-the-STP-link-for-task.patch)
 adds `mt6797-stp-engine.h` and exports `mt6797_consys_stp_attach` and
-`_detach`. [0419](../../patches/proposals/0419-gnss-add-the-MT6797-CONSYS-receiver-link-only.patch)
+`_detach`. [0419](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0419-gnss-add-the-MT6797-CONSYS-receiver-link-only.patch)
 adds the `gnss-mt6797` module and its GFNS receive parser.
 
 - **Wi-Fi is not touched unless the device is opened.** The link runs only
@@ -248,8 +248,8 @@ Wi-Fi and GNSS tolerate each other without the vendor's de-sense packet.
 The owner approved both stages below on 2026-11-01. This covers exactly these
 effects. Anything else, including a retry outside the stop rules, needs asking
 again. Stage A is
-[0421](../../patches/proposals/0421-soc-mediatek-mt6797-consys-let-a-client-send-and-swi.patch)
-and [0422](../../patches/proposals/0422-gnss-mt6797-turn-the-receiver-on-while-the-device-is.patch).
+[0421](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0421-soc-mediatek-mt6797-consys-let-a-client-send-and-swi.patch)
+and [0422](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0422-gnss-mt6797-turn-the-receiver-on-while-the-device-is.patch).
 Stage B has no code yet.
 
 **Hypothesis:** H1 of the [reverse-engineering
@@ -358,7 +358,7 @@ empty, which is why T1's reload worked.
 
 ## D1: read the stale bytes and recover (no radio action beyond a normal start)
 
-[0429](../../patches/proposals/0429-soc-mediatek-mt6797-consys-start-despite-stale-BTIF-.patch)
+[0429](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0429-soc-mediatek-mt6797-consys-start-despite-stale-BTIF-.patch)
 logs up to 64 stale BTIF bytes at start and lets the existing clear remove them.
 
 **Hypothesis:** the FIFO holds the firmware's next bytes, and CONSYS then starts.
@@ -399,10 +399,10 @@ be chosen; only the recovery row applies.
 The owner approved steps A1 and A2 on 2026-11-01. One open each, plus A2's second
 open with ping; anything else needs asking again.
 
-[0431](../../patches/proposals/0431-soc-mediatek-mt6797-consys-read-firmware-messages-an.patch) parses tasks 5 and 6 as the
+[0431](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0431-soc-mediatek-mt6797-consys-read-firmware-messages-an.patch) parses tasks 5 and 6 as the
 vendor does and logs them in hex, keeps the 64 bytes before a failure and 64 after
 it, and keeps reading after a failure so the firmware is not left blocked.
-[0432](../../patches/proposals/0432-gnss-mt6797-add-a-parameter-to-stop-after-GPS-functi.patch) adds `start_engine=0`, which
+[0432](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0432-gnss-mt6797-add-a-parameter-to-stop-after-GPS-functi.patch) adds `start_engine=0`, which
 stops after function-on. The effects are those of T2 stage A, split in two, and
 nothing new reaches the firmware.
 
@@ -486,11 +486,11 @@ bitmap, where `mnld` passes a value chosen by its start request; no NV download 
 **Correction:** an earlier version of this section published exact firmware addresses and
 strings (commit `3e0a8110`). They now live in the private analysis named above.
 
-**Made safe:** [0435](../../patches/proposals/0435-gnss-mt6797-do-not-start-the-receiver-by-default.patch)
+**Made safe:** [0435](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0435-gnss-mt6797-do-not-start-the-receiver-by-default.patch)
 makes the start opt-in, because the exception also costs Wi-Fi. A plain open only
 checks the link. The link work (0418-0419) and 0429 stand.
 
-**Kept for later:** [0439](../../patches/proposals/0439-gnss-mt6797-send-the-vendor-s-start-configuration.patch)
+**Kept for later:** [0439](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0439-gnss-mt6797-send-the-vendor-s-start-configuration.patch)
 sends the 49 bytes `mnld` builds for chip `0x6797` when the start is requested: interface
 1, DGPS mode 2, PPS duty 100, TCXO, 2000 ppb, 26 MHz, link 115200, fix every 1000 ms, chip
 words `0x800000f0` and `0xffff6797`, GNSS mode 2, calibration words zero. These are `mnld`'s
@@ -502,7 +502,7 @@ the same fault.
 ## Decision: parked (2026-11-01)
 
 A later search of the private Gemian dump did not find `MNL.bin`
-([driver note](../../docs/hardware/gemini-gnss-driver.md#scope-and-the-current-blocker)), and
+([driver note](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gnss-driver.md#scope-and-the-current-blocker)), and
 the owner states that it does not exist. So the offload start has no image to run,
 no further GFNS start is proposed, and 0439 stays unused. No read-only Gemian check
 for the file is requested. That the engine needs this image, and that stock uses
@@ -616,7 +616,7 @@ Conditions: a clean first Wi-Fi join, and `wlan0` up for the whole run. This ima
 ## Associated code
 
 - [gnss-outdoor.sh](gnss-outdoor.sh): the T5 run on the station. Since 2026-11-07,
-  [0636](../../patches/proposals/0636-gnss-mt6797-boot-the-DSP-from-its-firmware-file.patch) makes
+  [0636](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0636-gnss-mt6797-boot-the-DSP-from-its-firmware-file.patch) makes
   `gnss-mt6797` boot the DSP when the device opens, from
   `/lib/firmware/mediatek/mt6797/gnss_dsp_6797.bin`, the boot header followed by the image, which
   [`gemian-firmware`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-11-06-gemini-arch-root/gemian-firmware) builds from `libmnl.so`.

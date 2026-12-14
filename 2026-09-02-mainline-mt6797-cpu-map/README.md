@@ -26,7 +26,7 @@ and serviceability results?
 - Candidate profile: `a72-cpu9-progress-candidate`.
 - Configuration remains unchanged from SHA-256
   `d450a5135a9689b40699273d09b74cadd873088317603d345ccc66cd25d027a8`.
-- Patch: [`0482-arm64-dts-mediatek-mt6797-describe-CPU-topology.patch`](../../patches/v7.1.3/0482-arm64-dts-mediatek-mt6797-describe-CPU-topology.patch).
+- Patch: [`0482-arm64-dts-mediatek-mt6797-describe-CPU-topology.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0482-arm64-dts-mediatek-mt6797-describe-CPU-topology.patch).
 - Parent runtime: the [dual-A72 RAM-integrity result](../2026-09-02-mainline-dual-a72-ram-coherency/results/runtime-attempt-1-ram-integrity-pass-flat-topology-20260902.txt).
 
 ## Safety assessment
@@ -81,7 +81,7 @@ the maximum; no unchanged retry is allowed.
   accounting, cleanup, and safety mutations.
 - [`fixtures/mt6797-cpu-map-minimal.dts`](fixtures/mt6797-cpu-map-minimal.dts):
   redistributable positive validator fixture with the exact 4+4+2 topology.
-- [`patches/series`](../../patches/series): canonical ordering through `0482`.
+- [`patches/series`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/series): canonical ordering through `0482`.
 
 ## Procedure
 

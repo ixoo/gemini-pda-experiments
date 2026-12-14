@@ -194,4 +194,4 @@ the arm64 Image. No hardware-support or DA921x provider claim exists.
 
 Do not repeat this candidate. The ordered project path and the next lower
 observation-boundary audit remain in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

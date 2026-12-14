@@ -43,7 +43,7 @@ No DT change was authored; ordinary DTB compilation passed, no new schema claim.
 
 ## Real composition
 
-The [compositor](build-ccmp-candidate-10.py) consumes only that real validated
+The [compositor](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-candidate-10.py) consumes only that real validated
 package and the exact private C32 parent. Its
 [receipt](results/ccmp-stable-monitor-candidate-10.json) is byte-identical to the
 [runtime receipt](runtime-ccmp10/results/candidate.json), SHA-256
@@ -67,7 +67,7 @@ symbol, fresh boot and mask submission observations must bind the runtime.
 
 ## Fresh tooling and remaining gates
 
-New [prepare](prepare-ccmp10.py), [installer](install-ccmp10.py),
+New [prepare](prepare-ccmp10.py), [installer](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/install-ccmp10.py),
 [capture](laptop-capture-ccmp10.py), [host](passive-host-ccmp10.py) and
 [session](laptop-session-ccmp10.py) adapters keep completed tools unchanged.
 They retain real-receipt checks, new capture/session namespaces, the no-scan

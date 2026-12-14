@@ -51,7 +51,7 @@ CCF power control.
 - The CONN domain powers off only when WIFI was the last client. If BT, FM
   or GPS is still on, CONSYS stays powered
   (`C/core/wmt_core.c:1340-1360`). Both branches were already observed on
-  Gemian ([Wi-Fi hardware notes](../../docs/hardware/mt6797-wifi.md)).
+  Gemian ([Wi-Fi hardware notes](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-wifi.md)).
 
 **CONN power-off** (last client):
 1. STP and BTIF are closed (`C/core/wmt_ctrl.c:457-498`).
@@ -139,7 +139,7 @@ only one that physically retires the firmware.
 
 ## Safety assessment: effects needing owner review
 
-These are new operations under [SAFETY](../../docs/SAFETY.md):
+These are new operations under [SAFETY](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md):
 - **R1:** a firmware power-control command (0x04), then VCN33-WIFI off.
 - **R2:**
   - regulator off and on for VCN18, VCN28 (including the PMIC HW-mode bit)
@@ -252,11 +252,11 @@ the firmware and powers CONN off; loading it again is an ordinary start, the
 second common init included.
 
 **Patches:**
-- [0346](../../patches/proposals/0346-wifi-mt6797-build-the-host-interface-and-firmware-lo.patch):
+- [0346](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0346-wifi-mt6797-build-the-host-interface-and-firmware-lo.patch):
   the host interface, firmware loaders and snapshot helper build as one
   module, `mt6797-wlan-core`. CONSYS is the only caller of the 15 functions
   this patch exports, and nothing calls back into CONSYS.
-- [0347](../../patches/proposals/0347-soc-mediatek-mt6797-consys-power-CONN-off-when-the-m.patch):
+- [0347](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0347-soc-mediatek-mt6797-consys-power-CONN-off-when-the-m.patch):
   CONSYS builds as a module, `mt6797-consys`. Its unload:
   - runs the R1 stop if the firmware is running;
   - asserts the CONN MCU reset and switches the domain off;
@@ -267,7 +267,7 @@ second common init included.
   This is the order of the vendor's `mtk_wcn_consys_hw_reg_ctrl(0)`, and like
   that function it powers off even after a failed stop. The `mac` module
   holds CONSYS, so it is always detached first.
-- [0348](../../patches/proposals/0348-soc-mediatek-mt6797-consys-accept-its-own-EMI-setup-.patch):
+- [0348](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0348-soc-mediatek-mt6797-consys-accept-its-own-EMI-setup-.patch):
   a later start accepts the EMI state its earlier start left:
   - region 19 at its copy policy, region 18 sealed, region 23 clear, and the
     remap set. Any other state is still refused.
@@ -336,9 +336,9 @@ Not tested: any device run.
 **Reading.** The power-off half of R2 works, and gives a later load a
 confirmed-off domain. The predeclared reload rows were not reached. Two
 unload bugs, both in module code:
-- [0349](../../patches/proposals/0349-wifi-mt6797-let-the-firmware-probe-unload-with-the-c.patch)
+- [0349](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0349-wifi-mt6797-let-the-firmware-probe-unload-with-the-c.patch)
   registers the firmware probe with `module_platform_driver()`;
-- [0350](../../patches/proposals/0350-soc-mediatek-mt6797-consys-remove-the-probe-attribut.patch)
+- [0350](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0350-soc-mediatek-mt6797-consys-remove-the-probe-attribut.patch)
   removes the probe's attributes first in the unload.
 
 Both build W=1-clean in the station (modules) and soak (built-in) profiles.

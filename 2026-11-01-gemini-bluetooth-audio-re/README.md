@@ -263,7 +263,7 @@ is a Gemini node, a machine link, and any codec/bridge.
 
 ## Consequences
 
-- The durable reference is [MT6797 Bluetooth and Bluetooth audio](../../docs/hardware/mt6797-bluetooth.md).
+- The durable reference is [MT6797 Bluetooth and Bluetooth audio](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-bluetooth.md).
 - A2DP work can proceed on the ACL transport independently of audio code.
 - HFP should start with a cheap discriminating test (HCI SCO) before any btcvsd
   implementation, because the answer changes the design.

@@ -25,12 +25,12 @@ systemd requirements exclude it, and contemporary udev does not supply that
 loader. Direct firmware loading from normal filesystem paths remains enabled.
 This changes no retained firmware bytes or radio activation policy.
 
-The [explicit series](../../patches/series-a53-service-foundation) preserves
+The [explicit series](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/series-a53-service-foundation) preserves
 the exact bytes of the historical 505-entry series from build commit
 `ded915b81d56902d8800ff9fefc477480e4bcaa1`. Every selected patch is unchanged
 and remains in canonical order. The eleven ordered configuration fragments
 also match the [foundation audit](../2026-09-05-owner-away-experiment-preparation/baseline/BASELINE_AUDIT.md).
-The profile adds only the [service fragment](../../configs/gemini-a53-service-facilities.fragment)
+The profile adds only the [service fragment](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-service-facilities.fragment)
 after those inputs, with a distinct release suffix. Linux remains pinned to
 the manifest's 7.1.3 archive.
 

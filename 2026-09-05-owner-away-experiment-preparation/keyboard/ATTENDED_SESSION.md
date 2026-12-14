@@ -153,5 +153,5 @@ records remain distinct. Device custody is released with Gemian running.
 The coordinator requested recovery while the owner was still supplying the
 picture. The owner then required confirmation before future restarts, except
 for an actual urgent safety reason. That rule now applies to the recovery step
-above and is recorded in [Safety](../../../docs/SAFETY.md). A successor must
+above and is recorded in [Safety](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md). A successor must
 address instruction clarity and pacing before another attended admission.

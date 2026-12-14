@@ -59,7 +59,7 @@ full ordered readback. Preserve the initial snapshot, refuse mismatch or
 interference, and prohibit retry or capture admission after a failed attempt.
 These are requirements, not implemented or tested behavior.
 
-The [standing retained-RAM policy](../../docs/SAFETY.md#standing-retained-ram-diagnostic-authorization)
+The [standing retained-RAM policy](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md#standing-retained-ram-diagnostic-authorization)
 explicitly excludes clearing nonempty slots. Physical clearing requires
 separate owner approval after the exact implementation, preserved evidence,
 candidate and recovery path are reviewable. No approval is requested here:

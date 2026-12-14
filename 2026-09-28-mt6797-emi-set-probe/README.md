@@ -9,7 +9,7 @@ region-18 policy `0xb6da28` and sealing to `0xb6da2d`; each direct readback
 matched. Mainline has not issued an EMI set call. This diagnostic tests that
 missing secure-call/readback step without transferring firmware.
 
-[Patch 0043](../../patches/proposals/0043-soc-mediatek-probe-bounded-MT6797-EMI-policy.patch)
+[Patch 0043](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0043-soc-mediatek-probe-bounded-MT6797-EMI-policy.patch)
 extends only the one-shot CONSYS probe. Its named
 `mt6797-a53-wifi-emi-set-probe` profile requires the previously checked
 power/reset/HIF path and additionally claims the four-byte read-only EMI

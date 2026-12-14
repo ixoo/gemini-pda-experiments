@@ -57,7 +57,7 @@ boot. Primary `boot`, preloader, NVRAM, and GPT remain protected.
 
 This unit currently has neither working UART nor a proven display/USB channel
 for this kernel. Consequently, the proposed boot does not satisfy the normal
-UART prerequisite in [`docs/SAFETY.md`](../../docs/SAFETY.md). On 2026-07-16,
+UART prerequisite in [`docs/SAFETY.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md). On 2026-07-16,
 after that conflict and the reboot-loop risk were stated explicitly, the owner
 directed: `Copy to boot2`. This approves a one-time alternative-recovery
 exception and this specific non-primary `boot2` write; it does not authorize a

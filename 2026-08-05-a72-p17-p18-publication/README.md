@@ -32,7 +32,7 @@ present. The A26 CPU-up veto remains active.
 
 ## Provenance
 
-- Patch: [0165](../../patches/v7.1.3/0165-arm64-publish-dormant-A72-P17-P18-phases.patch)
+- Patch: [0165](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0165-arm64-publish-dormant-A72-P17-P18-phases.patch)
 - Prepared source commit: `07b50996f` (`arm64: publish dormant A72 P17 P18 phases`)
 - Parent: [A36 prestate gate](../2026-08-05-a72-a36-prestate-gate/README.md)
 - Contract: [P17/P18 and provider rows](../2026-08-05-a72-membership-admission-contract/DESIGN.md)

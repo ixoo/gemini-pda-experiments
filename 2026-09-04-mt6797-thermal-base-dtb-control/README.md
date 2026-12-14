@@ -82,7 +82,7 @@ preloader, NVRAM, and every other partition remain excluded.
   exact failed serviceability boundary before thermal enablement.
 
 The ordered next action is owned by
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 ## Observations
 

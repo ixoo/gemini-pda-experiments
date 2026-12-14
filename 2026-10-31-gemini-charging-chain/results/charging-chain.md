@@ -99,7 +99,7 @@ charger driver.
    in the same call, and only changes in-memory values with no second write;
    the next tick recomputes them from the cable type again.
 3. **Thermal-zone coolers** (`.tp` policy, see the
-   [thermal document](../../../docs/hardware/mt6797-thermal-management.md)):
+   [thermal document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-thermal-management.md)):
    battery-zone trips at 46/47/48 °C drive `mtk-cl-bcct00/01/02`, which call
    the charger-limiter API `set_bat_charging_current_limit()` /
    `set_chr_input_current_limit()` (`switch_charging.c:382-500`,

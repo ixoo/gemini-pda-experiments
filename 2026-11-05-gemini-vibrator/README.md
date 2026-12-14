@@ -10,7 +10,7 @@
 | Device variant | Planet Computers Gemini PDA, MT6797X, boot2 station |
 | Date(s) | 2026-11-05 |
 | Investigator(s) | project session, device custody with the custodian session |
-| Tracking issue | vibration motor, not yet listed in [hardware support](../../docs/HARDWARE_SUPPORT.md) |
+| Tracking issue | vibration motor, not yet listed in [hardware support](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md) |
 
 ## Question or hypothesis
 
@@ -38,7 +38,7 @@ the vendor's kernel.
 | `RG_VIBR_EN` is bit 1 of `LDO_VIBR_CON0` (`0x0a3a`); `RG_VIBR_VOSEL` is bits 10:8 of `VIBR_ANA_CON0` (`0x0ae6`) | vendor header | `upmu_hw.h` |
 | Status bits: `EN_STATUS_VIBR` is bit 15 of `EN_STATUS2` (`0x0210`), `OC_STATUS_VIBR` bit 0 of `OCSTATUS1` (`0x0212`) | vendor header | same |
 | No PWM, GPIO, current limit or trim write is involved. `vib_timer` and `vib_limit` are timing: a request between 10 and 24 ms is stretched to 25 ms; any request is capped at 15 s | vendor source | `vibrator_drv.c` |
-| LK pulses the motor for 200 ms at power-on, outside charging and alarm modes | LK source | [LK behaviour](../../docs/hardware/lk.md) |
+| LK pulses the motor for 200 ms at power-on, outside charging and alarm modes | LK source | [LK behaviour](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/lk.md) |
 
 The upstream `mt6351-regulator` driver's `ldo-vibr` uses the same enable bit
 (`MT6351_LDO_EN`, bit 1 of `0x0a3a`), the same voltage field (bits 10:8 of
@@ -53,7 +53,7 @@ LDO's own protection.
 
 ## Implementation
 
-- [0585](../../patches/proposals/0585-arm64-dts-mediatek-gemini-station-describe-the-vibra.patch)
+- [0585](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0585-arm64-dts-mediatek-gemini-station-describe-the-vibra.patch)
   describes `ldo-vibr` held at 2.8 V and a `regulator-haptic` node on it, in the
   station DT. This needs a new image; it is waiting to be batched.
 - `CONFIG_INPUT_REGULATOR_HAPTIC=m` in the station fragment. `INPUT_FF_MEMLESS`

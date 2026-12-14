@@ -6,7 +6,7 @@ strict checkpatch and isolated Buildbox compilation pass. No device candidate.
 The [microSD API audit](../2026-07-12-mt6797-msdc-recovery/MICROSD_PADS.md#schmitt-api-follow-up)
 reproduced a direction write before `-ENOTSUPP` when an SMT field is absent.
 This is independent of the unresolved direction policy for supported requests.
-The [patch](../../patches/upstream-4d7d9486/pinctrl/0002-pinctrl-mediatek-preflight-Schmitt-field.patch)
+The [patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/pinctrl/0002-pinctrl-mediatek-preflight-Schmitt-field.patch)
 exposes the existing field lookup to Paris and checks SMT before changing DIR.
 The lookup validates the field, pin range and register base without MMIO.
 The successful DIR-then-SMT order and Boolean argument conversion are retained.

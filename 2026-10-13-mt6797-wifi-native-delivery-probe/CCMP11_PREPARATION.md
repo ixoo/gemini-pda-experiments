@@ -11,7 +11,7 @@ The instructions below describe its preparation, not a new admission or retry.
 
 - Kernel input `774e08aa5570f96986acc1fd2a40afa0c226777d`, profile
   `mt6797-a53-wifi-ccmp-group-pn-observe`; 696 ordered patches, 28 fragments.
-- [Proposal 0201](../../patches/proposals/0201-wifi-mt6797-observe-initial-GTK-PN-metadata.patch)
+- [Proposal 0201](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0201-wifi-mt6797-observe-initial-GTK-PN-metadata.patch)
   SHA-256 `c14244306eeaab5b6749fb68dc039b312c920f5202d1a619f40d018d6dac4193`;
   bounded driver snapshot `70f1b9a3484139b35dfdb894cbbcb56f21b33218`, not a Linux revision.
 - Series SHA-256 `c7a9e57cb42fd8a3d4040fe2cbb9d7e42aa12a949b3d4774e2ef06518f8beca8`.
@@ -37,9 +37,9 @@ A build and host simulations do not establish firmware effects or Wi-Fi support.
 
 ## Real composition and bindings
 
-The [compositor](build-ccmp-candidate-11.py) used the validated package and the
+The [compositor](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-candidate-11.py) used the validated package and the
 actual private C32 parent, with exact inventory/config/DT/RAM/container gates.
-The [configuration oracle](tests/ccmp11-composition-test.py) passed seven parent
+The [configuration oracle](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp11-composition-test.py) passed seven parent
 refusals and six child differences. Its local ND6 fixture was reconstructed from
 actual C32 bytes and verified against the immutable ND6 receipt digest; Linux
 validation uses the retained actual ND6 package configuration.

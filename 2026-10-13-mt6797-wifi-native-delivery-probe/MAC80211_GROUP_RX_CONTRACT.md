@@ -12,7 +12,7 @@ new-build hold remains.
 
 Input: the actual prepared Linux 7.1.3 source for kernel commit
 `774e08aa5570f96986acc1fd2a40afa0c226777d`, using the
-[manifest-pinned archive](../../kernel/manifest.json). Exact files:
+[manifest-pinned archive](https://github.com/ixoo/gemini-pda-linux/blob/main/kernel/manifest.json). Exact files:
 
 | File | SHA-256 |
 | --- | --- |
@@ -137,9 +137,9 @@ host behavior only. No candidate build or radio test follows automatically.
 
 ## Prepared implementation — unbuilt
 
-[0204](../../patches/proposals/0204-wifi-mt6797-gate-one-separately-seeded-initial-GTK.patch)
+[0204](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0204-wifi-mt6797-gate-one-separately-seeded-initial-GTK.patch)
 implements this contract behind default-off `CONFIG_MT6797_CCMP_INITIAL_GTK`.
-The [initial-GTK profile](../../kernel/manifest.json) selects C10 + independent
+The [initial-GTK profile](https://github.com/ixoo/gemini-pda-linux/blob/main/kernel/manifest.json) selects C10 + independent
 0203 + 0204 and excludes both the C11 observer and 0202. All 36 previous
 profile definitions are unchanged. The original PTK checker and every HIF file
 are byte-identical to the parent; disabling GTK preserves the complete
@@ -230,7 +230,7 @@ and historical patch 0261 whitespace warning remain; no new driver warning.
 | Full boot2 image | `c1af69befe43ac1e24cda8006952953af08246bfa40318728e3b298754f427ea` |
 | Live kernel notes, exactly 84 bytes | `8075edfb7f39bed78eb158bec1dd26119f6e19f655a7176f5cdc7a2502d49dc9` |
 
-The [compositor](build-ccmp-gtk-candidate.py) retains the actual C32 inventory,
+The [compositor](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-gtk-candidate.py) retains the actual C32 inventory,
 DT/RAM/container gates and reuses the frozen C10 configuration oracle. The
 [real candidate receipt](results/ccmp-stable-monitor-candidate-gtk1.json) equals
 [runtime binding](runtime-ccmp-gtk1/results/candidate.json). Its six private

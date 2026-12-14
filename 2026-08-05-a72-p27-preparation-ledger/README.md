@@ -38,7 +38,7 @@ candidate was assembled or deployed. The build is compile evidence only.
 
 ## Provenance
 
-- Patch: [0166](../../patches/v7.1.3/0166-arm64-record-dormant-A72-P27-preparation.patch)
+- Patch: [0166](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0166-arm64-record-dormant-A72-P27-preparation.patch)
 - Prepared source commit: `16d7eb1ec` (`arm64: record dormant A72 P27 preparation`)
 - Parent: [P17/P18 publication ledger](../2026-08-05-a72-p17-p18-publication/README.md)
 - Contract: [P27 row](../2026-08-05-a72-membership-admission-contract/results/phase-contract.tsv)

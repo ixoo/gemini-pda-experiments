@@ -199,4 +199,4 @@ this audit.
 The selected next action is to freeze the separate staged physical-source
 qualification contract described in [`DESIGN.md`](DESIGN.md). The
 authoritative execution order remains in
-[Roadmap Gate 7](../../docs/ROADMAP.md#7-bring-up-cpu8).
+[Roadmap Gate 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8).

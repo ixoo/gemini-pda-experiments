@@ -129,4 +129,4 @@ Reject this exact artifact without repetition. Preserve its runtime result as
 the boundary input for a new experiment that makes no protected call and
 isolates clock-backend driver registration from the first clock-backend probe
 operation. The repository-wide sequence remains owned by
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

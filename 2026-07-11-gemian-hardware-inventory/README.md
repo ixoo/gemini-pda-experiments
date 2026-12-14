@@ -111,7 +111,7 @@ directly are recorded in the [MT6797 EINT recovery experiment](../2026-07-12-mt6
 ## Observations and analysis
 
 The observation set is summarized in the durable
-[Gemian hardware baseline](../../docs/hardware/gemini-gemian-baseline.md). A
+[Gemian hardware baseline](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md). A
 fresh owner-authorized, read-only rerun on 2026-07-13 is summarized in the
 [live inventory result](results/live-inventory-rerun-20260713.txt); its raw
 captures remain private and Git-ignored. It confirms the vendor bindings,

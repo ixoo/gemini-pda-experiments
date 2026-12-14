@@ -35,7 +35,7 @@ remain absent.
 
 ## Provenance
 
-- Patch: [0163](../../patches/v7.1.3/0163-arm64-mint-frozen-A72-transaction-tokens.patch)
+- Patch: [0163](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0163-arm64-mint-frozen-A72-transaction-tokens.patch)
 - Prepared source commit: `70b98c307` (`arm64: mint frozen A72 transaction tokens`)
 - Parent: [P31 attempt ledger](../2026-08-05-a72-p31-attempt-consumption/README.md)
 - Profile: existing source-only closed-hooks profile; no new build profile.

@@ -10,7 +10,7 @@
 | Device variant | Named Gemini PDA development unit, mainline station on boot2 |
 | Date(s) | 2026-11-07 to 2026-11-24; split 2026-12-10 |
 | Investigator(s) | Julien Etienne |
-| Tracking issue | none; [roadmap](../../docs/ROADMAP.md) section 2, Power |
+| Tracking issue | none; [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) section 2, Power |
 
 ## Question or hypothesis
 
@@ -59,7 +59,7 @@ WFI.
   mode. Suspend needs nothing else; deep idle and SODI need many clocks gated.
   The programs can be read from the unit's `system.img` at runtime. See
   [the vendor sequence](#the-vendor-sequence-reverse-engineered-2026-11-08)
-  and [MT6797 SPM sleep](../../docs/hardware/mt6797-spm-sleep.md).
+  and [MT6797 SPM sleep](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-sleep.md).
 - **`mem` suspend through the vendor program works (S1, 2026-11-08)**: 42 mA
   against 73 mA for s2idle on D3. Since gemini-base 75 (2026-12-07) it is the
   station's daily suspend; overnight on image 143 it averaged about 60 mA
@@ -88,7 +88,7 @@ WFI.
   `drivers/clocksource/cpuxgpt_mt6797.c`. Read as evidence only; nothing is
   reused.
 - Earlier records: [power management](../2026-11-06-gemini-power-management/README.md)
-  (firmware disassembly, R1, R1b, P2f), [CPU clusters](../../docs/hardware/mt6797-cpu-clusters.md#53-idle-states),
+  (firmware disassembly, R1, R1b, P2f), [CPU clusters](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-cpu-clusters.md#53-idle-states),
   [A53 cpufreq](../2026-11-07-mt6797-a53-cpufreq/README.md),
   [all ten cores](../2026-11-01-mt6797-all-cores/README.md) (steps 1 and 2).
 
@@ -133,7 +133,7 @@ The vendor kernel never requests `0x0010000`. Every non-WFI vendor state is
 - `mt_idle_mt6797.c` sets the `mcidle` switch to 1 only with
   `CONFIG_CPU_ISOLATION`, and to 0 otherwise. Gemian's live idle statistics
   show only WFI used
-  ([resource map](../../docs/hardware/mt6797-live-resource-map.md)).
+  ([resource map](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-live-resource-map.md)).
 - `dpidle`, `soidle3` and `soidle` require exactly one CPU online
   (`mcidle_can_enter` and the dpidle/soidle conditions) plus multimedia clocks,
   domains and PLLs off. They are system idle states built on separate SPM
@@ -160,7 +160,7 @@ fits the switch being off. It also has no A72 path. It also writes the infra
 bus-protection registers `0x10001220`/`0x10001228`, which mainline SCPSYS
 writes too. No MT6797 per-core SPM program exists in the evidence. A public
 decoder covers only part of the PCM instruction set
-([hardware page](../../docs/hardware/mt6797-spm-sleep.md#3-the-spm-program-files)),
+([hardware page](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-sleep.md#3-the-spm-program-files)),
 so the project cannot write its own.
 
 ## What mainline would need, if a state ever exists
@@ -202,7 +202,7 @@ MCUCFG `SYNC_DCM_CONFIG` (`0x10220744`) or a PLL differs from what it left.
 Idle states and hotplug do not write MCUMIXED or sync DCM from Linux. The
 unknown is the firmware: it programs the B PLL in `CPU_ON` for the A72s, and
 its `CPUSYS0/1` cluster-enable path for the A53s has not been audited to that
-depth ([CPU clusters §5.1](../../docs/hardware/mt6797-cpu-clusters.md#51-a53-cores)).
+depth ([CPU clusters §5.1](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-cpu-clusters.md#51-a53-cores)).
 If bringing a powered-down A53 cluster back touched ARMPLL1, the divider or
 sync DCM, the driver would fault on its next change; it fails safe, but the
 cluster would run at an unmeasured rate until then. So far the A53 clusters
@@ -353,7 +353,7 @@ L cluster in WFI against off).
 | D 5 mA or more, L at least two thirds of D | The L cluster carries the saving, and hotplug reaches it | Propose C1: keep CPU4-7 offline while the system is idle with the display on, and bring them back on load, in `backlight-policy` or a kernel policy, with its own stage |
 | D 5 mA or more, spread over the cores | Per-core power-down would pay | C2 is an owner decision: an MT6797 SPM program (none in the evidence) or a secure-firmware port (power-management P5). Hotplug stays the lever until then |
 | c3 or c5 stops on the clock | The firmware touches the A53 cluster clock on power-up | Any A53 cluster hotplug, P2f included, must be coordinated with the clock driver first. Read the firmware's `CPU_ON` path for `CPUSYS1` before anything else |
-| An SPM program is running on mainline (`PCM_CON0` running, `PCM_FSM_STA` not idle, `WFI_EN` set) | A loader left SPM code running | Record it in the [CPU clusters](../../docs/hardware/mt6797-cpu-clusters.md) document; any SPM work must account for it |
+| An SPM program is running on mainline (`PCM_CON0` running, `PCM_FSM_STA` not idle, `WFI_EN` set) | A loader left SPM code running | Record it in the [CPU clusters](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-cpu-clusters.md) document; any SPM work must account for it |
 
 Limits of C0: one unit, one boot, the fuel gauge's unknown averaging window,
 and the logger's own load. A72 idle cost is outside it.
@@ -509,7 +509,7 @@ can choose a route. This pass read the unit's `tee1`, the nine SPM programs in
 the unit's Gemian `system.img`, and the vendor kernel's `spm_v2` and
 `cpuidle_v1` sources. Binary work ran privately in the RE VM; no device was
 touched. The durable facts, with what was observed kept apart from what was
-inferred, are in [MT6797 SPM sleep](../../docs/hardware/mt6797-spm-sleep.md).
+inferred, are in [MT6797 SPM sleep](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-sleep.md).
 This section answers the four questions and proposes Route A.
 
 ### Answers
@@ -523,7 +523,7 @@ Then it waits in `wfi` for the SPM. It writes no SPM register, and there is
 no SiP call for sleep. *Inferred:* no cluster-off or MCDI-like path exists
 without an SPM program, and the firmware supports suspending CPU0 only. The
 state Linux must leave the SPM in, per path, is in
-[§4.2 of the hardware page](../../docs/hardware/mt6797-spm-sleep.md#42-what-linux-must-leave-the-spm-in).
+[§4.2 of the hardware page](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-sleep.md#42-what-linux-must-leave-the-spm-in).
 *New:* the firmware enables A53 hardware retention on every `CPU_ON`. S0
 then observed every idle A53, CPU0 included, in retention
 ([S0 result](#s0-result-2026-11-08)).
@@ -547,7 +547,7 @@ tick through the sleep. Suspend checks none of these. *Assessed for
 mainline:* suspend's only condition, CPU0 alone, is met by the kernel's own
 `mem` path. The idle states are blocked today by the unused infra gates R2
 found, by MSDCPLL (eMMC) for SODI3, and by the missing APXGPT and SYS_CIRQ
-support ([§5.3](../../docs/hardware/mt6797-spm-sleep.md#53-which-conditions-a-mainline-station-can-meet)).
+support ([§5.3](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-sleep.md#53-which-conditions-a-mainline-station-can-meet)).
 
 **4. Expected savings.** The vendor code holds no current figures. It
 implies under 10 mA in suspend (its fuel gauge treats that as "suspended"),
@@ -559,11 +559,11 @@ remainder).
 
 **Programs at runtime.** Yes. They are files in Gemian's `system.img`
 (`/vendor/firmware/`, hashes on the hardware page), the same image
-[`firmware-get`](../../docs/hardware/firmware.md#getting-them-from-the-owners-own-device)
+[`firmware-get`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md#getting-them-from-the-owners-own-device)
 already reads read-only for the Wi-Fi files. A loader needs only
 `pcm_suspend.bin` for S1. Nothing needs shipping, but the chosen install
 replaces Gemian, so the files must be copied off `system.img` before that,
-as [`gemian-firmware`](../../docs/hardware/firmware.md#the-set-the-card-root-carries)
+as [`gemian-firmware`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md#the-set-the-card-root-carries)
 does for the radio files.
 
 ### Route A, smallest form
@@ -661,7 +661,7 @@ other eight program hashes also match the hardware page.
 CPU0 included, was in WFI and in retention. That corrects this record's
 2026-11-08 inference that CPU0 lacked retention. C0 attempt 1's `0xF6` read
 was taken on CPU3. Durable facts are in
-[MT6797 SPM sleep §2](../../docs/hardware/mt6797-spm-sleep.md#2-a53-retention-spark-is-already-on-for-every-a53).
+[MT6797 SPM sleep §2](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-sleep.md#2-a53-retention-spark-is-already-on-for-every-a53).
 
 **What S0 settles for S1.** Every data-dependent value in the S1 list is now
 fixed (below). One precondition was not met in this run (CONNSYS on), as
@@ -779,7 +779,7 @@ that records S1, loaded by hand. Wi-Fi and Bluetooth modules unloaded
 (CONNSYS off), A53 cpufreq loaded, A72 module as the custodian runs it.
 
 **Measurement.** The MT6351 coulomb counter (`FG_CAR`,
-[fuel gauge](../../docs/hardware/gemini-fuel-gauge.md)) read before and after
+[fuel gauge](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-fuel-gauge.md)) read before and after
 three back-to-back 30 s suspends on battery, against the same span idle with
 CPU0 alone. At about 90 µAh per count, 90 s at 96 mA is about 27 counts, so
 a large drop is visible and a small one is not.
@@ -803,7 +803,7 @@ outcome first", relayed by the device custodian). The S1 write list itself
 is not yet approved; the custodian puts it in its combined test plan.
 
 **The module.**
-[0667](../../patches/proposals/0667-soc-mediatek-add-an-MT6797-SPM-mem-suspend-experimen.patch)
+[0667](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0667-soc-mediatek-add-an-MT6797-SPM-mem-suspend-experimen.patch)
 adds `mt6797-spm-sleep` (`CONFIG_MT6797_SPM_SLEEP`, tristate, default N). It
 contains no vendor code and no program bytes, only the program's SHA-256. At
 load it:
@@ -826,7 +826,7 @@ returns `-EIO` after restoring.
 
 **What the program itself does (decode, 2026-11-08).** A separate session
 decoded `pcm_suspend.bin` in full, privately; the durable result is
-[MT6797 SPM programs](../../docs/hardware/mt6797-spm-programs.md). In short:
+[MT6797 SPM programs](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-programs.md). In short:
 
 - Flag bit 0 is tested at four places. Set, the program skips powering off
   `MP0_CPU0`, `MP0_CPUSYS` and `MCUSYS`, skips `CPU_EXT_BUCK_ISO` at entry
@@ -870,7 +870,7 @@ checked against a full 7.1.3 build's exports and the source tree's
 not invent, and MAINTAINERS). The Kconfig parses (`allnoconfig`). 0667 applies
 cleanly after 0656-0666. It is in `patches/series` and
 `patches/series-a53-station`, and
-[`gemini-a53-station-spm-sleep.fragment`](../../configs/gemini-a53-station-spm-sleep.fragment)
+[`gemini-a53-station-spm-sleep.fragment`](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station-spm-sleep.fragment)
 (`CONFIG_MT6797_SPM_SLEEP=m`) is added to profiles `mt6797-a53-station-a72`
 and `mt6797-a53-station-dvfs`. Nothing loads the module at boot. Not built
 on Buildbox. Never run.
@@ -1071,11 +1071,11 @@ Two things this does not settle:
 The owner approved the order above ("Its order: suspend, idle", relayed by
 the custodian). Item 1 has three parts:
 
-- [`0678`](../../patches/proposals/0678-watchdog-mtk_wdt-stop-a-watchdog-running-from-boot-a.patch),
+- [`0678`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0678-watchdog-mtk_wdt-stop-a-watchdog-running-from-boot-a.patch),
   built in: `mtk_wdt_suspend()` and `mtk_wdt_resume()` also stop and restart a
   watchdog that is only `watchdog_hw_running()`. The core keeps owning and
   kicking it after resume. No feeder is needed any more. Upstreamable.
-- [`0679`](../../patches/proposals/0679-soc-mediatek-mt6797-spm-sleep-add-the-static-PMIC-sl.patch),
+- [`0679`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0679-soc-mediatek-mt6797-spm-sleep-add-the-static-PMIC-sl.patch),
   module: the static PMIC sleep modes in `mt6797-spm-sleep`, behind a new
   `pmic_modes` parameter (default off, writable at runtime), so one boot can
   compare with and without them. The table follows the vendor's
@@ -1495,7 +1495,7 @@ screen inside a closed lid; that adds to the `soc-thermal` blocker above.
 The suspend session's test W3 needs a charger plug-in (MT6351 CHRDET,
 patches 0685 and 0686) to wake a `mem` suspend. No change to
 `mt6797-spm-sleep` is needed for that. The MT6351 interrupt reaches the SoC
-as EINT176 ([0007](../../patches/v7.1.3/0007-arm64-dts-mediatek-mt6797-add-PMIC-wrapper.patch),
+as EINT176 ([0007](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0007-arm64-dts-mediatek-mt6797-add-PMIC-wrapper.patch),
 IRQ 191 on the station), and S1's wake mask (S16, `0xffffffbe`) already
 unmasks the EINT event, bit 6. T3's lid opens woke through that same bit
 (`r12=0x40`). The EINT controller arms only lines marked for wake, so the
@@ -1555,7 +1555,7 @@ leaving `STANDBYWFI` (S9 sets "WFI AND") in its own way, and misses the
 wake event; that is inferred, not traced. The lid wakes in T3 did end the
 sleep on EINT, but their timing against the open was not measured.
 
-[`0688`](../../patches/proposals/0688-soc-mediatek-mt6797-spm-sleep-optionally-mask-the-GI.patch)
+[`0688`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0688-soc-mediatek-mt6797-spm-sleep-optionally-mask-the-GI.patch)
 adds a `gic_mask` parameter (default off): around the WFI loop it disables
 every SPI but the SPM's (SPI 180, INTID 212) at the GIC distributor and puts
 the saved enable bits back afterwards. A wake interrupt then stays pending at
@@ -1629,7 +1629,7 @@ every entry and exit; IRQs 191 and 209 each rose by one across G2.
   `backlight-policy` checks, and a `mem` request without the module is
   refused by the kernel, so it is harmless.
 
-[`0689`](../../patches/proposals/0689-soc-mediatek-mt6797-spm-sleep-mask-the-GIC-by-default.patch)
+[`0689`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0689-soc-mediatek-mt6797-spm-sleep-mask-the-GIC-by-default.patch)
 makes `gic_mask` default to on, as the vendor flow is; `gic_mask=0` still
 gives the old behaviour. One line in the module; it applies on
 `series-a53-station` through 0688 as `scripts/kernel` applies patches.
@@ -1683,7 +1683,7 @@ The owner asked for the programs themselves to be understood before deciding
 whether the project could write its own. This pass decoded all nine
 `pcm_*.bin` files statically in the RE VM; no device was touched. The
 instruction set and each program's behaviour, with observed and inferred
-kept apart, are in [MT6797 SPM programs](../../docs/hardware/mt6797-spm-programs.md).
+kept apart, are in [MT6797 SPM programs](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-programs.md).
 The decoder and the listings stay private.
 
 - **Instruction set:** every one of the 12,542 instructions decodes into

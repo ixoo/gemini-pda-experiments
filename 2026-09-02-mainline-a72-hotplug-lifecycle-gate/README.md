@@ -350,61 +350,61 @@ handling, and exact restore token are implemented and machine-checked.
   records the exact Buildbox generation, byte-identical fetched patch, strict
   review and replay, ten rejected mutations, and all-profile series audit for
   the evidence-selected intersection repair.
-- [`../../patches/v7.1.3/0483-arm64-add-CPU-down-lifecycle-handoffs.patch`](../../patches/v7.1.3/0483-arm64-add-CPU-down-lifecycle-handoffs.patch)
+- [`../../patches/v7.1.3/0483-arm64-add-CPU-down-lifecycle-handoffs.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0483-arm64-add-CPU-down-lifecycle-handoffs.patch)
   is the exact admitted no-op-by-default implementation.
-- [`../../patches/v7.1.3/0484-arm64-mediatek-add-hardware-free-CPU9-hotplug-owner.patch`](../../patches/v7.1.3/0484-arm64-mediatek-add-hardware-free-CPU9-hotplug-owner.patch)
+- [`../../patches/v7.1.3/0484-arm64-mediatek-add-hardware-free-CPU9-hotplug-owner.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0484-arm64-mediatek-add-hardware-free-CPU9-hotplug-owner.patch)
   is the exact admitted one-attempt CPU9-down and distinct-restore owner.
-- [`../../patches/v7.1.3/0485-arm64-mediatek-test-hardware-free-CPU9-hotplug-owner.patch`](../../patches/v7.1.3/0485-arm64-mediatek-test-hardware-free-CPU9-hotplug-owner.patch)
+- [`../../patches/v7.1.3/0485-arm64-mediatek-test-hardware-free-CPU9-hotplug-owner.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0485-arm64-mediatek-test-hardware-free-CPU9-hotplug-owner.patch)
   is its focused hardware-free KUnit coverage.
-- [`../../patches/v7.1.3/0486-arm64-mediatek-validate-finalized-CPU9-before-hotplug.patch`](../../patches/v7.1.3/0486-arm64-mediatek-validate-finalized-CPU9-before-hotplug.patch)
+- [`../../patches/v7.1.3/0486-arm64-mediatek-validate-finalized-CPU9-before-hotplug.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0486-arm64-mediatek-validate-finalized-CPU9-before-hotplug.patch)
   preserves the active parent rule and adds the exact finalized-pair rule.
-- [`../../patches/v7.1.3/0487-soc-mediatek-add-hardware-free-CPU9-hotplug-executor.patch`](../../patches/v7.1.3/0487-soc-mediatek-add-hardware-free-CPU9-hotplug-executor.patch)
+- [`../../patches/v7.1.3/0487-soc-mediatek-add-hardware-free-CPU9-hotplug-executor.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0487-soc-mediatek-add-hardware-free-CPU9-hotplug-executor.patch)
   is the disconnected split target/controller/retained-CPU8 state machine.
-- [`../../patches/v7.1.3/0488-soc-mediatek-test-hardware-free-CPU9-hotplug-executor.patch`](../../patches/v7.1.3/0488-soc-mediatek-test-hardware-free-CPU9-hotplug-executor.patch)
+- [`../../patches/v7.1.3/0488-soc-mediatek-test-hardware-free-CPU9-hotplug-executor.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0488-soc-mediatek-test-hardware-free-CPU9-hotplug-executor.patch)
   is its eight-case memory-only KUnit coverage.
-- [`../../patches/v7.1.3/0489-watchdog-mediatek-validate-recovery-owner-read-only.patch`](../../patches/v7.1.3/0489-watchdog-mediatek-validate-recovery-owner-read-only.patch)
+- [`../../patches/v7.1.3/0489-watchdog-mediatek-validate-recovery-owner-read-only.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0489-watchdog-mediatek-validate-recovery-owner-read-only.patch)
   is the disconnected, locked, read-only exact recovery-owner validator and
   its two focused KUnit cases.
-- [`../../patches/v7.1.3/0490-arm64-mediatek-prove-exact-A72-terminal-parent.patch`](../../patches/v7.1.3/0490-arm64-mediatek-prove-exact-A72-terminal-parent.patch)
+- [`../../patches/v7.1.3/0490-arm64-mediatek-prove-exact-A72-terminal-parent.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0490-arm64-mediatek-prove-exact-A72-terminal-parent.patch)
   publishes the locked read-only proof of exact retired CPU8/CPU9 membership,
   matching provider identity, and idle owner/controller state.
-- [`../../patches/v7.1.3/0491-soc-mediatek-prove-exact-A72-binder-parent.patch`](../../patches/v7.1.3/0491-soc-mediatek-prove-exact-A72-binder-parent.patch)
+- [`../../patches/v7.1.3/0491-soc-mediatek-prove-exact-A72-binder-parent.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0491-soc-mediatek-prove-exact-A72-binder-parent.patch)
   combines that membership proof with the exact CPU8 binder terminal, all ten
   online CPUs, and a recent read-only watchdog-owner validation.
-- [`../../patches/v7.1.3/0492-pstore-add-Gemini-A72-hotplug-record-4-ledger.patch`](../../patches/v7.1.3/0492-pstore-add-Gemini-A72-hotplug-record-4-ledger.patch)
+- [`../../patches/v7.1.3/0492-pstore-add-Gemini-A72-hotplug-record-4-ledger.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0492-pstore-add-Gemini-A72-hotplug-record-4-ledger.patch)
   adds the disconnected, two-copy CRC ledger and ten memory-only KUnit cases.
-- [`../../patches/v7.1.3/0493-soc-mediatek-add-disconnected-A72-hotplug-snapshot.patch`](../../patches/v7.1.3/0493-soc-mediatek-add-disconnected-A72-hotplug-snapshot.patch)
+- [`../../patches/v7.1.3/0493-soc-mediatek-add-disconnected-A72-hotplug-snapshot.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0493-soc-mediatek-add-disconnected-A72-hotplug-snapshot.patch)
   adds the disconnected four-source snapshot adapter and six injected-source
   KUnit cases.
-- [`../../patches/v7.1.3/0494-soc-mediatek-add-bounded-retained-CPU8-observer.patch`](../../patches/v7.1.3/0494-soc-mediatek-add-bounded-retained-CPU8-observer.patch)
+- [`../../patches/v7.1.3/0494-soc-mediatek-add-bounded-retained-CPU8-observer.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0494-soc-mediatek-add-bounded-retained-CPU8-observer.patch)
   adds the disconnected one-shot asynchronous CPU8 observer and seven focused
   KUnit cases.
-- [`../../patches/v7.1.3/0495-soc-mediatek-add-disconnected-CPU9-restore-executor.patch`](../../patches/v7.1.3/0495-soc-mediatek-add-disconnected-CPU9-restore-executor.patch)
+- [`../../patches/v7.1.3/0495-soc-mediatek-add-disconnected-CPU9-restore-executor.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0495-soc-mediatek-add-disconnected-CPU9-restore-executor.patch)
   adds the disconnected, parent-linked CPU9 restore state machine with one
   injected CPU-on call site and four retained-ledger stages.
-- [`../../patches/v7.1.3/0496-soc-mediatek-test-disconnected-CPU9-restore-executor.patch`](../../patches/v7.1.3/0496-soc-mediatek-test-disconnected-CPU9-restore-executor.patch)
+- [`../../patches/v7.1.3/0496-soc-mediatek-test-disconnected-CPU9-restore-executor.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0496-soc-mediatek-test-disconnected-CPU9-restore-executor.patch)
   adds its ten focused hardware-free KUnit cases.
-- [`../../patches/v7.1.3/0497-soc-mediatek-add-disconnected-A72-hotplug-binder-core.patch`](../../patches/v7.1.3/0497-soc-mediatek-add-disconnected-A72-hotplug-binder-core.patch)
+- [`../../patches/v7.1.3/0497-soc-mediatek-add-disconnected-A72-hotplug-binder-core.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0497-soc-mediatek-add-disconnected-A72-hotplug-binder-core.patch)
   adds the disconnected same-task transaction coordinator.
-- [`../../patches/v7.1.3/0498-soc-mediatek-test-disconnected-A72-hotplug-binder-core.patch`](../../patches/v7.1.3/0498-soc-mediatek-test-disconnected-A72-hotplug-binder-core.patch)
+- [`../../patches/v7.1.3/0498-soc-mediatek-test-disconnected-A72-hotplug-binder-core.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0498-soc-mediatek-test-disconnected-A72-hotplug-binder-core.patch)
   adds its nine focused hardware-free KUnit cases.
-- [`../../patches/v7.1.3/0499-pstore-allow-preidentity-A72-hotplug-terminals.patch`](../../patches/v7.1.3/0499-pstore-allow-preidentity-A72-hotplug-terminals.patch)
+- [`../../patches/v7.1.3/0499-pstore-allow-preidentity-A72-hotplug-terminals.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0499-pstore-allow-preidentity-A72-hotplug-terminals.patch)
   admits only the three truthful preidentity terminal shapes required by the
   production binder and adds their focused record-4 coverage.
-- [`../../patches/v7.1.3/0500-pstore-make-A72-hotplug-checkpoints-nonsleeping.patch`](../../patches/v7.1.3/0500-pstore-make-A72-hotplug-checkpoints-nonsleeping.patch)
+- [`../../patches/v7.1.3/0500-pstore-make-A72-hotplug-checkpoints-nonsleeping.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0500-pstore-make-A72-hotplug-checkpoints-nonsleeping.patch)
   keeps setup in process context and makes checkpoint publication safe in the
   target CPU's non-sleeping shutdown callback.
-- [`../../patches/v7.1.3/0501-soc-mediatek-bind-one-shot-CPU9-hotplug-transaction.patch`](../../patches/v7.1.3/0501-soc-mediatek-bind-one-shot-CPU9-hotplug-transaction.patch)
+- [`../../patches/v7.1.3/0501-soc-mediatek-bind-one-shot-CPU9-hotplug-transaction.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0501-soc-mediatek-bind-one-shot-CPU9-hotplug-transaction.patch)
   binds the exact admission task, private CPU9 device transition, target and
   controller callbacks, record-4 ledger, retained-CPU8 observation, and
   parent-linked restore while preserving the public disable veto.
-- [`../../patches/v7.1.3/0502-soc-mediatek-test-private-CPU9-hotplug-transition.patch`](../../patches/v7.1.3/0502-soc-mediatek-test-private-CPU9-hotplug-transition.patch)
+- [`../../patches/v7.1.3/0502-soc-mediatek-test-private-CPU9-hotplug-transition.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0502-soc-mediatek-test-private-CPU9-hotplug-transition.patch)
   adds nine focused memory-only cases for task/CPU/device attribution, public
   gate preservation, cleanup on failure, and down/restore route selection.
-- [`../../patches/v7.1.3/0503-arm64-bind-Gemini-physical-hotplug-configuration.patch`](../../patches/v7.1.3/0503-arm64-bind-Gemini-physical-hotplug-configuration.patch)
+- [`../../patches/v7.1.3/0503-arm64-bind-Gemini-physical-hotplug-configuration.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0503-arm64-bind-Gemini-physical-hotplug-configuration.patch)
   selects the exact physical-profile configuration-input identity without
   changing the predecessor production or fixture identity.
-- [`../../patches/v7.1.3/0504-soc-mediatek-record-CPU9-readback-mismatch-bitmap.patch`](../../patches/v7.1.3/0504-soc-mediatek-record-CPU9-readback-mismatch-bitmap.patch)
+- [`../../patches/v7.1.3/0504-soc-mediatek-record-CPU9-readback-mismatch-bitmap.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0504-soc-mediatek-record-CPU9-readback-mismatch-bitmap.patch)
   replaces the composite readback observation with a self-identifying 24-term
   retained bitmap while preserving the existing accept/reject decision.
 
@@ -976,7 +976,7 @@ The parent-proof, watchdog-validator, record-4, snapshot, bounded CPU8
 observer, CPU9 restore, binder-core, and production-composition proofs are
 complete and must remain fixed.
 Continue under the authoritative selected-next order and exit criteria in
-[the roadmap](../../docs/ROADMAP.md); this experiment record does not redefine
+[the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md); this experiment record does not redefine
 that sequence.
 The behavior-neutral record-4 mismatch bitmap, both focused KUnit regressions,
 the production Buildbox package, two independent DT compositions, two

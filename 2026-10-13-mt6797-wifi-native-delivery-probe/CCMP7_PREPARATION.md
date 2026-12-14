@@ -27,7 +27,7 @@ and private RAM root match C6 byte-for-byte.
 
 The [build record](results/ccmp7-build-validation.json) contains the complete
 patchset and test-runner identities. Ordinary fetch verified the validated
-package. The [compositor](build-ccmp-candidate-7.py) pins that real package;
+package. The [compositor](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-candidate-7.py) pins that real package;
 all six private candidate members were independently size/hash/mode checked.
 The [receipt](results/ccmp-stable-monitor-candidate-7.json) equals its
 [runtime copy](runtime-ccmp7/results/candidate.json) byte-for-byte.

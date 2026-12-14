@@ -49,18 +49,18 @@ it holds, the methodology is revised separately.
 
 - **Kernel:** Linux 7.1.3 with `patches/series-a53-station`, which is the
   soak series (`series-a53-wifi-soak`: AV's series plus 0336 and 0337) plus
-  [0338](../../patches/proposals/0338-wifi-mt6797-build-the-mac80211-layer-as-a-loadable-m.patch).
+  [0338](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0338-wifi-mt6797-build-the-mac80211-layer-as-a-loadable-m.patch).
   The profile is `mt6797-a53-station` and the release is
   `7.1.3-gemini-a53-station`.
 - **Configuration:** the soak profile's fragments plus
-  [`gemini-a53-station.fragment`](../../configs/gemini-a53-station.fragment).
+  [`gemini-a53-station.fragment`](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station.fragment).
 - **RAM root:** built by [`build-station-initramfs.py`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-10-30-mainline-dev-station/build-station-initramfs.py)
   from the retained soak RAM root. That root supplies busybox, dropbear, the
   SSH keys, the keymap, the Wi-Fi firmware and the Wi-Fi tools.
 - **Boot image:** composed by [`compose-station.py`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-10-30-mainline-dev-station/compose-station.py) with
   the soak candidates' container and LK checks.
 - **Release variant:** [`release/`](https://github.com/ixoo/gemini-pda-mainline/tree/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-10-30-mainline-dev-station/release) replaces that parent with a public one for
-  `mt6797-a53-release`; see [release readiness](../../docs/RELEASE_READINESS.md#release-ram-root).
+  `mt6797-a53-release`; see [release readiness](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/RELEASE_READINESS.md#release-ram-root).
 
 ## The change
 
@@ -231,10 +231,10 @@ a 1 MiB log buffer.
 
 ## Associated code
 
-- [0338](../../patches/proposals/0338-wifi-mt6797-build-the-mac80211-layer-as-a-loadable-m.patch),
-  [`series-a53-station`](../../patches/series-a53-station), and the
-  `mt6797-a53-station` profile in [`kernel/manifest.json`](../../kernel/manifest.json).
-- [`gemini-a53-station.fragment`](../../configs/gemini-a53-station.fragment).
+- [0338](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0338-wifi-mt6797-build-the-mac80211-layer-as-a-loadable-m.patch),
+  [`series-a53-station`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/series-a53-station), and the
+  `mt6797-a53-station` profile in [`kernel/manifest.json`](https://github.com/ixoo/gemini-pda-linux/blob/main/kernel/manifest.json).
+- [`gemini-a53-station.fragment`](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station.fragment).
 - [`initramfs/`](https://github.com/ixoo/gemini-pda-mainline/tree/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-10-30-mainline-dev-station/initramfs), [`build-station-initramfs.py`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-10-30-mainline-dev-station/build-station-initramfs.py),
   [`station-dt.sh`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-10-30-mainline-dev-station/station-dt.sh), [`backlight-policy.c`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-10-30-mainline-dev-station/backlight-policy.c) and
   [`compose-station.py`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-10-30-mainline-dev-station/compose-station.py).
@@ -456,7 +456,7 @@ revised DT `609fc172…`, pushed at `4c771b06`).
   - and the re-attached layer must continue the boot's command sequence.
 
 **Re-attach: proposal
-[0340](../../patches/proposals/0340-wifi-mt6797-re-attach-the-mac80211-layer-to-the-conf.patch).**
+[0340](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0340-wifi-mt6797-re-attach-the-mac80211-layer-to-the-conf.patch).**
 - **CONSYS** sets `wlan_configured` after the first successful attach and
   passes a `reattach` flag to registration.
 - **On re-attach, `mac`:**
@@ -527,7 +527,7 @@ on one firmware start.**
 - **0334 was right in its gate and wrong in its timing.** The cleanup's
   last command pages are reconciled only by the next scan's guard, so
   the recycle saw them as owed.
-- **[0352](../../patches/proposals/0352-wifi-mt6797-reconcile-TC4-credits-before-a-sequence-.patch)**
+- **[0352](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0352-wifi-mt6797-reconcile-TC4-credits-before-a-sequence-.patch)**
   reconciles first and waits a bounded time for TC4. The connection limit
   (about an hour of daily use) is gone.
 - **0335** (no packet budget for a connected lifetime) needs more than 2.3 h
@@ -731,7 +731,7 @@ VCN33-WIFI went off, and a later `insmod mac` was refused with
   - There is no Oops, BUG or WARNING. The logs are retained privately.
 
 **Unload: proposal
-[0339](../../patches/proposals/0339-wifi-mt6797-detach-the-mac80211-layer-on-module-unl.patch).**
+[0339](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0339-wifi-mt6797-detach-the-mac80211-layer-on-module-unl.patch).**
 - `mac` gets a module exit. `mt6797_mac_unregister()` reverses
   registration:
   - unregister the hardware (which stops it: joins closed, scan
@@ -1194,7 +1194,7 @@ a tester's own unit stay open.
 
 ## The v1 candidate (2026-11-05)
 
-The owner's definition of [v1](../../docs/RELEASE_READINESS.md) is everything working so far. So `10f2e142`
+The owner's definition of [v1](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/RELEASE_READINESS.md) is everything working so far. So `10f2e142`
 adds the camera fragment to `mt6797-a53-release`, carries the optional modules in the public RAM root,
 and adds `release/hw-start` to load a group by hand. Nothing new loads at boot.
 
@@ -1229,7 +1229,7 @@ loading, such as rendering or capture, whose tools aren't in the image; colour, 
 
 The owner's requirement: "Our v1 image must provide a way for people to extract the fw files from their device."
 `release/firmware-get` does that, and `radio-start` calls it after the country check; see
-[firmware](../../docs/hardware/firmware.md#getting-them-from-the-owners-own-device). The kernel is unchanged, still package
+[firmware](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md#getting-them-from-the-owners-own-device). The kernel is unchanged, still package
 `16e5acfd…`. The RAM root changes, so the candidate is now boot2
 `99267ef0fe1541f4f135399134fa0ee5bbda8e133a644831ad7808ceead79503`, which replaces the hash above.
 
@@ -1270,7 +1270,7 @@ wrote `aac84ef4` back the same way, verified, and the station came up as `f01ee7
 | Stage | Observed |
 | --- | --- |
 | baseline | `root=tmpfs-1g`, CPUs 0-7, `charge-guard=bound`, `data=mounted-ro`, `lid=gemini-lid`, `radio=off-no-country`, `audio=ready`, `display=loader-framebuffer`. `/mnt/data` `ro,norecovery`. No `/dev/mem`, `/dev/i2c-0` or debugfs clocks. The four lines the error pattern matched are all `ramoops` lines. Owner: console, screen and Caps Lock work |
-| firmware | `firmware-get` printed `ready`; all three hashes match the [table](../../docs/hardware/firmware.md). No loop device or mount left, only the `nvdata` partition read-only, `/mnt/data` still `ro,norecovery`. The kernel mounted the loop device read-only without journal, then unmounted it |
+| firmware | `firmware-get` printed `ready`; all three hashes match the [table](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md). No loop device or mount left, only the `nvdata` partition read-only, `/mnt/data` still `ro,norecovery`. The kernel mounted the loop device read-only without journal, then unmounted it |
 | radio-gate | `bluetooth` and `gnss` printed `needs-radio-start`, with neither module present |
 | touch | NT36772 at 1080x2160, firmware 0x05; one drag gave 108 events |
 | sensors | MT6351 (6), battery thermal (1), BMI160 (15) and STK3310 (11) channels. `stk3310` logs `new unknown chip id: 0x11`, not compared with the station's log |
@@ -1379,7 +1379,7 @@ before schedutil, for gemini-base's performance profile. Design, test plan and r
 [`release/firmware-get`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-10-30-mainline-dev-station/release/firmware-get) now also copies `mt6631_fm_v1_patch.bin`,
 `mt6631_fm_v1_coeff.bin` and the GNSS DSP image `gnss_dsp_6797.bin`, cut out of `libmnl.so`, into
 `/lib/firmware/mediatek/mt6797/`, with the hashes in the
-[firmware table](../../docs/hardware/firmware.md#the-set-the-card-root-carries). The three Wi-Fi
+[firmware table](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md#the-set-the-card-root-carries). The three Wi-Fi
 files stay the only required ones, so `radio-start` behaves as before.
 
 **Tested in the dev VM,** with a static busybox in a chroot and a stand-in `system.img` made from the
@@ -1400,10 +1400,10 @@ new boot2 hash. None has been composed or booted.
 
 **Later the same day, the GNSS file changed:** `gnss_dsp_6797.bin` is now the 106-byte boot header
 followed by the image, 61,546 bytes, which `gnss-mt6797` loads to boot the DSP
-([0636](../../patches/proposals/0636-gnss-mt6797-boot-the-DSP-from-its-firmware-file.patch)).
+([0636](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0636-gnss-mt6797-boot-the-DSP-from-its-firmware-file.patch)).
 `firmware-get` rebuilds the header from `libmnl.so` with busybox `od` and `awk`, as
 [`gemian-firmware`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-11-06-gemini-arch-root/gemian-firmware) does, described with the
-[firmware table](../../docs/hardware/firmware.md#the-set-the-card-root-carries). Retested the same
+[firmware table](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md#the-set-the-card-root-carries). Retested the same
 way: all six with the new hash, `ready` again, `ready-mismatch-gnss_dsp_6797.bin` for the old
 image-only file in place, and `ready-missing-gnss_dsp_6797.bin` with `WIFI_RAM_CODE_6797` copied
 when `libmnl.so` is absent. No loop device or mount was left.

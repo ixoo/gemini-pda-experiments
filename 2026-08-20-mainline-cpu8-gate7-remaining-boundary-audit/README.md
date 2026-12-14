@@ -86,7 +86,7 @@ firmware, PSCI, CPUHP mutation, or hardware register.
   ordinary Linux reboot satisfies either condition; both owners remain
   unresolved.
 - The durable
-  [TOPRGU resource record](../../docs/hardware/mt6797-live-resource-map.md)
+  [TOPRGU resource record](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-live-resource-map.md)
   says the returned watchdog-class reason cannot distinguish a TOPRGU software
   reset from expiry. It therefore cannot supply A34 reset provenance by itself.
 - The P24/P30 caller is therefore downstream of a completed A34 production
@@ -125,4 +125,4 @@ tuple. It has no production caller and cannot perform the future
 P24/P30 CPU request, CPU8 boot, or boot-veto change at this boundary.
 
 The authoritative next-step order is maintained only in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

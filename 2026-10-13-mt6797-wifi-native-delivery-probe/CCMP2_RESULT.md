@@ -108,7 +108,7 @@ monitor/cleanup/seal/recovery contracts remain unchanged. No AUTH retry, GTK RX,
 rekey, reuse, observer/sample, radio command, budget or software fallback added.
 Management acceptance does not prove firmware integrity or hardware key deletion.
 
-[Focused test](tests/ccmp-management-path-test.py) extracts and compiles actual
+[Focused test](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp-management-path-test.py) extracts and compiles actual
 parent/child dispatch and `mgd_prepare_tx` fragments with the unchanged parser.
 ASan/UBSan PASS: parent valid-AUTH starvation and next-preparation-EOPNOTSUPP;
 child AUTH/ASSOC/deauth/disassoc paths, status handling, duplicate-response

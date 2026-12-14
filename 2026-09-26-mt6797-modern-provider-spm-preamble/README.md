@@ -8,7 +8,7 @@ not establish retained-firmware writer exclusion or a safe clear operation.
 The legacy SCPSYS [proposal](../2026-09-26-mt6797-conn-spm-register-control/README.md)
 already models the same preamble in its isolated profile.
 
-The [modern provider patch](../../patches/proposals/0014-pmdomain-mediatek-select-mt6797-conn-spm-preamble.patch)
+The [modern provider patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0014-pmdomain-mediatek-select-mt6797-conn-spm-preamble.patch)
 uses the provider's existing SPM regmap. Only the MT6797 CONN data selects the
 value. ON writes it after basic clock acquisition and before a power request;
 OFF writes it before bus protection. Both writes check the regmap result. A

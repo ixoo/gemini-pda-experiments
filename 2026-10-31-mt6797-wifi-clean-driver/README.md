@@ -14,7 +14,7 @@
 
 ## Question or hypothesis
 
-Phase 1 of the [daily-use plan](../../docs/WIFI_DAILY_USE_PLAN.md#1-one-clean-driver-no-new-behaviour)
+Phase 1 of the [daily-use plan](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/WIFI_DAILY_USE_PLAN.md#1-one-clean-driver-no-new-behaviour)
 turns the station's Wi-Fi patches into one driver a reviewer can read,
 without changing behaviour. The station series carries about 290 patches
 that touch CONSYS, WMT and WLAN. In the source they build, 48 Kconfig
@@ -47,7 +47,7 @@ returns to the previous station image through boot2.
 
 ## Associated code
 
-[0389](../../patches/proposals/0389-wifi-mt6797-fold-the-station-configuration-and-remov.patch),
+[0389](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0389-wifi-mt6797-fold-the-station-configuration-and-remov.patch),
 the last patch of the station series. It is a checkpoint that the clean
 series replaces later.
 
@@ -153,11 +153,11 @@ touch the Wi-Fi stack, 0389 included, and ends with five patches:
 
 | Patch | Content |
 | --- | --- |
-| [0390](../../patches/proposals/0390-dt-bindings-power-mediatek-mt6797-scpsys-describe-th.patch) | The SCPSYS binding's CONN power-controller child, unchanged from the station |
-| [0391](../../patches/proposals/0391-dt-bindings-soc-mediatek-add-the-MT6797-CONSYS-owner.patch) | The CONSYS binding without the `one-shot-*` and `deferred-*` properties |
-| [0392](../../patches/proposals/0392-wifi-mediatek-add-the-MT6797-WLAN-driver.patch) | The WLAN driver: `mt6797-wlan-core` and `mac` |
-| [0393](../../patches/proposals/0393-soc-mediatek-add-the-MT6797-CONSYS-owner.patch) | The CONSYS owner, with the start chain fixed |
-| [0394](../../patches/proposals/0394-arm64-dts-mediatek-gemini-pda-describe-the-connectiv.patch) | The board's CONN domain, regulators and CONSYS node |
+| [0390](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0390-dt-bindings-power-mediatek-mt6797-scpsys-describe-th.patch) | The SCPSYS binding's CONN power-controller child, unchanged from the station |
+| [0391](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0391-dt-bindings-soc-mediatek-add-the-MT6797-CONSYS-owner.patch) | The CONSYS binding without the `one-shot-*` and `deferred-*` properties |
+| [0392](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0392-wifi-mediatek-add-the-MT6797-WLAN-driver.patch) | The WLAN driver: `mt6797-wlan-core` and `mac` |
+| [0393](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0393-soc-mediatek-add-the-MT6797-CONSYS-owner.patch) | The CONSYS owner, with the start chain fixed |
+| [0394](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0394-arm64-dts-mediatek-gemini-pda-describe-the-connectiv.patch) | The board's CONN domain, regulators and CONSYS node |
 
 What changed after 0389:
 - **Kconfig.** Three options remain: `MTK_MT6797_CONSYS`,

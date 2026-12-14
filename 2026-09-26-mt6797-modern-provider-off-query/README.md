@@ -3,7 +3,7 @@
 The shared CONSYS manager cannot release external VCN rails merely because a
 child's runtime suspend or unbind returned successfully. Generic PM domains
 can skip a power-off callback, and the existing retained-fault query reports
-no error before a callback has run. The [query patch](../../patches/proposals/0016-pmdomain-mediatek-report-confirmed-opted-domain-off.patch)
+no error before a callback has run. The [query patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0016-pmdomain-mediatek-report-confirmed-opted-domain-off.patch)
 provides a narrower necessary check for the opted direct-control domain.
 
 `mtk_pm_domain_confirmed_off()` returns zero only if the retained fault latch

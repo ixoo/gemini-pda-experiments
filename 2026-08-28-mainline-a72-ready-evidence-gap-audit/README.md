@@ -161,6 +161,6 @@ does not change `docs/HARDWARE_SUPPORT.md`.
 ## Follow-up
 
 Continue only through the ordered READY-closure action in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md). The first child should collect
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). The first child should collect
 target-local register evidence on the exact repeatable Gemian-derived
 scheduler-context parent without changing its proven power or recovery path.

@@ -243,4 +243,4 @@ boot candidate.
 Audit the production replay-applicability owner and physical direct-state
 binding as distinct inputs before adding any production publisher caller. The
 authoritative sequence remains in [Roadmap Gate
-7](../../docs/ROADMAP.md#7-bring-up-cpu8).
+7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8).

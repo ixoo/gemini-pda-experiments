@@ -174,9 +174,9 @@ reset capability.
 
 That prerequisite is now implemented as the first local Linux 7.1.3 series:
 
-1. [`dt-bindings: reset: mediatek: add MT6797 infracfg resets`](../../patches/v7.1.3/0001-dt-bindings-reset-mediatek-add-MT6797-infracfg-reset.patch)
-2. [`clk: mediatek: mt6797: add infracfg reset controller`](../../patches/v7.1.3/0002-clk-mediatek-mt6797-add-infracfg-reset-controller.patch)
-3. [`arm64: dts: mediatek: mt6797: expose infracfg resets`](../../patches/v7.1.3/0003-arm64-dts-mediatek-mt6797-expose-infracfg-resets.patch)
+1. [`dt-bindings: reset: mediatek: add MT6797 infracfg resets`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0001-dt-bindings-reset-mediatek-add-MT6797-infracfg-reset.patch)
+2. [`clk: mediatek: mt6797: add infracfg reset controller`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0002-clk-mediatek-mt6797-add-infracfg-reset-controller.patch)
+3. [`arm64: dts: mediatek: mt6797: expose infracfg resets`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0003-arm64-dts-mediatek-mt6797-expose-infracfg-resets.patch)
 
 The series passed strict `checkpatch.pl` except for its generic new-file
 MAINTAINERS reminder; `get_maintainer.pl` confirms the new reset header is
@@ -193,7 +193,7 @@ built `Image` and all arm64 DTBs, and produced the checksum-clean package
 
 The recovered wrapper contract is implemented by patch 7:
 
-1. [`arm64: dts: mediatek: mt6797: add PMIC wrapper`](../../patches/v7.1.3/0007-arm64-dts-mediatek-mt6797-add-PMIC-wrapper.patch)
+1. [`arm64: dts: mediatek: mt6797: add PMIC wrapper`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0007-arm64-dts-mediatek-mt6797-add-PMIC-wrapper.patch)
 
 It passes strict `checkpatch.pl`, the pwrap binding's `dt_binding_check`, and
 schema validation for both upstream MT6797 DTBs. The node and its MT6351 child
@@ -249,9 +249,9 @@ through either virtual descriptor would be unsafe.
 That prerequisite is implemented as patches 4–6 of the local Linux 7.1.3
 series:
 
-1. [`dt-bindings: pinctrl: mediatek: update MT6797 schema`](../../patches/v7.1.3/0004-dt-bindings-pinctrl-mediatek-update-MT6797-schema.patch)
-2. [`pinctrl: mediatek: add MT6797 EINT support`](../../patches/v7.1.3/0005-pinctrl-mediatek-add-MT6797-EINT-support.patch)
-3. [`arm64: dts: mediatek: mt6797: add EINT controller`](../../patches/v7.1.3/0006-arm64-dts-mediatek-mt6797-add-EINT-controller.patch)
+1. [`dt-bindings: pinctrl: mediatek: update MT6797 schema`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0004-dt-bindings-pinctrl-mediatek-update-MT6797-schema.patch)
+2. [`pinctrl: mediatek: add MT6797 EINT support`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0005-pinctrl-mediatek-add-MT6797-EINT-support.patch)
+3. [`arm64: dts: mediatek: mt6797: add EINT controller`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0006-arm64-dts-mediatek-mt6797-add-EINT-controller.patch)
 
 The decoder's `--kernel-header` check proves that the authored pin table
 matches all 172 captured mappings and represents built-in EINT186. The binding
@@ -332,9 +332,9 @@ driver was probed on the device.
 Local patches 8–10 now implement the binding, regulator function container,
 and MFD/IRQ core:
 
-1. [`dt-bindings: mfd: mediatek: add MT6351 PMIC`](../../patches/v7.1.3/0008-dt-bindings-mfd-mediatek-add-MT6351-PMIC.patch)
-2. [`arm64: dts: mediatek: mt6797: describe MT6351 regulators`](../../patches/v7.1.3/0009-arm64-dts-mediatek-mt6797-describe-MT6351-regulators.patch)
-3. [`mfd: mt6397: add MT6351 core and interrupt support`](../../patches/v7.1.3/0010-mfd-mt6397-add-MT6351-core-and-interrupt-support.patch)
+1. [`dt-bindings: mfd: mediatek: add MT6351 PMIC`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0008-dt-bindings-mfd-mediatek-add-MT6351-PMIC.patch)
+2. [`arm64: dts: mediatek: mt6797: describe MT6351 regulators`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0009-arm64-dts-mediatek-mt6797-describe-MT6351-regulators.patch)
+3. [`mfd: mt6397: add MT6351 core and interrupt support`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0010-mfd-mt6397-add-MT6351-core-and-interrupt-support.patch)
 
 The IRQ helper is generalized by bank count, giving MT6351 a 64-source domain
 without forcing its flat registers into the MT6358 grouped model. The MFD uses
@@ -363,9 +363,9 @@ build and representation evidence, not device-runtime validation.
 
 Patches 11–13 extend that foundation without inventing board wiring:
 
-1. [`Input: mtk-pmic-keys: add MT6351 support`](../../patches/v7.1.3/0011-Input-mtk-pmic-keys-add-MT6351-support.patch)
-2. [`rtc: mt6397: add MT6351 support`](../../patches/v7.1.3/0012-rtc-mt6397-add-MT6351-support.patch)
-3. [`arm64: dts: mediatek: mt6797: add MT6351 RTC`](../../patches/v7.1.3/0013-arm64-dts-mediatek-mt6797-add-MT6351-RTC.patch)
+1. [`Input: mtk-pmic-keys: add MT6351 support`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0011-Input-mtk-pmic-keys-add-MT6351-support.patch)
+2. [`rtc: mt6397: add MT6351 support`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0012-rtc-mt6397-add-MT6351-support.patch)
+3. [`arm64: dts: mediatek: mt6797: add MT6351 RTC`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0013-arm64-dts-mediatek-mt6797-add-MT6351-RTC.patch)
 
 The key data uses the exact `TOPSTATUS`, `INT_MISC_CON`, and `TOP_RST_MISC`
 bits above, enables distinct release IRQ handling, and retains the driver's
@@ -516,8 +516,8 @@ The normalized, source-only result is
 
 This work is implemented as patches 14–15:
 
-1. [`dt-bindings: regulator: add MediaTek MT6351`](../../patches/v7.1.3/0014-dt-bindings-regulator-add-MediaTek-MT6351.patch)
-2. [`regulator: mt6351: add regulator driver`](../../patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
+1. [`dt-bindings: regulator: add MediaTek MT6351`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0014-dt-bindings-regulator-add-MediaTek-MT6351.patch)
+2. [`regulator: mt6351: add regulator driver`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
 
 The binding passes its focused `dt_binding_check`. The driver compiles with
 `W=1`, and the evidence extractor validates all 39 descriptors in the clean

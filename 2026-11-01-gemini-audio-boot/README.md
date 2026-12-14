@@ -27,7 +27,7 @@ heard. Two more things this boot measures:
 
 ## Design
 
-No kernel change: modules stay modules, as [`0395`](../../patches/proposals/0395-ASoC-aw8738-add-the-AW8736-compatible.patch)
+No kernel change: modules stay modules, as [`0395`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0395-ASoC-aw8738-add-the-AW8736-compatible.patch)
 onward already build. The RAM root gains:
 
 - [`audio-start`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-10-30-mainline-dev-station/initramfs/audio-start): loads the
@@ -201,4 +201,4 @@ that the audio driver is not involved.
 
 ## Follow-up
 
-- [Gemini audio](../../docs/hardware/gemini-audio.md)
+- [Gemini audio](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-audio.md)

@@ -10,7 +10,7 @@
 | Device variant | Planet Computers Gemini PDA, MT6797X, named development unit |
 | Date(s) | 2026-11-01 |
 | Investigator(s) | Gemini mainline project |
-| Tracking issue | None; the [roadmap](../../docs/ROADMAP.md) has A72 default integration parked, and the owner has now asked for it |
+| Tracking issue | None; the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) has A72 default integration parked, and the owner has now asked for it |
 
 ## Question or hypothesis
 
@@ -38,7 +38,7 @@ can show it.
 
 This record changes nothing on the device. The bring-up it proposes writes the
 DA9214 BUCKB enable bit, SPM, the TOPRGU PWRAP reset and MCUCFG DCM, and makes
-the secure SRAM-LDO call. Under [safety](../../docs/SAFETY.md) those need an
+the secure SRAM-LDO call. Under [safety](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md) those need an
 admitted protocol and the owner's approval, so the protocol is drafted here and
 **is not yet admitted**. The read-only request below needs no new approval.
 
@@ -67,9 +67,9 @@ protection stays as it is on the station.
   against the first, so the thermal behaviour is not settled. No long load has
   ever run.
 - The sequence those runs used, from patches
-  [0390](../../patches/v7.1.3/0390-soc-mediatek-add-serialized-A72-platform-effects.patch),
-  [0294](../../patches/v7.1.3/0294-regulator-add-positive-DA921x-Buck-B-provider-transaction.patch)
-  and [0392](../../patches/v7.1.3/0392-soc-mediatek-add-one-shot-A72-SRAM-LDO-owner.patch):
+  [0390](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0390-soc-mediatek-add-serialized-A72-platform-effects.patch),
+  [0294](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0294-regulator-add-positive-DA921x-Buck-B-provider-transaction.patch)
+  and [0392](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0392-soc-mediatek-add-one-shot-A72-SRAM-LDO-owner.patch):
 
   | Step | Operation | Proven state |
   | --- | --- | --- |
@@ -149,10 +149,10 @@ this design on 2026-11-01:
 
 | Patch | What | Where |
 | --- | --- | --- |
-| [0424](../../patches/proposals/0424-arm64-set-the-capabilities-of-the-late-MT6797-A72s.patch) | Set the five capability bits before finalization, on this board only | Built in: capabilities cannot change after boot |
-| [0425](../../patches/proposals/0425-arm64-mediatek-let-the-MT6797-A72-gate-open.patch) | A gate-open call, so `cpu_boot` reaches PSCI only after the sequence ran | Built in: `cpu_ops` is in the Image |
-| [0426](../../patches/proposals/0426-soc-mediatek-pmic-wrap-let-a-caller-hold-PMIC-access.patch) | A mutex in the PMIC wrapper's regmap accessors, held across steps 1 to 6 (regmap already sleeps here, so waiters just sleep) | Built in: the wrapper driver is built in |
-| [0427](../../patches/proposals/0427-soc-mediatek-bring-up-the-MT6797-A72-pair-from-a-mod.patch) | `mt6797-a72`: runs steps 1 to 10, then `add_cpu(8)` and `add_cpu(9)` | A module, so it can be retried across loads without a boot |
+| [0424](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0424-arm64-set-the-capabilities-of-the-late-MT6797-A72s.patch) | Set the five capability bits before finalization, on this board only | Built in: capabilities cannot change after boot |
+| [0425](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0425-arm64-mediatek-let-the-MT6797-A72-gate-open.patch) | A gate-open call, so `cpu_boot` reaches PSCI only after the sequence ran | Built in: `cpu_ops` is in the Image |
+| [0426](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0426-soc-mediatek-pmic-wrap-let-a-caller-hold-PMIC-access.patch) | A mutex in the PMIC wrapper's regmap accessors, held across steps 1 to 6 (regmap already sleeps here, so waiters just sleep) | Built in: the wrapper driver is built in |
+| [0427](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0427-soc-mediatek-bring-up-the-MT6797-A72-pair-from-a-mod.patch) | `mt6797-a72`: runs steps 1 to 10, then `add_cpu(8)` and `add_cpu(9)` | A module, so it can be retried across loads without a boot |
 
 Loading the module is the only trigger. Later the station's init loads it, and
 that is "all cores online in normal use".
@@ -175,7 +175,7 @@ Choices that keep it small:
   nothing if it differs. Nothing is retried.
 
 All of this is opt-in, through the `mt6797-a53-station-a72` profile and
-`mt6797-gemini-pda-station-a72.dtb` ([0428](../../patches/proposals/0428-soc-mediatek-keep-the-MT6797-A72-boot-changes-opt-in.patch)).
+`mt6797-gemini-pda-station-a72.dtb` ([0428](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0428-soc-mediatek-keep-the-MT6797-A72-boot-changes-opt-in.patch)).
 The plain station carries the patches with their options off, keeps its device tree,
 and gains only three unused exported functions, an unused flag and an unused mutex. Its accessors
 take no new lock. What the opt-in profile does at every boot is the next section.
@@ -213,7 +213,7 @@ Behaviour worth noting:
 - **Correction:** this record first said boot does not wait on the handoff. That was
   wrong, and boot `7dd24578` showed it: `kernel_init()` calls `async_synchronize_full()`
   before `/init`, so the async probe's wait held `/init` for its whole late check.
-  [0446](../../patches/proposals/0446-soc-mediatek-stop-the-DVFSP-handoff-holding-up-init.patch)
+  [0446](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0446-soc-mediatek-stop-the-DVFSP-handoff-holding-up-init.patch)
   runs that check after 100 ms instead of 45 s, and the module repeats it just before
   its write, refusing on a mismatch.
 - I2C6 binds after that check, and only if the CSPM signature matches exactly. On a
@@ -239,7 +239,7 @@ plain station no longer carries these effects, so nothing needs backing out.
 
 ## Associated code
 
-Patches 0424-0428, and [the opt-in fragment](../../configs/gemini-a53-station-a72.fragment). The module has
+Patches 0424-0428, and [the opt-in fragment](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station-a72.fragment). The module has
 no DT binding document yet; that belongs with upstream work.
 
 Choices made while writing them:
@@ -253,7 +253,7 @@ Choices made while writing them:
   a 1000 us constant, and which one ran was not resolved. Longer is the cautious side.
 - **Topology:** the station tree deletes `cpu-map`, so the cores came up flat, as in the
   proven [RAM run](../2026-09-02-mainline-dual-a72-ram-coherency/README.md). Restoring 4+4+2
-  changes A53 scheduling too, so [0455](../../patches/proposals/0455-arm64-dts-mediatek-describe-the-clusters-on-the-Gemin.patch) restores it in the
+  changes A53 scheduling too, so [0455](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0455-arm64-dts-mediatek-describe-the-clusters-on-the-Gemin.patch) restores it in the
   A72 tree only. The plain station stays flat. See "Cluster map" below.
 - **Load failure:** a failed probe fails the load and leaves no driver. A retry is safe
   only before the isolation clear, and the off-state check refuses any retry after it.
@@ -552,7 +552,7 @@ What it gives: with `CONFIG_SCHED_CLUSTER=y`, the scheduler should balance withi
 first, read from source and not yet seen on this profile. What it does not give: all CPUs
 still have the same capacity, so Linux does not know that one cluster is slower than another.
 Declaring capacity needs a measured basis, because the
-[Gemian values](../../docs/hardware/gemini-gemian-baseline.md) are not to be used.
+[Gemian values](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md) are not to be used.
 
 Hypothesis: on the A72 profile, `cluster_cpus_list` reads `0-3`, `4-7`, `8-9`, with the A72s
 joining their cluster at load, and the station keeps working. Unique observations: the
@@ -639,7 +639,7 @@ The A72 CPU operations report that CPU8 and CPU9 cannot be disabled, so the kern
 them no `online` control. That was deliberate: the board sequence has no proven inverse.
 Going down and back through PSCI alone needs none, because nothing in the board sequence
 is undone: BUCKB stays on, its isolation stays cleared and the SRAM LDO stays set.
-[0644](../../patches/proposals/0644-arm64-mediatek-let-the-MT6797-A72s-go-down-and-come-.patch)
+[0644](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0644-arm64-mediatek-let-the-MT6797-A72s-go-down-and-come-.patch)
 lets them go down and come back when the A72 module is configured, by handing
 `cpu_disable`, `cpu_die` and `cpu_kill` to the standard PSCI operations. The plain station
 keeps its behaviour. Compiled in the dev VM with `W=1`, no warning.
@@ -696,7 +696,7 @@ cleanly` or a `CPU_ON` failure; `online` other than expected; a hash mismatch; a
 
 ### Step 2, attempt 2: the cluster prepared again (owner-approved, run; see Observations)
 
-[0645](../../patches/proposals/0645-soc-mediatek-prepare-the-MT6797-A72-cluster-again-af.patch) answers the attempt 1 hang. The module keeps its
+[0645](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0645-soc-mediatek-prepare-the-MT6797-A72-cluster-again-af.patch) answers the attempt 1 hang. The module keeps its
 references after load and registers two CPU hotplug callbacks:
 
 - **Before CPU8 comes back to a cluster that is down** (neither A72 online), it runs the
@@ -787,7 +787,7 @@ owner forces power off.
 
 Within today's 1.00 V (BUCKB selector `0x46`), the vendor's B points with a base voltage
 of 1.00 V or less are 338, 676, 845, 1001, 1131, 1378 and 1495 MHz
-([base table](../../docs/hardware/mt6797-cpu-clusters.md#43-vendor-base-table-for-the-selected-speed-bin)).
+([base table](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-cpu-clusters.md#43-vendor-base-table-for-the-selected-speed-bin)).
 The A72s run at the firmware's 750 MHz, so 1495 MHz would double them with no voltage
 change.
 
@@ -853,8 +853,8 @@ reports only the missing `Signed-off-by`:
 
 - `0700`, which also took `0x11015448`, is withdrawn: see "0700 regression"
   below.
-- [0701](../../patches/proposals/0701-dt-bindings-clock-mediatek-add-the-MT6797-A72-cluste.patch)
-  and [0702](../../patches/proposals/0702-clk-mediatek-mt6797-mcusys-add-the-A72-cluster-PLL.patch):
+- [0701](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0701-dt-bindings-clock-mediatek-add-the-MT6797-A72-cluste.patch)
+  and [0702](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0702-clk-mediatek-mt6797-mcusys-add-the-A72-cluster-PLL.patch):
   the A72 PLL as clock 3 of `clk-mt6797-mcusys`. A change holds
   semaphore 3, moves the A72 mux to 0, calls the firmware's PLL service, waits
   20 us, reads the post-divider and PCW back through the secure read, and moves
@@ -865,15 +865,15 @@ reports only the missing `Signed-off-by`:
   - The range is 338 to 2522 MHz.
   - Mux 0 is presumed to be the 26 MHz crystal, as in the vendor's naming. The
     firmware uses it for the same purpose.
-- [0703](../../patches/proposals/0703-soc-mediatek-mt6797-a72-provide-the-cluster-SRAM-LDO.patch):
+- [0703](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0703-soc-mediatek-mt6797-a72-provide-the-cluster-SRAM-LDO.patch):
   the A72 module provides VSRAM_B as a regulator, `vsram_b`, through the
   firmware's SRAM LDO service: 900 mV + 25 mV a step from selector 3, read back
   after each set. With both A72s down it only stores the voltage, and the next
   bring-up applies it instead of a fixed 1.1 V.
-- [0704](../../patches/proposals/0704-soc-mediatek-mt6797-coupler-keep-VSRAM-B-above-the-A.patch):
+- [0704](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0704-soc-mediatek-mt6797-coupler-keep-VSRAM-B-above-the-A.patch):
   the cpufreq session's coupler holds two pairs, adding `vproc-big` with
   `vsram_b`.
-- [0705](../../patches/proposals/0705-arm64-dts-mediatek-gemini-station-A72-scale-the-A72.patch),
+- [0705](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0705-arm64-dts-mediatek-gemini-station-A72-scale-the-A72.patch),
   the A72 station tree:
   - CPU8-9 get the A72 clock, a table of the ≤1.00 V points (338, 676, 845,
     1001, 1131, 1378 and 1495 MHz) and `#cooling-cells`, with a map on the
@@ -881,7 +881,7 @@ reports only the missing `Signed-off-by`:
   - The `vsram_b` node, at 1.0-1.2 V.
   - `capacity-dmips-mhz` 645 for the A53s and 1024 for the A72s, from step 1's
     hash rates per MHz.
-- [0706](../../patches/proposals/0706-arm64-dts-mediatek-gemini-station-DVFS-scale-the-A72.patch),
+- [0706](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0706-arm64-dts-mediatek-gemini-station-DVFS-scale-the-A72.patch),
   the DVFS station tree:
   - CPU8-9 get `cpu-supply = <&vproc2>`.
   - The whole base B table from 338 to 2522 MHz, at 870-1200 mV by the A53
@@ -957,7 +957,7 @@ rate"). Unloading the modules afterwards does not raise the rail again.
 station-work-101 did not hang because cpufreq-dt never got its clocks and set no
 voltage.
 
-[0715](../../patches/proposals/0715-PM-devfreq-passive-do-not-wait-for-the-policies-of-o.patch)
+[0715](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0715-PM-devfreq-passive-do-not-wait-for-the-policies-of-o.patch)
 leaves offline CPUs without a policy out of the passive registration. A policy
 that appears later is skipped as an unknown parent, so the CCI follows the A53
 clusters only. **station-work-103 (observed).** With 0715 and the 0702 guard (boot2
@@ -973,7 +973,7 @@ first and defers as a whole if any is not ready. 0706 couples CPU8-9's supply
 VPROC2 with VSRAM_B, which only the A72 module provides, and `regulator_get()`
 defers a consumer of a coupled regulator until all its couples are registered. So
 with the A72s off no A53 policy existed when the CCI loaded.
-[0725](../../patches/proposals/0725-cpufreq-dt-leave-out-offline-CPUs-whose-resources-ar.patch)
+[0725](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0725-cpufreq-dt-leave-out-offline-CPUs-whose-resources-ar.patch)
 leaves such an offline CPU out instead. That restores station-work-100's state, with
 the A53 policies in place before the CCI. With the A72 module loaded first, VSRAM_B
 is registered and CPU8-9 are online, so nothing is left out.
@@ -983,7 +983,7 @@ up its request with `regulator_set_voltage(proc, 0, INT_MAX)`. The core clamps t
 to the constraints, so it stays a live request for VPROC1's 770 mV floor. With no
 CPU policy holding its own vote, VPROC1 dropped to 770 mV under boot rates of about
 1.0 V. The cpufreq session's
-[0726](../../patches/proposals/0726-PM-devfreq-mtk-cci-restore-the-boot-voltage-instead-.patch)
+[0726](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0726-PM-devfreq-mtk-cci-restore-the-boot-voltage-instead-.patch)
 restores the voltage read before the probe raised it, and the station init now loads
 `mtk-cci-devfreq` only once `policy0` exists (`failed-no-policy` otherwise).
 
@@ -1160,12 +1160,12 @@ the goal of full A72 support, loaded by default. The re-up problem found after T
 is solved without a new writer:
 - VPROC2 keeps the voltage of the A72s' last operating point while both are down,
   because their cpufreq policy only goes inactive.
-- [0775](../../patches/proposals/0775-arm64-dts-mediatek-gemini-station-DVFS-keep-VPROC2-a.patch)
+- [0775](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0775-arm64-dts-mediatek-gemini-station-DVFS-keep-VPROC2-a.patch)
   makes 880 mV VPROC2's floor, both as its regulator minimum and as the lowest A72
   point. 338 and 676 MHz move from 870 to 880 mV. 880 mV is this unit's voltage for
   845 MHz, so it covers the 750 MHz that the firmware's `CPU_ON` starts the cluster
   at, whatever point came last.
-- [0776](../../patches/proposals/0776-soc-mediatek-mt6797-a72-bring-the-cluster-back-on-a-.patch)
+- [0776](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0776-soc-mediatek-mt6797-a72-bring-the-cluster-back-on-a-.patch)
   lets the A72 module prepare the cluster again with BUCKB's `0xd9` anywhere from
   `0x3a` to `0x5a` (880-1200 mV). `0xda` must still read `0x46`, since the
   provider writes only `0xd9`. The first bring-up at module load still requires
@@ -1283,7 +1283,7 @@ budget ahead of time. The fuel-gauge session will report the headroom as the
 battery's `current_max`: (OCV - 3.10 V) / R(T), with a change event when it crosses a
 band.
 
-[0785](../../patches/proposals/0785-cpufreq-cap-frequencies-to-the-battery-s-current-hea.patch)
+[0785](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0785-cpufreq-cap-frequencies-to-the-battery-s-current-hea.patch)
 adds `battery-headroom` (`=m`, not loaded by anything):
 - On each change event it adds a named charger's input limit while that charger is
   online, takes off a 700 mA reserve for the rest of the system, and caps the CPU
@@ -1347,7 +1347,7 @@ heat was not what limited run A.
 Conclusion of T4c: heat limits sustained A72 speed on this unit to 1677 MHz, with
 supply or not. T4b's cut needed all ten cores loaded on a battery at about 25 % real
 charge, on top of that heat.
-[0786](../../patches/proposals/0786-arm64-dts-mediatek-gemini-station-DVFS-make-fast-A72.patch)
+[0786](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0786-arm64-dts-mediatek-gemini-station-DVFS-make-fast-A72.patch)
 marks the A72 points from 1885 MHz up as `turbo-mode`. cpufreq leaves them out until
 boost is switched on, so the A72s' sustained top is 1677 MHz. 0785 covers low
 charge.
@@ -1717,7 +1717,7 @@ Reading:
   and its modelled resistance fell. That is the gauge's input.
 
 Change: `leak_pct` now defaults to 50
-([0785](../../patches/proposals/0785-cpufreq-cap-frequencies-to-the-battery-s-current-hea.patch)).
+([0785](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0785-cpufreq-cap-frequencies-to-the-battery-s-current-hea.patch)).
 At T11's headrooms that caps L one or two steps lower, at 468-1209 MHz. That would have
 kept the lowest sample at about 3.12 V (estimated, not run). `reserve_ua` 700 mA,
 `vmin_uv` 3.10 V and `fallback_ua` 0 stay as they are. The new value takes effect on
@@ -1909,7 +1909,7 @@ Stages, each only if the one before passed:
   write failed in the same microseconds. The check did not wait for transfers already on the bus,
   and it keeps its fault until a restart. Earlier hotplug runs did not meet it [I]: cpufreq was
   unloaded, or the rates were held.
-- **Fix:** [1044](../../patches/v7.3.8/1044-soc-mediatek-check-the-stopped-DVFSP-between-I2C6-tr.patch)
+- **Fix:** [1044](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1044-soc-mediatek-check-the-stopped-DVFSP-between-I2C6-tr.patch)
   takes the lock that covers a whole transfer, as the suspend and resume checks do. Compiled in
   the VM, not run.
 
@@ -1998,7 +1998,7 @@ asleep each, one window per state, battery at 97 %, no kernel warning, taint 0:
   window, which is the one used above.
 
 **T15: the same in the driver (predeclared 2026-12-13).**
-[1045](../../patches/v7.3.8/1045-soc-mediatek-mt6797-a72-switch-VPROC2-off-with-both-.patch) clears
+[1045](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1045-soc-mediatek-mt6797-a72-switch-VPROC2-off-with-both-.patch) clears
 BUCKB's enable bit once the last A72 is dead, after the checks that a new bring-up makes. If one fails
 the rail stays on and the kernel says `BUCKB not switched off`. Compiled in the dev VM with `W=1`, no
 warning; checkpatch clean.
@@ -2475,7 +2475,7 @@ capability bits were all the A72s need:
 
 The old stack avoided this because it recorded these states as vulnerable before
 finalization, which this design dropped as unnecessary.
-[0448](../../patches/proposals/0448-arm64-record-the-late-MT6797-A72s-as-vulnerable-at-b.patch)
+[0448](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0448-arm64-record-the-late-MT6797-A72s-as-vulnerable-at-b.patch)
 does the same in three lines. The system then reports `Vulnerable` from boot, including
 on the A53s, which are themselves unaffected. The kernel cannot report per-CPU here.
 

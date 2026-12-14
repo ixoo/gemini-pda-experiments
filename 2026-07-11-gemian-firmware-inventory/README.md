@@ -54,7 +54,7 @@ The reusable read-only inventory helper is
 - Archive SHA-256:
   `4cced5d9684faef305eda2bf5a7528a3a47e77d46cf4788cb13112992ec0879c`.
 - Per-file hashes: [`results/manifest.sha256`](results/manifest.sha256).
-- Durable interpretation: [firmware boundary](../../docs/hardware/firmware.md).
+- Durable interpretation: [firmware boundary](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md).
 
 Observed boot-time loads cover the nine SPM programs, `WMT_SOC.cfg`, both
 connectivity ROM patches, `fm_cust.cfg`, and `novatek_ts_fw.bin`. Presence plus

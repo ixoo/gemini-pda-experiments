@@ -12,7 +12,7 @@ Buildbox compilation and focused schema validation pass. No device candidate.
 The [pad map](../2026-07-12-mt6797-msdc-recovery/MICROSD_PADS.md) identifies
 three drive-selector fields for GPIO129–134 at IOCFG_B offset `0x1b0`:
 CMD bits 23:21, DAT0–3 shared bits 26:24, and CLK bits 29:27. The
-[driver patch](../../patches/upstream-4d7d9486/pinctrl/0004-pinctrl-mediatek-MT6797-MSDC1-drive-fields.patch)
+[driver patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/pinctrl/0004-pinctrl-mediatek-MT6797-MSDC1-drive-fields.patch)
 adds those fields, selects `DRV_GRP4` for these six pins, and uses the existing
 rev1 drive callbacks. Requests on other pins remain unsupported. The data pins
 share one physical field; conflicting per-pin requests cannot be independent.
@@ -25,7 +25,7 @@ these six pins a three-bit field. The MMC source documents selectors 0–7 as
 2–16 mA in 2 mA steps, which matches `DRV_GRP4`, not the current `DRV_GRP3`.
 These current labels are source evidence, not measured pad currents.
 
-The [binding patch](../../patches/upstream-4d7d9486/pinctrl/0003-dt-bindings-pinctrl-mediatek-MT6797-drive-strengths.patch)
+The [binding patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/pinctrl/0003-dt-bindings-pinctrl-mediatek-MT6797-drive-strengths.patch)
 allows the missing 6, 10 and 14 mA settings for MT6797. Its shared schema keeps
 MT6779's original allowed values through the existing compatible conditional.
 No new binding property or pinctrl callback is introduced.

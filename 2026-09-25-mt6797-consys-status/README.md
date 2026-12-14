@@ -12,13 +12,13 @@ The retained MT6797 sequence identifies CONN bit 1 in both SPM power-status
 registers at offsets `0x180` and `0x184`; see the
 [power-domain analysis](../2026-09-05-mt6797-wifi-contract/POWER_DOMAIN.md).
 
-[Patch 0545](../../patches/v7.1.3/0545-soc-mediatek-observe-MT6797-CONSYS-power-status.patch)
+[Patch 0545](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0545-soc-mediatek-observe-MT6797-CONSYS-power-status.patch)
 uses the existing SPM syscon, already shared by the A72 platform-state reader,
 to read those two registers twice during late init on Gemini. It classifies
 only the CONN bit as `off`, `on`, `mixed`, `moved`, or `unavailable`. It makes no
 power, reset, remap, firmware, radio, or DMA request and never treats a status
 as an ownership grant. It is default-off outside the named
-[`mt6797-a53-consys-status-snapshot`](../../kernel/manifest.json) profile,
+[`mt6797-a53-consys-status-snapshot`](https://github.com/ixoo/gemini-pda-linux/blob/main/kernel/manifest.json) profile,
 which retains the tested A53 service foundation and its RAM-boot facilities.
 
 ## One-boot decision

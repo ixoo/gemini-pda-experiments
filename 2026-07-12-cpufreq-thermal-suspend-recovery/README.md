@@ -241,7 +241,7 @@ target.
 `inconclusive`: generic CPU topology/PSCI is reusable, but no safe mainline
 MT6797 cpufreq, thermal, deep-idle, or suspend implementation has been proven.
 The current patch boundary keeps the thermal candidate disabled and defers the
-undocumented DVFSP node through [patch 65](../../patches/v7.1.3/0065-arm64-dts-mediatek-mt6797-defer-undocumented-dvfsp.patch);
+undocumented DVFSP node through [patch 65](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0065-arm64-dts-mediatek-mt6797-defer-undocumented-dvfsp.patch);
 patch 46 remains the historical source of the recovered register/IRQ evidence.
 The source-level comparison and future-driver boundary are recorded in the
 [mainline design result](results/mt6797-pm-mainline-design.md).

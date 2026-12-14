@@ -15,7 +15,7 @@ software event and management masks are `0xe000` and `0xe001` under `0xe00f`.
 These source facts support a bounded header read, not a claim that the queued
 packet is an event.
 
-[Patch 0057](../../patches/proposals/0057-wifi-mediatek-observe-one-port0-header.patch)
+[Patch 0057](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0057-wifi-mediatek-observe-one-port0-header.patch)
 adds one port-0 PIO read after a successful capability query on the same HIF.
 The capability trace must have reported 89 bytes on port 0 before and after
 its port-1 reply. A fresh WRPLR read must still be exactly `0x00000059`;

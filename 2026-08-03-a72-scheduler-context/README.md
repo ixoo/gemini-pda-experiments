@@ -603,4 +603,4 @@ ordered action in `docs/ROADMAP.md`.
 ## Follow-up
 
 Continue only through the ordered Gate 4 action in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

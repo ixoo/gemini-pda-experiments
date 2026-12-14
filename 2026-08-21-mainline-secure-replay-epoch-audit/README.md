@@ -165,7 +165,7 @@ python3 experiments/2026-08-21-mainline-secure-replay-epoch-audit/scripts/valida
 ## Follow-up
 
 The authoritative next action is maintained in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md). Audit a strict platform/external
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). Audit a strict platform/external
 reset classifier using the already implemented immutable TOPRGU and retained
 ram-console snapshots. Require source-backed reset-to-primary-entry semantics;
 unknown or ordinary-Linux reset provenance must keep A34 CLOSED. Do not add a

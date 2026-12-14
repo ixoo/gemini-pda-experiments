@@ -20,16 +20,16 @@ H6 was answered separately by a Gemian read; see that record.
 
 Four experiment-only patches extend the STP task-routing profile:
 
-- [0107](../../patches/proposals/0107-soc-mediatek-select-the-task-of-one-full-STP-exchange.patch)
+- [0107](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0107-soc-mediatek-select-the-task-of-one-full-STP-exchange.patch)
   gives the one-command full-STP exchange a task, WMT or Bluetooth, and an
   exact reply prefix with a fixed total length. The receive stream refuses
   data for any other task. WMT callers keep their exact whole-event match.
-- [0108](../../patches/proposals/0108-dt-bindings-soc-mediatek-mt6797-consys-add-one-shot-BT-reset.patch)
+- [0108](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0108-dt-bindings-soc-mediatek-mt6797-consys-add-one-shot-BT-reset.patch)
   adds `vcn33-bt-supply` and the `mediatek,one-shot-bt-reset` flag to the
   CONSYS binding. The flag requires the negotiation flag and the supply.
-- [0109](../../patches/proposals/0109-soc-mediatek-add-a-one-shot-MT6797-Bluetooth-positive-control.patch)
+- [0109](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0109-soc-mediatek-add-a-one-shot-MT6797-Bluetooth-positive-control.patch)
   runs the sequence after a successful negotiation, in the same root trigger.
-- [0110](../../patches/proposals/0110-arm64-dts-mediatek-gemini-describe-the-VCN33-BT-supply.patch)
+- [0110](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0110-arm64-dts-mediatek-gemini-describe-the-VCN33-BT-supply.patch)
   describes VCN33-BT on the board. The flag itself stays out of the board
   file; a candidate adds it.
 

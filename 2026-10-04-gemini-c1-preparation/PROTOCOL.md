@@ -74,7 +74,7 @@ charger I2C access, RTC time write or PMIC write beyond driver probe.
 - **Baseline read failure.** Keep the observed prefix and the failing
   address; review the wrapper transport before reusing the observer.
 - Unexpected heat, charging or recovery behaviour: follow the stop rules in
-  [SAFETY.md](../../docs/SAFETY.md).
+  [SAFETY.md](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md).
 
 ## Not included
 

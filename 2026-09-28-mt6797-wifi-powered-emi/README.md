@@ -29,7 +29,7 @@ effective master-domain routing, firmware memory access, or permission to
 program region 18. This candidate must not be replayed without a new
 decision-changing measurement.
 
-The incremental [format-patch](../../patches/proposals/0039-soc-mediatek-sample-powered-MT6797-EMI-ranges.patch)
+The incremental [format-patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0039-soc-mediatek-sample-powered-MT6797-EMI-ranges.patch)
 has synthetic non-certifying authorship and is not an upstream submission.
 The clean pushed commit `f0d0142aef65c917d6964828f1416d4d7fd335c0`
 built with `KERNEL_PROFILE=mt6797-a53-wifi-powered-emi

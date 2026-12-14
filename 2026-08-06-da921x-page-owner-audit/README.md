@@ -28,7 +28,7 @@ not try another device boot or repeat a successful natural CPU8 cycle.
 
 - Repository commit reviewed: `8b9bf76f81484551d759f8753ecf9b3979324d6f`.
 - Exact provider patch inputs: `0170`, `0172`, and `0173` in
-  [`patches/series`](../../patches/series).
+  [`patches/series`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/series).
 - The provider-owner refusal profile's earlier baseline was Buildbox-validated
   at commit `aaec484bacff7789ae445e3553da235219028dd0`. Its exact result,
   including the final configuration and checksums, is recorded in
@@ -39,7 +39,7 @@ not try another device boot or repeat a successful natural CPU8 cycle.
   no-write result are recorded in
   [`results/buildbox-transfer-lease-20260806.txt`](results/buildbox-transfer-lease-20260806.txt).
 - Read-only board-contract evidence:
-  [`da921x-i2c6-a72.md`](../../docs/hardware/da921x-i2c6-a72.md) and the linked
+  [`da921x-i2c6-a72.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/da921x-i2c6-a72.md) and the linked
   identification lifecycle records.
 - A72 prestate model: patch `0164`, with values carried into the dormant C
   ledger rather than a hardware access interface.

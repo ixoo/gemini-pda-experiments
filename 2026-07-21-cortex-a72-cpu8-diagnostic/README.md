@@ -38,8 +38,8 @@ The work was superseded first by the
 [read-only A72 power observer](../2026-07-21-cortex-a72-power-observer/README.md)
 and later by the staged regulator/ownership investigation. The current safe
 boundary is documented in
-[DA921x, I2C6, and Cortex-A72](../../docs/hardware/da921x-i2c6-a72.md); the
-ordered next gates are owned by the [roadmap](../../docs/ROADMAP.md).
+[DA921x, I2C6, and Cortex-A72](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/da921x-i2c6-a72.md); the
+ordered next gates are owned by the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 ## Decision
 

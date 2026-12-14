@@ -65,8 +65,8 @@ owner transaction entry, or a device, and none writes hardware or artifacts.
 - [Mutation transcript](results/mutation-validation-20260805.txt)
 - [Kernel static review](results/kernel-static-review-20260805.txt)
 - [Offline integration validation](results/offline-validation-20260805.txt)
-- [`0160` closed-hook patch](../../patches/v7.1.3/0160-cpu-add-closed-arm64-CPU-up-admission-hooks.patch)
-- [`0171` proof-storage correction](../../patches/v7.1.3/0171-arm64-complete-dormant-provider-proof-storage.patch)
+- [`0160` closed-hook patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0160-cpu-add-closed-arm64-CPU-up-admission-hooks.patch)
+- [`0171` proof-storage correction](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0171-arm64-complete-dormant-provider-proof-storage.patch)
 - [Buildbox validation](results/buildbox-validation-20260806.txt)
 
 No privileges or external dependencies are required. The validator invokes
@@ -170,6 +170,6 @@ candidate, deployment, or hardware support.
 
 ## Follow-up
 
-[The roadmap](../../docs/ROADMAP.md) alone owns ordered next steps. This exact
+[The roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) alone owns ordered next steps. This exact
 source-only mapping remains a closed denial seam; transaction/lifecycle
 integration and KUnit execution require separate milestones and review.

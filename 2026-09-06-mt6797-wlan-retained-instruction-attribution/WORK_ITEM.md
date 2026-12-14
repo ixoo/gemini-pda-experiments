@@ -42,7 +42,7 @@
   upstream task proves otherwise. Recovery access and observer budgets remain
   unconsumed and unadmitted. This closure adds no attribution, termination,
   deletion, device or mutation authority. Work now returns to the highest-ready
-  upstream-facing item in [the roadmap](../../docs/ROADMAP.md).
+  upstream-facing item in [the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 - **Closed V10 dispatch:** single execution at published clean
   `f1fef5e6bb83d2a2e85b33f9a97e9256b8b11a55`, with Astra Medium
   `/root/runtime_identity_specialist` as sole RE-VM custodian. Sol Medium

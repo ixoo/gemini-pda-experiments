@@ -106,4 +106,4 @@ performed locally.
 Capture still needs actual accepted prerequisite receipt binding and independent
 exact Dropbear disconnect evidence before any enablement review. Neither capture
 admission nor its execution gate is changed by this implementation. Work ordering
-continues to belong to [the roadmap](../../../docs/ROADMAP.md).
+continues to belong to [the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

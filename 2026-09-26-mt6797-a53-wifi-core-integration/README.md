@@ -38,7 +38,7 @@ then passed the wireless menu check, but global `COMPILE_TEST=y` enabled the
 unrelated `USB_PHY` option and again failed the accepted fragment check. The
 correct fix is not another configuration override: the private HIF Kconfig
 requirement is now relaxed from `ARM64 && COMPILE_TEST` to `ARM64` by a
-[focused patch](../../patches/proposals/0013-wifi-mediatek-allow-mt6797-hif-without-compile-test.patch).
+[focused patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0013-wifi-mediatek-allow-mt6797-hif-without-compile-test.patch).
 The final fragment no longer sets global `COMPILE_TEST`. This is still a
 compile-only profile; removing the restriction adds no runtime caller.
 

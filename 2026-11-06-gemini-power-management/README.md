@@ -10,7 +10,7 @@
 | Device variant | named Gemini PDA (MT6797X), development station |
 | Date(s) | 2026-11-06 |
 | Investigator(s) | Julien Etienne |
-| Tracking issue | none; [roadmap](../../docs/ROADMAP.md) section 2, Power |
+| Tracking issue | none; [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) section 2, Power |
 
 ## Question
 
@@ -34,8 +34,8 @@ No device access, boot, build or register operation.
   privately in the RE VM; this record keeps only the conclusions.
 - Earlier records: [CPU DVFS, thermal, idle and suspend recovery](../2026-07-12-cpufreq-thermal-suspend-recovery/README.md),
   [CPU/PSCI/timer recovery](../2026-07-13-cpu-psci-timer-recovery/README.md),
-  [CPU clusters](../../docs/hardware/mt6797-cpu-clusters.md),
-  [interrupts](../../docs/hardware/mt6797-interrupts.md),
+  [CPU clusters](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-cpu-clusters.md),
+  [interrupts](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-interrupts.md),
   [power accounting design](../2026-11-01-gemini-power-accounting/README.md).
 
 ## Summary
@@ -90,7 +90,7 @@ driver first.
 | System suspend | `CONFIG_SUSPEND` off | `missing` | — | The option; a wake source; a way to observe a resume without USB | `deep` is impossible with this firmware (see [the firmware side](#the-firmware-side)); s2idle only |
 | CPU idle (A53) | WFI only | — | `blocked` | Anything below WFI | **The firmware's power-down states need the vendor's SPM PCM program to cut power and wake the core**; without it the core stays in an EL3 `wfi` loop. Also a broadcast timer (APXGPT) and CIRQ. Hotplug through `CPU_OFF` works today |
 | A72 cluster (CPU8/9) | off by default, A72 module optional | `blocked` | `blocked` | Suspend and hotplug ordering with the A72 provider | CPU8/9 bring-up is its own gated line; keep them offline across any suspend test |
-| cpufreq | off | — | `missing` | MT6797 cpufreq backend, OPPs, calibration | [CPU clusters §6.1](../../docs/hardware/mt6797-cpu-clusters.md#61-can-a-standard-linux-governor-drive-cpu-frequency); not in scope here, but it decides active power |
+| cpufreq | off | — | `missing` | MT6797 cpufreq backend, OPPs, calibration | [CPU clusters §6.1](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-cpu-clusters.md#61-can-a-standard-linux-governor-drive-cpu-frequency); not in scope here, but it decides active power |
 | Clocks | `clk_ignore_unused` | — | `blocked` | Gating of unused clocks at late init | Display still needs it ([native display](../2026-11-02-gemini-native-display/README.md)): no MM domain, SMI or IOMMU owner yet; unknown loader-owned users (CONSYS, DVFSP) |
 | SCPSYS domains | legacy `mtk-scpsys` (VDEC, VENC, ISP, MM, AUDIO, MFG) plus the local child controller | genpd powers off unused domains at `suspend_noirq` | `works` for AUDIO ([audio reload](../2026-11-01-gemini-audio-reload/README.md)) and MFG (GPU idle off) | MM has consumers only for larbs, PWM and DPI; the display's own domain use is not modelled | Display ownership above; CONN is owned by the CONSYS driver, not genpd |
 | Interrupts and wake | GIC, `mt6577-sysirq` polarity, MTK EINT | EINT: `mtk_eint_do_suspend` masks non-wake lines (code); sysirq skips set_wake | — | DT `wakeup-source` on any device; a CIRQ node | s2idle keeps the GIC on, so EINT and GIC wake work without CIRQ; CIRQ matters only for a deeper state |
@@ -128,14 +128,14 @@ driver first.
 | Component | Today | Suspend / resume | Runtime / idle | Missing | Blockers |
 | --- | --- | --- | --- | --- | --- |
 | Audio (MT6797 AFE + MT6351 codec) | loads at boot; AUDIO domain off when the driver is removed | ASoC core suspends streams (code); the AFE has no system-sleep op | AFE runtime PM exists, but the domain stays on while idle with the driver loaded ([audio boot](../2026-11-01-gemini-audio-boot/README.md)) | Find what holds the AFE active while idle; codec bias in suspend | — |
-| Wi-Fi (local `mt6797` mac + HIF + CONSYS) | receive is polled; no 802.11 power save | `missing`; `mac80211` calls `stop` | — | Power save, an adaptive or interrupt-driven receive, a suspend policy | Receive interrupt never asserted ([HIF analysis](../2026-10-13-mt6797-wifi-native-delivery-probe/HIF_TRANSPORT_ANALYSIS.md)); `wlan0` down is one-way until `mac` reloads ([plan](../../docs/WIFI_DAILY_USE_PLAN.md#5-battery)), so for now unload Wi-Fi before a suspend |
+| Wi-Fi (local `mt6797` mac + HIF + CONSYS) | receive is polled; no 802.11 power save | `missing`; `mac80211` calls `stop` | — | Power save, an adaptive or interrupt-driven receive, a suspend policy | Receive interrupt never asserted ([HIF analysis](../2026-10-13-mt6797-wifi-native-delivery-probe/HIF_TRANSPORT_ANALYSIS.md)); `wlan0` down is one-way until `mac` reloads ([plan](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/WIFI_DAILY_USE_PLAN.md#5-battery)), so for now unload Wi-Fi before a suspend |
 | Bluetooth (`btmt6797`) | by hand | `missing` | — | `hdev` suspend hooks; the STP tick stopped in suspend | Shares CONSYS with Wi-Fi, GNSS and FM |
 | CONSYS owner (local) | powers CONN on probe | `missing`; runtime PM is used only around probe and remove | — | A suspend that leaves CONN off or idle, or refuses while a client is active | The vendor puts the connectivity firmware to sleep through WMT; that protocol is not mapped |
 | GNSS, FM (local) | by hand, off by default | `missing` | — | Refuse or stop in suspend | — |
 | Sensors (BMI160, STK3x1x) | modules by hand | STK3x1x has suspend (code); BMI160 has runtime PM only | BMI160 `code` | Nothing for a first test | — |
 | Camera (SENINF, CAMSV, hi556) | by hand | `missing` in the local receiver | hi556 has runtime PM | Unload before suspend | SMI clock has no owner |
 | GPU (Panfrost) | idle power-off by default | Panfrost system sleep (code) | `works` | — | — |
-| I2C, SPI, UART | built in | `mtk_i2c` and `mt65xx` SPI suspend (code); `8250_mtk` suspend (code) | SPI and UART runtime PM | `earlycon` and `initcall_debug` off on a battery image | The DVFSP handoff on I2C6 has no resume story ([DVFSP row](../../docs/HARDWARE_SUPPORT.md)) |
+| I2C, SPI, UART | built in | `mtk_i2c` and `mt65xx` SPI suspend (code); `8250_mtk` suspend (code) | SPI and UART runtime PM | `earlycon` and `initcall_debug` off on a battery image | The DVFSP handoff on I2C6 has no resume story ([DVFSP row](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md)) |
 | Watchdog (TOPRGU) | registered | `mtk_wdt_suspend` stops it and resume restarts it (code) | — | — | A suspended kernel must not leave a running watchdog; the driver handles that |
 
 ## The firmware side
@@ -348,8 +348,8 @@ iterate with `rmmod`/`insmod`; the built-in and DT changes (P1) go in one image.
 - **P5, a deeper system state** is an owner decision, outlined under
   [what the project can do better](#what-the-project-can-do-better).
 
-Not in this plan: cpufreq (its own line in the [CPU clusters](../../docs/hardware/mt6797-cpu-clusters.md)
-document), Wi-Fi power save and receive interrupts (the [Wi-Fi plan](../../docs/WIFI_DAILY_USE_PLAN.md#5-battery)).
+Not in this plan: cpufreq (its own line in the [CPU clusters](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-cpu-clusters.md)
+document), Wi-Fi power save and receive interrupts (the [Wi-Fi plan](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/WIFI_DAILY_USE_PLAN.md#5-battery)).
 
 ## Proposed device tests
 
@@ -613,10 +613,10 @@ too.
 | Change | What it does |
 | --- | --- |
 | `configs/gemini-a53-station.fragment` | Turns on `SUSPEND`, `PM_DEBUG`, `PM_ADVANCED_DEBUG`, `PM_SLEEP_DEBUG`, `RTC_CLASS` and `RTC_DRV_MT6397`. `CPU_IDLE` stays off |
-| [0628](../../patches/proposals/0628-pinctrl-aw9523-let-an-input-pin-wake-the-system.patch) | AW9523 passes `irq_set_wake` to its parent line. In suspend it also unmasks the armed pins in the chip, because `matrix_keypad` masks its rows before arming them and the IRQ core skips these nested interrupts |
-| [0629](../../patches/proposals/0629-arm64-dts-mediatek-gemini-station-name-the-wakeup-so.patch) | Adds `wakeup-source` on the power key and the keyboard matrix, and on the hall switch with `wakeup-event-action` deasserted, so opening the lid wakes and closing it does not |
-| [0630](../../patches/proposals/0630-power-supply-bq25890-keep-the-charging-guard-s-limit.patch) | The guard refuses suspend while a charger is attached or the OTG boost is on. On battery it stops its work across the suspend and runs a pass at resume. **Gap:** a charger attached while suspended charges unguarded until resume |
-| [0631](../../patches/proposals/0631-usb-typec-fusb301-stop-reading-the-controller-across.patch) | FUSB301 stops its poll or IRQ in suspend and reads the status once at resume |
+| [0628](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0628-pinctrl-aw9523-let-an-input-pin-wake-the-system.patch) | AW9523 passes `irq_set_wake` to its parent line. In suspend it also unmasks the armed pins in the chip, because `matrix_keypad` masks its rows before arming them and the IRQ core skips these nested interrupts |
+| [0629](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0629-arm64-dts-mediatek-gemini-station-name-the-wakeup-so.patch) | Adds `wakeup-source` on the power key and the keyboard matrix, and on the hall switch with `wakeup-event-action` deasserted, so opening the lid wakes and closing it does not |
+| [0630](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0630-power-supply-bq25890-keep-the-charging-guard-s-limit.patch) | The guard refuses suspend while a charger is attached or the OTG boost is on. On battery it stops its work across the suspend and runs a pass at resume. **Gap:** a charger attached while suspended charges unguarded until resume |
+| [0631](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0631-usb-typec-fusb301-stop-reading-the-controller-across.patch) | FUSB301 stops its poll or IRQ in suspend and reads the status once at resume |
 
 The three driver objects and the station DTBs were built with `W=1` in the
 dev VM against the station configuration plus these options. They produced no
@@ -693,7 +693,7 @@ the replug, so it can't measure windows this short.
 - A soft disconnect (`soft_connect`) would not clear the flag.
 - Nor would a role switch to "none", which MTU3 maps back to the device role.
 
-**Fix: [0632](../../patches/proposals/0632-usb-mtu3-let-a-suspended-bus-suspend-the-system.patch).**
+**Fix: [0632](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0632-usb-mtu3-let-a-suspended-bus-suspend-the-system.patch).**
 MTU3 tracks a bus suspend (set on the suspend interrupt, cleared on resume and
 reset) and lets the system suspend while it lasts. An active link still
 refuses, as before. It is compile-checked with `W=1`, and built in, so it
@@ -846,14 +846,14 @@ custodian.
   power-down was never restored either. Hence the same symptom.
 
 **Fixes, compile-checked with `W=1`, both built in:**
-- [0634](../../patches/proposals/0634-usb-mtu3-power-down-at-runtime-only-with-a-wake-path.patch):
+- [0634](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0634-usb-mtu3-power-down-at-runtime-only-with-a-wake-path.patch):
   MTU3 enables wakeup, and with it runtime power-down, only when a wake path
   exists (IP-sleep wakeup or a wakeup IRQ). On the Gemini the controller now
   stays powered and keeps watching the bus. With 0633 v2 this gives:
   - suspend as on P2;
   - at resume, a reported disconnect and a pullup cycle;
   - a replug the controller can see.
-- [0635](../../patches/proposals/0635-regulator-core-hold-the-late-cleanup-off-during-a-sy.patch):
+- [0635](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0635-regulator-core-hold-the-late-cleanup-off-during-a-sy.patch):
   the regulator late cleanup is queued on `system_freezable_wq`, so a suspend
   holds it until resume.
 
@@ -995,11 +995,11 @@ the same tree can take them with `rmmod` and `insmod`.
 
 | Patch | Driver | Change |
 | --- | --- | --- |
-| [0651](../../patches/proposals/0651-Input-novatek-nt36xxx-stop-reporting-across-a-system.patch) | NT36772 touchscreen | Masks its interrupt across the suspend and releases every contact first. The controller is not told to sleep, because its sleep command is not known |
-| [0652](../../patches/proposals/0652-leds-aw9120-turn-the-outputs-off-while-the-system-sl.patch) | AW9120 LEDs | `LED_CORE_SUSPENDRESUME`: the LED core sets each LED to 0 before the bus suspends and restores it at resume |
-| [0653](../../patches/proposals/0653-soc-mediatek-mt6797-consys-refuse-a-system-suspend-w.patch) | CONSYS owner | Refuses the suspend from `.prepare` while CONN is on |
-| [0654](../../patches/proposals/0654-media-mediatek-mt6797-seninf-refuse-a-system-suspend.patch) | Camera receiver | Refuses the suspend from `.prepare` while streaming |
-| [0655](../../patches/proposals/0655-ASoC-mediatek-mt6797-mt6351-suspend-the-card-with-th.patch) | Audio card | `snd_soc_pm_ops`, so streams stop and the codec drops its bias for a suspend |
+| [0651](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0651-Input-novatek-nt36xxx-stop-reporting-across-a-system.patch) | NT36772 touchscreen | Masks its interrupt across the suspend and releases every contact first. The controller is not told to sleep, because its sleep command is not known |
+| [0652](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0652-leds-aw9120-turn-the-outputs-off-while-the-system-sl.patch) | AW9120 LEDs | `LED_CORE_SUSPENDRESUME`: the LED core sets each LED to 0 before the bus suspends and restores it at resume |
+| [0653](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0653-soc-mediatek-mt6797-consys-refuse-a-system-suspend-w.patch) | CONSYS owner | Refuses the suspend from `.prepare` while CONN is on |
+| [0654](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0654-media-mediatek-mt6797-seninf-refuse-a-system-suspend.patch) | Camera receiver | Refuses the suspend from `.prepare` while streaming |
+| [0655](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0655-ASoC-mediatek-mt6797-mt6351-suspend-the-card-with-th.patch) | Audio card | `snd_soc_pm_ops`, so streams stop and the codec drops its bias for a suspend |
 
 **Why CONSYS refuses instead of suspending.** In code, genpd powers a domain
 off at `suspend_noirq` once every device in it has gone through suspend,
@@ -1162,7 +1162,7 @@ Test **L2** replaces L:
 - The H trace's 14 SPM writes fit one domain power-off and power-on. The
   other domains were off or unloaded: MFG idle off, CONN unloaded.
 
-[0671](../../patches/proposals/0671-ASoC-mediatek-mt6797-set-the-AFE-up-again-after-a-sy.patch)
+[0671](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0671-ASoC-mediatek-mt6797-set-the-AFE-up-again-after-a-sy.patch)
 fixes it the way mt8173 does: the AFE's DAI component gets the common
 `mtk_afe_suspend()` and `mtk_afe_resume()`. These are called through 0655's
 card ops. They stop the AFE before the suspend and set up its interrupt and
@@ -1242,7 +1242,7 @@ Raw logs stay private with the custodian.
 - This happens on every lid-open wake, so it would hit suspend on lid
   close every time.
 
-[0672](../../patches/proposals/0672-Input-gemini-lid-apply-the-lid-only-after-a-system-r.patch)
+[0672](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0672-Input-gemini-lid-apply-the-lid-only-after-a-system-r.patch)
 queues `gemini-lid`'s work on `system_freezable_wq`. A lid change seen
 during a suspend or resume then applies once tasks are thawed, after every
 device has resumed, and the keypad is started once. A close before a
@@ -1282,7 +1282,7 @@ private.
   suspended session, and P6's were not preceded by a reconnect cycle.
 - Why the IP needs a session to sleep is not known.
 
-[0676](../../patches/proposals/0676-usb-mtu3-drop-the-pullup-for-a-suspend-taken-with-no.patch)
+[0676](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0676-usb-mtu3-drop-the-pullup-for-a-suspend-taken-with-no.patch)
 handles it:
 - A suspend taken while the gadget is pulled up with no host session takes
   D+ down first and puts it back at resume.
@@ -1398,7 +1398,7 @@ Read by the device custodian on D3, boot `6dbf6d59`: the
 - That is the record's first decision branch: the MAC and IPPC are reset,
   and the PHY is kept.
 
-[0681](../../patches/proposals/0681-usb-mtu3-set-the-device-up-again-when-suspend-reset-.patch):
+[0681](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0681-usb-mtu3-set-the-device-up-again-when-suspend-reset-.patch):
 - At resume, when the software reset reads asserted, MTU3 takes the IP out
   of reset and repeats probe's device setup: the device reset, then the
   port enable and selection (`mtu3_device_enable`, which turns `0x4D` back
@@ -1439,7 +1439,7 @@ until power-off. Raw logs private.
 - The cpuidle session's interim rule covers it until a fix runs: no
   lid-close suspend outside tests, and no SPM module at boot.
 
-[0683](../../patches/proposals/0683-thermal-drivers-mediatek-auxadc_thermal-set-MT6797-u.patch):
+[0683](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0683-thermal-drivers-mediatek-auxadc_thermal-set-MT6797-u.patch):
 - At resume, if any MT6797 bank has no valid sample, close the setup
   transaction and run it again, as probe does: clocks, controller reset,
   APMIXED buffer, AUXADC channel and banks, up to a valid first sample.
@@ -1536,9 +1536,9 @@ Relayed by the device custodian, in the owner's words:
 - The MT6351's own charger detection can, through its CHRDET interrupt
   (hwirq 46). The PMIC interrupt already wakes the system for the power
   key and the RTC.
-- [0685](../../patches/proposals/0685-mfd-mt6397-give-the-MT6351-fuel-gauge-the-charger-de.patch)
+- [0685](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0685-mfd-mt6397-give-the-MT6351-fuel-gauge-the-charger-de.patch)
   passes CHRDET to the fuel gauge cell.
-- [0686](../../patches/proposals/0686-power-supply-mt6351-fuel-gauge-wake-on-a-charger-att.patch)
+- [0686](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0686-power-supply-mt6351-fuel-gauge-wake-on-a-charger-att.patch)
   requests it, reports a battery-supply change from it and makes it a
   wakeup interrupt.
 - After such a wake, the charger's resume pass applies the guard, and
@@ -1710,7 +1710,7 @@ measurement, on battery. Raw logs private.
   had been blanked for the measurement before the lid closed. So the open
   lit the backlight behind a sleeping panel. That fits the observation
   and the size of the rise.
-- [0755](../../patches/proposals/0755-Input-gemini-lid-light-the-backlight-on-open-only-if.patch)
+- [0755](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0755-Input-gemini-lid-light-the-backlight-on-open-only-if.patch)
   records at the close whether the backlight was lit, and the open turns
   it back on only then. A display blanked before the close stays dark
   until its own unblank, by DPMS or the console. `gemini-lid` is a module.
@@ -1762,7 +1762,7 @@ policy and the panel shared the backlight's power and blank flags, so
 nothing recorded what the display wanted while the lid was closed.
 
 **The fix.**
-[0757](../../patches/proposals/0757-Input-gemini-lid-hold-the-backlight-off-apart-from-t.patch):
+[0757](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0757-Input-gemini-lid-hold-the-backlight-off-apart-from-t.patch):
 - The lid holds the backlight off with `BL_CORE_SUSPENDED`, which nothing
   else sets on this board: `pwm-backlight` does not opt into the core's
   suspend handling.
@@ -1956,7 +1956,7 @@ state), followed by module fixes for the drivers that have no sleep hook.
 
 ## Follow-up
 
-- Correct the idle-state labels in [CPU clusters §5.3](../../docs/hardware/mt6797-cpu-clusters.md#53-idle-states)
+- Correct the idle-state labels in [CPU clusters §5.3](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-cpu-clusters.md#53-idle-states)
   (done with this record).
 - Hand R1–R3 to the device custodian.
 - After R1–R3, open the P1 image as its own record with its own candidate.

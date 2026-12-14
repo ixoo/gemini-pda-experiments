@@ -109,7 +109,7 @@ fixtures are synthetic and make no new device observation.
 
 cpufreq/OPP, broader hotplug, idle, suspend, thermal protection and default
 integration remain closed. Implementation order and boot selection belong to
-the [roadmap](../../docs/ROADMAP.md).
+the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 
 ## Cooperative cleanup implementation and host fixtures

@@ -244,7 +244,7 @@ when command bytes are identical. No hardware transfer has yet validated the
 generic/DCS boundary on this physical panel.
 
 Patch
-[`0043-drm-panel-novatek-nt36672e-add-gemini-descriptor.patch`](../../patches/v7.1.3/0043-drm-panel-novatek-nt36672e-add-gemini-descriptor.patch)
+[`0043-drm-panel-novatek-nt36672e-add-gemini-descriptor.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0043-drm-panel-novatek-nt36672e-add-gemini-descriptor.patch)
 now extends the shared driver with descriptor-selected supply names, reset and
 suspend delays, the inferred 1080x2160 mode, and the 165 panel-register writes
 from the vendor table. The existing NT36672E descriptor remains unchanged in

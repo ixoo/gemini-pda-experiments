@@ -107,7 +107,7 @@ image. No new kernel build was needed. Shell syntax and ShellCheck passed.
 Reuse the guarded live-GPT boot2 installer, preserve predecessor
 and full readback evidence, and shut down cleanly. The owner selects boot2 once.
 The agent is the sole device custodian. Standing
-[project authorization](../../docs/SAFETY.md#standing-project-device-authorization)
+[project authorization](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md#standing-project-device-authorization)
 covers this reviewed session and its one normal return.
 
 Before selection, arm the existing attributed-USB watcher with the exact new

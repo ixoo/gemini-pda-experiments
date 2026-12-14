@@ -3,7 +3,7 @@
 The single assigned Git-only Buildbox run passed at exact project revision
 `ebc146fa14da2120d1ba109626955879ba3b38c1`, freshly advertised by
 `refs/heads/codex/infracfg-validation-results` on the authorized origin.
-The [unsigned patch](../../../patches/proposals/0001-clk-mediatek-remove-provider-on-reset-registration-error.patch)
+The [unsigned patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0001-clk-mediatek-remove-provider-on-reset-registration-error.patch)
 changes only reset-registration failure cleanup in `clk-mtk.c`: three added
 lines and one removed line. It remains outside every selected series/profile.
 

@@ -16,7 +16,7 @@
 
 What does the stock Gemian kernel actually do for the three "small win"
 blocks in the roadmap's
-[After Wi-Fi order](../../docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps):
+[After Wi-Fi order](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps):
 the lid (hall) sensor, the microSD slot and the USB ports with their role and
 VBUS control? For each block this record separates what the pinned public
 vendor source and the pinned Linux 7.1.3 tree prove from what still needs a
@@ -281,7 +281,7 @@ Two caveats apply throughout:
   owned by the VBUS record). GPIO181's function 1 is the SoC `IDDIG`
   (`mt6797-pinfunc.h` line 967);
   the live EINT map places EINT186 on GPIO181's alternate mode and EINT106 on
-  its GPIO mode ([resource map](../../docs/hardware/mt6797-live-resource-map.md)),
+  its GPIO mode ([resource map](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-live-resource-map.md)),
   and the local patch 0005 maps GPIO181 to EINT106. Two different lines thus
   serve the same pin depending on mux mode. The live capture showed an
   `iddig_eint` consumer and no xHCI root hub, so no host session was ever

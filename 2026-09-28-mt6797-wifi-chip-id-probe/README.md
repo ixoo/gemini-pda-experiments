@@ -15,7 +15,7 @@ register. It keeps the prior one-shot admission and retained power effects.
 After a successful ON check it waits 30 µs, checks both ON status and asserted
 CONMCU reset again, then performs exactly one `readl` and logs the value. It
 does not release reset, write the CONSYS window, transfer firmware, register a
-radio or power off. The incremental [patch](../../patches/proposals/0037-soc-mediatek-sample-powered-MT6797-CONSYS-chip-id.patch)
+radio or power off. The incremental [patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0037-soc-mediatek-sample-powered-MT6797-CONSYS-chip-id.patch)
 is selected only by `mt6797-a53-wifi-chip-id-probe`. Its synthetic author is
 not DCO-certified.
 

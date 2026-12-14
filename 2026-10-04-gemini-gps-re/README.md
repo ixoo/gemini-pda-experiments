@@ -19,7 +19,7 @@
 > a binary position protocol, and the position engine runs on the CONSYS
 > microcontroller. See the
 > [GNSS userspace, firmware and protocol record](../2026-11-01-gemini-gnss-re/README.md)
-> and the durable [GNSS document](../../docs/hardware/gemini-gnss.md).
+> and the durable [GNSS document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gnss.md).
 > A later [device test](../2026-11-01-gemini-gnss-link/README.md) leaves that
 > supersession open: F16 may be right for the path stock actually uses.
 
@@ -28,7 +28,7 @@
 What does the stock Gemian kernel actually do to turn the GNSS receiver on,
 power and configure it, move its data, and produce a position, and what does
 that imply for a mainline description? The roadmap's
-[Bluetooth-then-GNSS step](../../docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)
+[Bluetooth-then-GNSS step](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)
 assumed "a `gnss` device fed by the STP GPS task plus the LNA on GPIO69". This
 record checks that assumption against the pinned public vendor source and the
 pinned Linux 7.1.3 tree, separates verified facts from hypotheses, and ranks
@@ -203,7 +203,7 @@ not from disassembly performed here.
   Whether an LNA is physically populated is still not shown by any capture; the
   software contract is "GPIO69 high while GNSS is on". In the local pinctrl
   driver GPIO69 is a plain GPIO with EINT49 and `I2S0_LRCK` as its alternate
-  ([patch 0005](../../patches/v7.1.3/0005-pinctrl-mediatek-add-MT6797-EINT-support.patch), pin 69);
+  ([patch 0005](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0005-pinctrl-mediatek-add-MT6797-EINT-support.patch), pin 69);
   no Gemini DT patch uses it.
 - **F11. The "GPS PA LDO" is VCN28, and with this configuration it is handled
   by the common power-on, not by GPS-on.** `wmt_func_gps_on/off` only switch
@@ -218,7 +218,7 @@ not from disassembly performed here.
   after VCN18, and power-off clears the control bit and disables it
   (lines 311–322, 724–733).
   This matches the Gemian observations already in the
-  [Wi-Fi contract](../../docs/hardware/mt6797-wifi.md) (VCN28 `0x0a0c` mode bit
+  [Wi-Fi contract](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-wifi.md) (VCN28 `0x0a0c` mode bit
   following 1→0→1 across a radio cycle) and means VCN28 is a GNSS prerequisite
   that the Wi-Fi power-on must provide anyway. The vendor comment calls VCN28
   the "fm/gps" rail; the co-clock enum names TCXO (0), TSX, DCXO and VCTCXO
@@ -272,7 +272,7 @@ not from disassembly performed here.
   GPS driver loads no file of its own (F6). `WMT_SOC.cfg` is loaded by the WMT
   core through the firmware class (`wmt_conf_read_file`, lines 432–491).
   Redistribution rights for the patches remain unresolved
-  ([firmware record](../../docs/hardware/firmware.md)).
+  ([firmware record](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md)).
 - **F16. The receiver protocol on `/dev/stpgps` is MediaTek's binary
   host-to-GNSS-firmware protocol, consumed by the proprietary MNL
   (MediaTek Navigation Library) daemon, not NMEA.** Evidence, all previously
@@ -306,12 +306,12 @@ not from disassembly performed here.
 - **F18. The repository's mainline STP implementation only speaks the WMT task.**
   The full-STP transmitter hard-codes `out[1] = 0x40 | (length >> 8)` and the
   receiver rejects any frame whose type bits are not `0x40`
-  ([proposal 0092, `wmt-full-stp-tx.h` and `wmt-full-stp.h`](../../patches/proposals/0092-soc-mediatek-compose-bounded-WMT-mode-negotiation.patch),
+  ([proposal 0092, `wmt-full-stp-tx.h` and `wmt-full-stp.h`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0092-soc-mediatek-compose-bounded-WMT-mode-negotiation.patch),
   patch lines 1002 and 1043). Nothing in 0086–0100 sends `OPCODE_FUNC_CTRL`,
   downloads a ROM patch, drives GPIO69, writes the AFE block (F12) or exposes a
   `gnss` device. The passive CONSYS owner holds a VCN28 regulator handle but no
   profile has enabled the rail in the vendor order
-  ([Wi-Fi contract](../../docs/hardware/mt6797-wifi.md)). So today's distance to
+  ([Wi-Fi contract](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-wifi.md)). So today's distance to
   a first GNSS byte is: finish common init (Wi-Fi order step 4), then add a
   task demultiplexer, one function-control exchange, one pinctrl state and a
   `gnss` device.

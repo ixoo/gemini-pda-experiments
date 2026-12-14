@@ -141,7 +141,7 @@ next ordered work is composition of the validated readers, DA921x, and the
 platform-state source under one transition/hotplug owner.
 
 The ordered execution sequence remains owned by
-[Roadmap Gate 7](../../docs/ROADMAP.md#7-bring-up-cpu8).
+[Roadmap Gate 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8).
 
 Generation attempt 1 at exact commit `ee05a0f3` stopped in the Buildbox wrapper
 before source validation because Bash rejected a multiline conditional. No

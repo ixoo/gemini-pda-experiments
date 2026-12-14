@@ -51,10 +51,10 @@ an opportunistic cleanup target.
   native VM automatically when Buildbox is unavailable.
 - Package publication validates content and preserves distinct immutable
   identities instead of deleting an older experiment package at a reused name.
-- A sourceable [device guard](../../scripts/boot2-device-guard.sh) compares
+- A sourceable [device guard](https://github.com/ixoo/gemini-pda-mainline/blob/main/scripts/boot2-device-guard.sh) compares
   live block identities with mountinfo/root/holder/swap state. Its tests use
   synthetic observations and make no device write.
-- The [common repository gate](../../scripts/check-repository) and Linux CI run
+- The [common repository gate](https://github.com/ixoo/gemini-pda-mainline/blob/main/scripts/check-repository) and Linux CI run
   shared fixtures and publication checks. Historical synthetic-certification
   debt is held by exact file hashes and explicitly remains a submission blocker;
   the gate rejects new or changed debt rather than inventing authorship.
@@ -106,7 +106,7 @@ The metadata gate is not a certification or proof of a complete license review.
 ## Follow-up ownership
 
 Ordered corrective and parallel delivery gates are in the
-[roadmap](../../docs/ROADMAP.md). The thermal experiment owns candidate admission
+[roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). The thermal experiment owns candidate admission
 and any physical result. Upstream topics own target-tree review, actual author
 provenance, public feedback and eventual local-patch removal. The workstream
 registry helps coordinate ownership; it does not bypass either boundary.

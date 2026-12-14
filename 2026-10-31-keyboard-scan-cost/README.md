@@ -14,7 +14,7 @@
 
 ## Question or hypothesis
 
-This record compares the [keyboard research](../../docs/hardware/keyboard.md),
+This record compares the [keyboard research](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/keyboard.md),
 including the [2026-10-31 vendor input research](../2026-10-31-gemini-keyboard-input/README.md),
 with what the station kernel's keyboard driver does. Three gaps can be fixed
 in the generic driver without new hardware evidence.
@@ -50,23 +50,23 @@ overlay leaves the keyboard nodes alone.
 
 ## Changes
 
-- [`0362`](../../patches/proposals/0362-Input-matrix_keypad-read-each-column-s-rows-with-one.patch)
+- [`0362`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0362-Input-matrix_keypad-read-each-column-s-rows-with-one.patch)
   reads a column's rows with one `gpiod_get_array_value_cansleep()` call. The
   AW9523 rows share port 0, so `get_multiple()` reads them in one transfer
   (the direction register is cached). On a read error, the scan reports
   nothing and keeps the last key state.
-- [`0363`](../../patches/proposals/0363-Input-matrix_keypad-leave-columns-inactive-between-p.patch)
+- [`0363`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0363-Input-matrix_keypad-leave-columns-inactive-between-p.patch)
   stops polling mode from driving every column active after each scan. Only
   row interrupts need that state. The cached AW9523 output register then turns
   the next scan's deactivation into no writes. Upstream, this belongs in 0084.
-- [`0364`](../../patches/proposals/0364-dt-bindings-input-gpio-matrix-keypad-add-needs-ghost.patch)
+- [`0364`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0364-dt-bindings-input-gpio-matrix-keypad-add-needs-ghost.patch)
   adds a boolean `needs-ghost-filter` to the binding. It follows
   `google,needs-ghost-filter`.
-- [`0365`](../../patches/proposals/0365-Input-matrix_keypad-add-an-optional-ghost-filter.patch)
+- [`0365`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0365-Input-matrix_keypad-add-an-optional-ghost-filter.patch)
   drops a scan in which two columns share more than one pressed row, the
   policy of `cros_ec_keyb` and `tegra-kbc`. Positions without a key do not
   count, so Ctrl+Alt+K, whose phantom is the unconnected (7,6), still works.
-- [`0366`](../../patches/proposals/0366-arm64-dts-mediatek-gemini-enable-the-keyboard-ghost-.patch)
+- [`0366`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0366-arm64-dts-mediatek-gemini-enable-the-keyboard-ghost-.patch)
   sets the property on the Gemini `keyboard-matrix` node.
 
 Per-scan transfers, counted from the code:

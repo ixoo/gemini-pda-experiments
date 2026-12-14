@@ -18,7 +18,7 @@ lookup also rejects the highest valid ID. IMG, VDEC and VENC need five slots
 for four gates; MM needs 43 slots for 42 gates. TOP, INFRA and APMIXED already
 allocate their binding limits directly and are unaffected by this defect.
 
-The [single patch](../../patches/upstream-4d7d9486/clock-ids/0001-clk-mediatek-size-MT6797-providers-for-one-based-IDs.patch)
+The [single patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/clock-ids/0001-clk-mediatek-size-MT6797-providers-for-one-based-IDs.patch)
 adds an optional provider slot count to `mtk_clk_desc` and sets it from the
 four existing binding limits. Gate counts, registration and unwind loops
 stay unchanged. A descriptor without the new field retains the summed count

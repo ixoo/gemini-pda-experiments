@@ -79,7 +79,7 @@ The Candidate AO inputs are:
 - Kernel profile
   `observability-fbcon-rotation-keyboard-wrrd-manual-reboot-smp8-`
   `a72-observer-initcall-blacklist-dvfsp-handoff-owner`, pinned in
-  [`kernel/manifest.json`](../../kernel/manifest.json).
+  [`kernel/manifest.json`](https://github.com/ixoo/gemini-pda-linux/blob/main/kernel/manifest.json).
 - [`patches/series-dvfsp-handoff-owner`](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/patches/series-dvfsp-handoff-owner):
   exactly 100 lines comprising three comments and 97 selected patch entries.
   The entries are `0001` through `0092`, including separately numbered
@@ -92,11 +92,11 @@ The Candidate AO inputs are:
   and ordered configuration-input SHA-256
   `0a6d7cedaf2b1b7bd4f6dd896d307ccd7696eecf88fafb30ee01e15ae92fdb54`.
 - Owner binding patch
-  [`0097`](../../patches/v7.1.3/0097-dt-bindings-soc-mediatek-add-MT6797-DVFSP-handoff-owner.patch),
+  [`0097`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0097-dt-bindings-soc-mediatek-add-MT6797-DVFSP-handoff-owner.patch),
   SHA-256
   `11b5fb7c0cf8ef034fa3e1db706d05e3bab7f5aeade0d7592a2213ed7e3ac910`,
   and owner implementation patch
-  [`0098`](../../patches/v7.1.3/0098-soc-mediatek-add-MT6797-DVFSP-one-way-handoff.patch),
+  [`0098`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0098-soc-mediatek-add-MT6797-DVFSP-one-way-handoff.patch),
   SHA-256
   `260f84c885d9f25524162ab097f1377137b55b5461af2b429d4508f1cfe58748`.
   The series also pins corrected A72 rejection patch `0092` and predecessor
@@ -226,11 +226,11 @@ failed or inconclusive image unless a new measurement can change the decision.
 Candidate AO preparation is intentionally split into exact, storage-inert
 stages:
 
-- [`kernel/manifest.json`](../../kernel/manifest.json),
+- [`kernel/manifest.json`](https://github.com/ixoo/gemini-pda-linux/blob/main/kernel/manifest.json),
   [`patches/series-dvfsp-handoff-owner`](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/patches/series-dvfsp-handoff-owner),
   [`configs/gemini-dvfsp-handoff-owner.fragment`](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/configs/gemini-dvfsp-handoff-owner.fragment),
-  patches [`0097`](../../patches/v7.1.3/0097-dt-bindings-soc-mediatek-add-MT6797-DVFSP-handoff-owner.patch)
-  and [`0098`](../../patches/v7.1.3/0098-soc-mediatek-add-MT6797-DVFSP-one-way-handoff.patch),
+  patches [`0097`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0097-dt-bindings-soc-mediatek-add-MT6797-DVFSP-handoff-owner.patch)
+  and [`0098`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0098-soc-mediatek-add-MT6797-DVFSP-one-way-handoff.patch),
   and [`src/mt6797-dvfsp-handoff.c`](src/mt6797-dvfsp-handoff.c) define the
   selected source boundary.
 - [`results/build-install-candidate-ao-20260724.txt`](results/build-install-candidate-ao-20260724.txt)

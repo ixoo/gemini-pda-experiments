@@ -37,7 +37,7 @@ establish hardware support.
   `30c9cf493dda6501620e0713e657184566e5f339`, diff SHA-256
   `efb8fc57f27609efbf9a6d87eec29c11da8b0d70b1683b6603e225241d8e052c`.
 - Format-patch:
-  [0151](../../patches/v7.1.3/0151-arm64-split-late-CPU-evidence-from-commit-receipt.patch),
+  [0151](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0151-arm64-split-late-CPU-evidence-from-commit-receipt.patch),
   SHA-256
   `f85f02103974b56fbb5f4c94c76fb1fd73184b72b170fe8a1240bdfb5b1f9e1f`.
   It uses a synthetic, non-certifying experiment author, has no
@@ -163,6 +163,6 @@ cannot mutate capabilities or admit an A72.
 
 ## Follow-up
 
-[The roadmap](../../docs/ROADMAP.md) remains the sole owner of ordered
+[The roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) remains the sole owner of ordered
 project work. This experiment does not authorize a build, deployment, boot,
 CPU_ON attempt, or device action.

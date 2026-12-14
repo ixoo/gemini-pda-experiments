@@ -255,7 +255,7 @@ CPU8/CPU9 admission remains closed.
 ## Follow-up
 
 The authoritative next action is
-[Roadmap Gate 6](../../docs/ROADMAP.md#6-prove-one-bounded-writable-operation).
+[Roadmap Gate 6](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#6-prove-one-bounded-writable-operation).
 Refresh the bounded no-op review's blocker ledger against the exact B1--B4
 receipts and perform a fresh explicit pre-write review. Do not infer permission
 to execute the same-value write from this hardware-free transport proof.

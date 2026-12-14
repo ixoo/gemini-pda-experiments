@@ -244,4 +244,4 @@ must add a durable, bounded lifecycle/dmesg observation path that survives a
 missing client and distinguishes ledger-v2, driver-integration, and profile
 causes before any token can become reachable.
 The authoritative ordered exit remains
-[Roadmap Gate 6](../../docs/ROADMAP.md#6-prove-one-bounded-writable-operation).
+[Roadmap Gate 6](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#6-prove-one-bounded-writable-operation).

@@ -38,7 +38,7 @@ the Gemini, or write a partition. No device backup is needed.
 - [`DESIGN.md`](DESIGN.md): dependency and two-configuration contract.
 - [`scripts/validate.py`](scripts/validate.py): patch, series, and no-effect
   validation.
-- [Patch 0277](../../patches/v7.1.3/0277-soc-mediatek-build-MT6797-state-decoders-for-handoff.patch).
+- [Patch 0277](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0277-soc-mediatek-build-MT6797-state-decoders-for-handoff.patch).
 
 ## Procedure
 
@@ -100,5 +100,5 @@ was taken.
 
 After both Buildbox configurations pass, return to the ordered native DA921x
 read-only runtime-observation gate in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md). No device action follows from a
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). No device action follows from a
 link repair alone.

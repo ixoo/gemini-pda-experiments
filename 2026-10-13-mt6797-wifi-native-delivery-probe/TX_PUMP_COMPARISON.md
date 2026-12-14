@@ -70,7 +70,7 @@ manifest `16eb08d56be896e0d607b12142aaee6e52e95a1332a7f669932fe1e529d5ac9f`,
 `e875f110f15fefaba186133a7092c5476566ce3262de927d8d73db7c99622c22`.
 The parent container was reproduced byte-for-byte before replacing only the
 kernel/config; RAM and board tree are byte-identical. The exact
-[candidate validator](validate-tx-pump-candidate.py) is read-only. Real deployment
+[candidate validator](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/validate-tx-pump-candidate.py) is read-only. Real deployment
 receipt checks complete after readback and before physical boot; no synthetic
 receipt is accepted as device evidence.
 

@@ -58,7 +58,7 @@ review. Newer records own the implementation and device chronology:
   supersedes the earlier first-execution EMI blocker. Historical omission of
   an overlap/routing contract from these documents does not negate later work.
 
-The [roadmap](../../docs/ROADMAP.md) retains current ordering. Original source
+The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) retains current ordering. Original source
 hash checks and validation below describe the original review, not a new
 revalidation of retained documents during restoration.
 
@@ -73,7 +73,7 @@ revalidation of retained documents during restoration.
 | X20 schematic, 21 pages | Same digest as the already reviewed development-board schematic. Reference architecture only: p.1 explicitly has DA9214, MT6631, MT6351 and a USB-hub/DC-input topology unlike Gemini. Never transfer its net ownership or rail values to Gemini. |
 | X20 BOM, 4 pages | P.3 independently locates part numbers within this board's BOM: U2201 DA9214, U5003 MT6631 and U2001 MT6351. It accompanies the same board design, not independent confirmation of Gemini assembly. |
 | Gemian HardwareHacking | Useful discovery leads and explicit sensor-variant warning. Adapter/client names include inactive candidates; the page mixes Gemini, Cosmo and Astro. Its RT9466/RT5735 labels do not override named-unit identity evidence. |
-| DA9213/14/15 datasheet, 62 pages, Rev.03.61 | Strong matching-family reference for the [observed legacy interface](../../docs/hardware/da921x-i2c6-a72.md). Pp.26-27, 32, 46 and voltage tables pp.51-53 help qualify production ownership. Does not uniquely identify which family member is fitted. |
+| DA9213/14/15 datasheet, 62 pages, Rev.03.61 | Strong matching-family reference for the [observed legacy interface](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/da921x-i2c6-a72.md). Pp.26-27, 32, 46 and voltage tables pp.51-53 help qualify production ownership. Does not uniquely identify which family member is fitted. |
 | MT6351 MFD/header submission, 2017 | Historical proposal containing offsets and IRQ names, useful for source lineage and cross-checking. Submission is not upstream acceptance, revision-specific correctness or a new independent electrical authority. |
 | MT6351 binding proposal, 2017 | Historical names/examples, not today's binding contract. Its VS1/VS2/VPA examples all use 600000-1393750 microvolt constraints, repeating the voltage-family concern in the [MT6351 assessment](../2026-09-28-mt6351-datasheet-review/README.md). A ramp-delay value is not a voltage-selector step. The actual regulator-driver patch is linked but not included in this collection. |
 | AW9523B English datasheet, 21 pages, May 2016 V1.1.1 | Useful GPIO electrical/reset/IRQ contract, especially pp.10-11. Adafruit-hosted manufacturer document; not the newest version listed by the supplied manufacturer index. |
@@ -89,7 +89,7 @@ revalidation of retained documents during restoration.
 ### Reads can change the evidence
 
 Part 1 p.1084 describes AUXADC channel-data bit 12 as ready and cleared by a
-read. This narrows the [thermal acquisition question](../../docs/hardware/mt6797-thermal-observation.md):
+read. This narrows the [thermal acquisition question](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-thermal-observation.md):
 an independent raw AUXADC read may consume readiness, in addition to the
 functional specification's AUTOSET trigger claim. Neither document establishes
 that thermal measurement-register reads share that behavior. The reviewed
@@ -100,7 +100,7 @@ AW9523B p.11 describes port-specific interrupt clearing by reading the affected
 input port and an 8 microsecond input deglitch filter. The latter is not measured
 keyboard-contact debounce. A future IRQ experiment must distinguish input
 change, interrupt delivery and acknowledgement while preserving the working
-[GPIO/matrix polling path](../../docs/hardware/keyboard.md).
+[GPIO/matrix polling path](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/keyboard.md).
 
 FUSB301A register 0x13 is read-clear; device ID 0x01 and status/type 0x11/0x12
 are separately described. A broad register dump could consume an attach/detach
@@ -145,7 +145,7 @@ controller (TDDI), with 1080RGB x 2280 capacity. The community inventory's claim
 that the vendor name denotes only touch cannot exclude a shared display IC.
 Conversely this brochure cannot prove the named Gemini contains that part, nor
 can its catalog dimensions replace this device's 1080x2160 panel geometry.
-The [existing panel contradiction](../../docs/hardware/gemini-gemian-baseline.md)
+The [existing panel contradiction](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md)
 remains unresolved: this unit's active NVT touch and software-selected NT36672
 LCM differ from the other unit's reported Solomon evidence. A future identity
 experiment must separately attribute display DCS and touch-bus responses.
@@ -156,7 +156,7 @@ Part 1 p.288 labels R19_LOCK as controlling region 1 and R23_LOCK as controlling
 region 20; the field names and prose disagree. These are visible source errors,
 not extraction artifacts. EMI range/policy descriptions and searches did not
 establish priority for overlapping regions 18/23 or CONSYS master-domain
-assignment. Existing [Wi-Fi ownership gates](../../docs/hardware/mt6797-wifi.md)
+assignment. Existing [Wi-Fi ownership gates](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-wifi.md)
 therefore remain. The already used ADDR2 bit-32 description on pp.418-419 does
 not establish the bus alias or DMA mask.
 
@@ -188,7 +188,7 @@ provenance; this downloaded moving-branch file does not replace them.
 At review time the collection narrowed diagnostics, display identity and
 power/IRQ contracts without resolving the then-open Wi-Fi EMI blocker.
 Subsequent work is linked in the reconciliation above. Current follow-up
-belongs in the [roadmap](../../docs/ROADMAP.md); this restoration changes no
+belongs in the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md); this restoration changes no
 implementation, manifest, profile or hardware-support claim.
 
 ## Validation

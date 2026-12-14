@@ -30,7 +30,7 @@ upstream compatible list does not cover it.
 - Mainline Linux 7.1.3: `drivers/input/touchscreen/novatek-nvt-ts.c` and its
   binding.
 - Retained `novatek_ts_fw.bin` (118,784 bytes, private archive).
-- Live baseline: [Gemian hardware baseline](../../docs/hardware/gemini-gemian-baseline.md)
+- Live baseline: [Gemian hardware baseline](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md)
   (NVT-ts at 4/`0x62`, EINT8, trim bytes, event map).
 - Prior record: [input and backlight recovery](../2026-07-12-input-backlight-recovery/README.md),
   including its live NVT identity and firmware-request capture
@@ -104,7 +104,7 @@ regulator rails, and any multitouch behaviour on hardware.
 
 ## Follow-up
 
-- Durable summary: [Gemini touchscreen](../../docs/hardware/touchscreen.md).
+- Durable summary: [Gemini touchscreen](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/touchscreen.md).
 - Next discriminating step: read the controller's `0x78` parameter block and
   chip-ID byte through the TPD debug interface, then a single-finger event
   capture, before choosing between extending the upstream driver and writing a

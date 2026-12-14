@@ -26,13 +26,13 @@ from the code, not measured.
 
 ## Change
 
-- [0771](../../patches/proposals/0771-dt-bindings-input-gpio-matrix-keypad-add-linux-capsl.patch)
+- [0771](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0771-dt-bindings-input-gpio-matrix-keypad-add-linux-capsl.patch)
   adds `linux,capslock-trigger` to the keypad binding.
-- [0772](../../patches/proposals/0772-Input-matrix_keypad-report-caps-lock-through-an-LED-.patch):
+- [0772](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0772-Input-matrix_keypad-report-caps-lock-through-an-LED-.patch):
   with the property, `matrix_keypad` declares `LED_CAPSL` and passes its state to an
   LED trigger named `<device>-capslock`. The console sends its lock state to keyboards
   that declare `EV_LED`, so the one trigger serves the console too.
-- [0773](../../patches/proposals/0773-arm64-dts-mediatek-gemini-station-follow-caps-lock-f.patch)
+- [0773](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0773-arm64-dts-mediatek-gemini-station-follow-caps-lock-f.patch)
   sets the property on the station keypad and moves `red:indicator-7` from
   `kbd-capslock` to `keyboard-matrix-capslock`.
 - `backlight-policy` restores `keyboard-matrix-capslock` after the screen wakes, and

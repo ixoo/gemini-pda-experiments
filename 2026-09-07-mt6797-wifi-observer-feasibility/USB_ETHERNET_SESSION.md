@@ -97,7 +97,7 @@ the write. No fresh partition backup is made. Successful verification is
 followed by clean shutdown, and the owner selects boot2 physically.
 
 The primary integration coordinator is the sole device custodian. Standing
-[project authorization](../../docs/SAFETY.md#standing-project-device-authorization)
+[project authorization](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md#standing-project-device-authorization)
 covers this reviewed test and return. Before the owner handoff, retain the
 installation receipt, arm both collectors and observe their live process
 handles and readiness messages. Do not request boot2 while preparing them.

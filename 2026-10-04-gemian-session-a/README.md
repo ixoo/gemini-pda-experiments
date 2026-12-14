@@ -2,7 +2,7 @@
 
 Status: charger log and static battery DT subset collected on 2026-10-04.
 The [receipt](results/charger-log-dt.json) owns exact identity, source-script and
-private evidence hashes. The [roadmap](../../docs/ROADMAP.md#current-plan-2026-10-03-review)
+private evidence hashes. The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#current-plan-2026-10-03-review)
 owns remaining order. This is not completion of session A or register admission.
 
 ## Packet and decision branches

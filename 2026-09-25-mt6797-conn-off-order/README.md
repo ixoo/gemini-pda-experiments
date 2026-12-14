@@ -6,7 +6,7 @@ does those two writes in the opposite order. The source and retained-binary
 attribution are in [SPM key and order](../2026-09-05-mt6797-wifi-contract/SPM_KEY_ORDER.md)
 and [retained SPM attribution](../2026-09-05-mt6797-wifi-contract/RETAINED_SPM_ATTRIBUTION.md).
 
-The [proposal](../../patches/proposals/0002-pmdomain-mediatek-conn-off-clock-before-reset.patch)
+The [proposal](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0002-pmdomain-mediatek-conn-off-clock-before-reset.patch)
 adds `MTK_SCPD_CLK_OFF_BEFORE_RESET` to the existing provider. It changes only
 the ordering of those two control-register writes when a domain explicitly
 selects the capability. No SoC domain selects it, and this proposal does not

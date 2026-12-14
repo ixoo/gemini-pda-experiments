@@ -18,7 +18,7 @@ What does the stock software actually do to bring up and drive the Gemini's
 internal display, from the loader through the Gemian kernel, and what does
 mainline Linux 7.1.3 still lack beyond the loader-retained `simplefb` console?
 The roadmap's
-[native display step](../../docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)
+[native display step](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)
 lists four blockers: a contradictory panel identity (NT36672 versus SSD2092),
 an unidentified bias chip, an unproved reset path and an unresolved display-PWM
 clock contract. This record re-reads the public vendor kernel, the public
@@ -35,7 +35,7 @@ with its [PWM oscillator follow-up](../2026-09-07-mt6797-display-upstream-archit
 the [LK framebuffer console recovery](../2026-07-15-display-console-recovery/README.md),
 the [MM root clock retention test](../2026-07-16-simplefb-mm-root-retention/README.md),
 the [MMSYS routing recovery](../2026-07-12-mt6797-mmsys-routing-recovery/README.md)
-and the [live resource map](../../docs/hardware/mt6797-live-resource-map.md).
+and the [live resource map](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-live-resource-map.md).
 
 ## Inputs
 
@@ -142,7 +142,7 @@ security policy, not byte for byte; conclusions that depend on LK behaviour
   ([panel `runtime-summary.txt`](../2026-07-11-gemini-panel-recovery/results/runtime-summary.txt)).
   The panel scans out portrait 1080x2160 in all cases; the rotation is applied
   by the compositor (vendor) or by `fbcon=rotate:3` (local handoff profile,
-  [`gemini-fbcon-rotation.fragment`](../../configs/gemini-fbcon-rotation.fragment)).
+  [`gemini-fbcon-rotation.fragment`](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-fbcon-rotation.fragment)).
   A mainline DRM panel should therefore declare the portrait mode and a
   `rotation` property, not a rotated mode.
 
@@ -249,7 +249,7 @@ security policy, not byte for byte; conclusions that depend on LK behaviour
   1 ms, divider and PCW writes, optional SSC (disabled by F13),
   `SDM_FRA_EN = 1`, per-lane `LDOOUT_EN`, then PLL enable
   (`ddp_dsi.c` lines 1412–1560).
-  The local [patch 0039](../../patches/v7.1.3/0039-phy-mediatek-add-MT6797-MIPI-DSI-TX-support.patch)
+  The local [patch 0039](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0039-phy-mediatek-add-MT6797-MIPI-DSI-TX-support.patch)
   reproduces this order and the MT6797 field layout (pre-divider bits 3:2,
   post-divider 6:4, S2Q 13:12, PCW latch at `0x60`); mainline's MT8173
   operations write different divider fields
@@ -301,7 +301,7 @@ security policy, not byte for byte; conclusions that depend on LK behaviour
   OVL0 → OVL0-2L → OVL1-2L → COLOR0 → CCORR → AAL → GAMMA → OD → DITHER →
   RDMA0 → bypassed UFOE → DSI0, with MMSYS routing values, 64 reset lines and
   the separate `LCM_RST_B` at `0x150`
-  ([live resource map](../../docs/hardware/mt6797-live-resource-map.md),
+  ([live resource map](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-live-resource-map.md),
   [MMSYS routing recovery](../2026-07-12-mt6797-mmsys-routing-recovery/README.md)).
   The vendor `dispsys` node's clock list names every MM gate plus
   `INFRA_DISP_PWM`, the MM power domain as `DISP_MTCMOS_CLK`, `TOP_MUX_PWM`,
@@ -339,7 +339,7 @@ security policy, not byte for byte; conclusions that depend on LK behaviour
   `/chosen` framebuffer; the working loader-retained console came from
   experiment-level DTB derivatives (the removed prototype 0077 and candidates
   G/H), and the handoff profile selects `FB_SIMPLE` with `clk_ignore_unused`
-  ([`gemini-handoff.fragment` lines 154–156](../../configs/gemini-handoff.fragment),
+  ([`gemini-handoff.fragment` lines 154–156](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-handoff.fragment),
   [MM root retention](../2026-07-16-simplefb-mm-root-retention/README.md)).
   Candidate G (PWM clock only) lost the picture after one to two seconds;
   candidate H added `CLK_TOP_MUX_MM`. So the minimum retained set is the MM
@@ -387,7 +387,7 @@ security policy, not byte for byte; conclusions that depend on LK behaviour
   binding nevertheless requires `main` and `mm`
   ([`mediatek,pwm-disp.yaml` lines 48–64](https://github.com/gregkh/linux/blob/v7.1.3/Documentation/devicetree/bindings/pwm/mediatek,pwm-disp.yaml#L48-L64)).
   This is the source-level evidence the architecture refresh asked for before
-  accepting [patch 0044](../../patches/v7.1.3/0044-pwm-mediatek-add-MT6797-display-PWM-support.patch)'s
+  accepting [patch 0044](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0044-pwm-mediatek-add-MT6797-display-PWM-support.patch)'s
   optional-`mm` change; what it does not settle is the ULPOSC lifetime (F25).
 - **F25. The PWM source is the uncalibrated ULPOSC, selected and powered
   outside the clock framework.** Board selector 0 maps to `ULPOSC_D8`
@@ -414,14 +414,14 @@ security policy, not byte for byte; conclusions that depend on LK behaviour
   → page-table init → exit-sleep 120 ms → display-on 100 ms
   ([`panel-novatek-nt36672e.c` lines 16–20, 360–470 and 483–560](https://github.com/gregkh/linux/blob/v7.1.3/drivers/gpu/drm/panel/panel-novatek-nt36672e.c#L360-L470),
   [`novatek,nt36672e.yaml`](https://github.com/gregkh/linux/blob/v7.1.3/Documentation/devicetree/bindings/display/panel/novatek,nt36672e.yaml)).
-  The local [patch 0043](../../patches/v7.1.3/0043-drm-panel-novatek-nt36672e-add-gemini-descriptor.patch)
+  The local [patch 0043](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0043-drm-panel-novatek-nt36672e-add-gemini-descriptor.patch)
   adds `planet,gemini-pda-nt36672` with `outp`/`outn` supplies, the vendor
   delays (20/10/10/20 ms power and reset, 50/120 ms off, 120/10 ms on), a
   138.839 MHz 1174x2188 mode and the 165-write table. Given F15, its mode
   clock implies 833 Mbit/s per lane, 5.3 % below the vendor's 880 Mbit/s
   (H3). Its `vddi`-less supply set matches F10.
 - **F27. No MT6797 or Gemini display consumer is enabled in the current
-  tree.** The board DT ([patch 0020](../../patches/v7.1.3/0020-arm64-dts-mediatek-add-Planet-Gemini-PDA.patch))
+  tree.** The board DT ([patch 0020](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0020-arm64-dts-mediatek-add-Planet-Gemini-PDA.patch))
   has no panel, bias, backlight or framebuffer node; I2C1 (bias chip at `0x3e`,
   [mainline `mt6797.dtsi` line 300](https://github.com/gregkh/linux/blob/v7.1.3/arch/arm64/boot/dts/mediatek/mt6797.dtsi#L300))
   is disabled; every SoC display node from patches 0030, 0040, 0042 and 0044 is

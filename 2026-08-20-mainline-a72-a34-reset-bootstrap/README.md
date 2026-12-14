@@ -82,7 +82,7 @@ LK preservation and reset-class semantics.
 ## Follow-up
 
 The authoritative order remains in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md). After the audit commit is signed and
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). After the audit commit is signed and
 pushed, generate the single logical evaluator patch from the exact Buildbox
 source, validate it, add the default-off source and KUnit profiles, sign and
 push, then run the Buildbox-only compile and focused QEMU proof.

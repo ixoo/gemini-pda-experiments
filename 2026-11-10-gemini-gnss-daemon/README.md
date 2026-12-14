@@ -28,7 +28,7 @@ browsers). There is no Gemini-specific client interface.
 And on switching it: "I don't want the gnss to be up by default, only when activated in noctalia
 (if possible)".
 
-Nothing did. With [0636](../../patches/proposals/0636-gnss-mt6797-boot-the-DSP-from-its-firmware-file.patch),
+Nothing did. With [0636](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0636-gnss-mt6797-boot-the-DSP-from-its-firmware-file.patch),
 opening `/dev/gnss0` boots the DSP, and
 [gnss-minihost.c](../2026-11-01-gemini-gnss-stock-trace/gnss-minihost.c) only feeds it and records
 what it sends. Positions came only from offline solvers run on private captures.
@@ -36,7 +36,7 @@ what it sends. Positions came only from offline solvers run on private captures.
 ## What it is
 
 [gnss-mt6797d](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-11-10-gemini-gnss-daemon/gnss-mt6797d), Python 3 with the standard library only, written from the protocol
-facts in [the driver notes](../../docs/hardware/gemini-gnss-driver.md); it contains no vendor code.
+facts in [the driver notes](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gnss-driver.md); it contains no vendor code.
 
 - **Host side:** opens `/dev/gnss0`, sends the setup commands, then each second the frames
   `gnss-minihost.c` sends. Time comes from the system clock, as before.

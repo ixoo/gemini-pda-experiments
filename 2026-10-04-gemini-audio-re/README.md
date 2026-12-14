@@ -18,13 +18,13 @@ What does the stock Gemian kernel actually do to play and record audio on the
 Gemini, which board parts sit between the MT6351 codec and the speakers,
 headphone jack and microphones, and what does that imply for a mainline
 description? The roadmap's
-[audio step](../../docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps) listed
+[audio step](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps) listed
 two unknowns: the speaker amplifier at I2C0 `0x31` and the jack-detection
 wiring. This record answers what the public vendor source can answer, separates
 verified facts from hypotheses, and ranks the hypotheses by how they should be
 tested. It changes no patch, profile, candidate or device state.
 
-Durable summary: [Gemini audio input and output](../../docs/hardware/gemini-audio.md).
+Durable summary: [Gemini audio input and output](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-audio.md).
 
 Earlier records own the live observations this builds on: the
 [audio AFE recovery](../2026-07-12-audio-afe-recovery/README.md) (live card
@@ -32,7 +32,7 @@ and PCM inventory, AFE node, mainline reuse boundary), the
 [audio architecture refresh](../2026-09-07-mt6797-audio-upstream-architecture/README.md)
 (AFE binding topic), the [PMIC recovery](../2026-07-11-mt6351-pmic-recovery/README.md)
 (MT6351 E2, EINT176, interrupt snapshot) and the
-[Gemian baseline](../../docs/hardware/gemini-gemian-baseline.md) (live I2C
+[Gemian baseline](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md) (live I2C
 inventory). PMIC basics (MFD, IRQ domain, regulators) are being handled in
 another investigation and are only referenced here.
 
@@ -225,7 +225,7 @@ disagree, the live capture wins.
   `speaker_amp`, which the public DTS lacks and no live driver binds.** The
   live client list shows `0-0031:speaker_amp/unbound`
   ([I2C reuse audit](../2026-07-14-upstream-mt6797-coverage-audit/results/i2c-mt6797-controller-reuse-20260714.txt),
-  [baseline table](../../docs/hardware/gemini-gemian-baseline.md#live-i2c-inventory)),
+  [baseline table](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md#live-i2c-inventory)),
   while the public `i2c0@11007000` holds only `bq24261@6b` and `mt6306@64`
   (`aeon6797_6m_n.dts` lines 46–53).
   An OF-instantiated I2C client is named from the compatible's suffix, so
@@ -275,7 +275,7 @@ disagree, the live capture wins.
   (`accdet.c` lines 1638–1639),
   which are `MT6351_IRQ_ACCDET` and `MT6351_IRQ_ACCDET_EINT` (indices 12 and
   13, `MT6351_IRQ_ACCDET_NEGV` 14) in the local
-  [patch 0010](../../patches/v7.1.3/0010-mfd-mt6397-add-MT6351-core-and-interrupt-support.patch)
+  [patch 0010](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0010-mfd-mt6397-add-MT6351-core-and-interrupt-support.patch)
   enumeration. The AP-EINT setup (`accdet_setup_eint`, lines 579–633) and the
   DTS state `accdet_pins_eint_as_int` on **GPIO92/EINT15**
   (`aeon6797_6m_n.dts` lines 719–726)
@@ -332,7 +332,7 @@ disagree, the live capture wins.
   `/proc/headphone_cs` (lines 5570–5617). The code style differs from the
   surrounding MediaTek code, so these are board-vendor additions. GPIO234–237
   are also the `SPI1_*_B` pads recorded in the
-  [resource map](../../docs/hardware/mt6797-live-resource-map.md), so SPI1
+  [resource map](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-live-resource-map.md), so SPI1
   and this use are mutually exclusive on the Gemini. Their electrical target
   (an analog switch, a mic-line switch, a jack-side amplifier enable) is not
   recorded anywhere public.
@@ -378,9 +378,9 @@ disagree, the live capture wins.
   there is no MT6351 ACCDET driver. Upstream `mediatek,mt6397.yaml` lists
   only `mt6358/mt6359/mt6397/mt6366` audio-codec children
   ([lines 110–126](https://github.com/gregkh/linux/blob/v7.1.3/Documentation/devicetree/bindings/mfd/mediatek,mt6397.yaml#L110-L126));
-  local [patch 0008](../../patches/v7.1.3/0008-dt-bindings-mfd-mediatek-add-MT6351-PMIC.patch)
+  local [patch 0008](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0008-dt-bindings-mfd-mediatek-add-MT6351-PMIC.patch)
   adds `mediatek,mt6351-sound` there and
-  [patch 0010](../../patches/v7.1.3/0010-mfd-mt6397-add-MT6351-core-and-interrupt-support.patch)
+  [patch 0010](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0010-mfd-mt6397-add-MT6351-core-and-interrupt-support.patch)
   adds the `mt6351-sound` MFD cell.
 - **F16. The current Gemini build carries the modules but no graph.**
   `configs/gemini.fragment` selects `CONFIG_SND_SOC_MT6797=m` and
@@ -558,7 +558,7 @@ Further offline closures from the same review:
   GPIO243/244 low. System suspend saves the analogue state, turns off the codec
   output paths and gates the AFE clocks, then restores on resume. The durable
   summary is in [Gemini audio input and
-  output](../../docs/hardware/gemini-audio.md#24-output-shutdown-and-idle-behaviour).
+  output](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-audio.md#24-output-shutdown-and-idle-behaviour).
 - The live Gemian `dmesg` confirms the ACCDET configured values
   (`mid-Key=80`, `up=220`, `down=400`, `pwm_width=500`, `pwm_thresh=500`) and
   the efuse offset (`0xffffff80`, `-2`). These are configured values, not an

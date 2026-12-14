@@ -29,7 +29,7 @@ missing from the shared Linux device-tree node?
 - Refreshed read-only capture: `artifacts/device-inventory/20260714-live/watchdog.txt`
   (SHA-256 `87110c1907b2707e5e2224669d135fa4b1b5f4323abff7e32c1b74980cdbfb16`,
   Git-ignored and mode 0600).
-- Board DTS change: [`0053-arm64-dts-mediatek-gemini-add-toprgu-watchdog-irq.patch`](../../patches/v7.1.3/0053-arm64-dts-mediatek-gemini-add-toprgu-watchdog-irq.patch).
+- Board DTS change: [`0053-arm64-dts-mediatek-gemini-add-toprgu-watchdog-irq.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0053-arm64-dts-mediatek-gemini-add-toprgu-watchdog-irq.patch).
 
 ## Safety assessment
 
@@ -176,8 +176,8 @@ generic MMIO watchdog; it does not guess a different polarity. See the
 
 - [Mainline watchdog design result](results/mt6797-watchdog-mainline-design.md)
 - [Source audit output](results/mt6797-watchdog-source-audit.txt)
-- [Hardware support matrix](../../docs/HARDWARE_SUPPORT.md)
-- [Live resource map](../../docs/hardware/mt6797-live-resource-map.md)
+- [Hardware support matrix](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md)
+- [Live resource map](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-live-resource-map.md)
 - [Candidate L registration audit](../2026-07-17-uart-pstore-observability/results/watchdog-registration-audit-20260718.txt)
 
 The next test is a mainline boot with an explicit watchdog safety decision:

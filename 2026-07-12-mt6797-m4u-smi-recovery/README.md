@@ -406,9 +406,9 @@ handover faults, and the RTC alarm as a wake source under SPM sleep.
 
 ## The splash mapping (image 149, predeclared 2026-12-10)
 
-**Change.** [1038](../../patches/v7.3.8/1038-iommu-mediatek-honour-device-tree-reserved-regions.patch)
+**Change.** [1038](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1038-iommu-mediatek-honour-device-tree-reserved-regions.patch)
 makes `mtk_iommu` append the generic device-tree reserved regions, as the Arm SMMU
-drivers do. [1039](../../patches/v7.3.8/1039-arm64-dts-mediatek-gemini-pda-map-the-splash-for-OVL.patch)
+drivers do. [1039](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1039-arm64-dts-mediatek-gemini-pda-map-the-splash-for-OVL.patch)
 gives OVL0 a 1:1 mapping of the splash (`0x7dfb0000`, `0x1f90000` bytes) through
 `iommu-addresses`. The mapping hangs off the existing `simple-framebuffer` node, not a
 `/reserved-memory` entry: the retained loader appends its own splash reservation
@@ -511,7 +511,7 @@ and never stops it, since a cold start leaves it idle. Under the loader OVL0 is
 still enabled and streaming the splash. On image 148 the M4U faults abort those
 reads before the reset; on image 150 the reads succeed, so the reset lands on a
 busy engine [I, moderate: from the source and the zero OVL0 interrupts, not
-measured]. [1040](../../patches/v7.3.8/1040-drm-mediatek-stop-a-loader-s-running-overlay-at-prob.patch)
+measured]. [1040](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1040-drm-mediatek-stop-a-loader-s-running-overlay-at-prob.patch)
 clears OVL0's enable bit at probe, next to 0681's interrupt quiesce and behind
 the same open-gate check. Profile `mt6797-a53-station-m4u-splash` is the station
 profile plus 1039 and 1040; `mt6797-a53-station-dvfs` is unchanged.
@@ -720,7 +720,7 @@ That change goes into the station series, and its boots will confirm or
 reopen the stall.
 
 **1040 now drains the overlay (2026-12-11).**
-[1040](../../patches/v7.3.8/1040-drm-mediatek-stop-a-loader-s-running-overlay-at-prob.patch)
+[1040](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1040-drm-mediatek-stop-a-loader-s-running-overlay-at-prob.patch)
 still clears the enable bit at probe. On MT6797 it now also polls the
 flow-control state until it reads idle or wait-for-frame-start, with up to 50 ms
 and a warning on timeout. 1042 and the `mt6797-a53-station-ovl-diag` profile are

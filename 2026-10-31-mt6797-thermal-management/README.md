@@ -159,7 +159,7 @@ tuple fields.
 
 ## Follow-up
 
-- Durable summary: [MT6797 thermal management and calibration](../../docs/hardware/mt6797-thermal-management.md).
+- Durable summary: [MT6797 thermal management and calibration](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-thermal-management.md).
 - Support matrix: observation stays `partial`; no trip, cooling or suspend
   claim is added.
 - Next discriminating work: confirm the shipped DTB compatibles and the

@@ -9,7 +9,7 @@ policies and reached carrier, but that does not prove the AP can write the
 mainline reservation or that the CONSYS master can fetch it. This proposal
 measures the AP copy/readback step; it never starts firmware.
 
-[Patch 0044](../../patches/proposals/0044-soc-mediatek-copy-bounded-MT6797-WLAN-EMI.patch)
+[Patch 0044](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0044-soc-mediatek-copy-bounded-MT6797-WLAN-EMI.patch)
 extends the named one-shot owner, not the default board profile. The
 `mt6797-a53-wifi-emi-copy-probe` profile adds one DT flag to the already tested
 power/reset/HIF/EMI gates. In the same boot it requires the selector, nonzero

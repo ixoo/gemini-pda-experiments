@@ -22,7 +22,7 @@ span the entire lifetime. The caller runs reviewed BTIF setup once, then checked
 chip, HW and ROM reads in order. Separate persistent records retain all counters
 and bounded raw bytes after IRQ retirement.
 
-This implements the [current plan's](../../docs/ROADMAP.md#current-plan-2026-10-03-review)
+This implements the [current plan's](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#current-plan-2026-10-03-review)
 identity measurement only. The re-triggerable common-init executor remains the
 next implementation step after the tuple is measured.
 

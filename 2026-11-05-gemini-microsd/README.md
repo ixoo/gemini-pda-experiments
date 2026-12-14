@@ -10,7 +10,7 @@
 | Device variant | Planet Computers Gemini PDA, MT6797X, boot2 station |
 | Date(s) | 2026-11-05 |
 | Investigator(s) | project session, device custody with the custodian session |
-| Tracking issue | microSD, listed as not started in [hardware support](../../docs/HARDWARE_SUPPORT.md) |
+| Tracking issue | microSD, listed as not started in [hardware support](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md) |
 
 ## Question or hypothesis
 
@@ -29,12 +29,12 @@ its microSD follow-ups. None of these is a mainline microSD observation.
 
 | Fact | Kind | Source |
 | --- | --- | --- |
-| MSDC1 at `0x11240000`, SPI 80; clocks `infra_msdc1` (parent `msdc30_1_sel`), AXI and the MSDC30_1 mux | in the SoC node from patch 0018, disabled | [0018](../../patches/v7.1.3/0018-arm64-dts-mediatek-mt6797-add-MSDC-controllers.patch) |
-| `mediatek,mt6797-mmc` compatible data | used by the eMMC on every station boot | [0017](../../patches/v7.1.3/0017-mmc-mtk-sd-add-MT6797-support.patch) |
+| MSDC1 at `0x11240000`, SPI 80; clocks `infra_msdc1` (parent `msdc30_1_sel`), AXI and the MSDC30_1 mux | in the SoC node from patch 0018, disabled | [0018](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0018-arm64-dts-mediatek-mt6797-add-MSDC-controllers.patch) |
+| `mediatek,mt6797-mmc` compatible data | used by the eMMC on every station boot | [0017](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0017-mmc-mtk-sd-add-MT6797-support.patch) |
 | Under Gemian, MSDC1 empty: 0 Hz, 1 bit, power off, 3.3 V reset state, no interrupts | observed, 2026-07 | [runtime summary](../2026-07-12-mt6797-msdc-recovery/results/runtime-summary.txt) |
 | Vendor card supply VMCH, I/O supply VMC, both requested at 3.0 V | vendor source and retained kernel | [contract](../2026-07-12-mt6797-msdc-recovery/MICROSD_CONTRACT.md#power-ownership) |
 | Card detect GPIO67, vendor reads high as present | vendor DTB and retained kernel; the switch's polarity is not measured | [contract](../2026-07-12-mt6797-msdc-recovery/MICROSD_CONTRACT.md#card-detection) |
-| GPIO67 reaches EINT6 in mode 1 | patch 0377, in the station series | [0377](../../patches/proposals/0377-pinctrl-mediatek-mt6797-use-the-EINT-mux-mode-on-ded.patch) |
+| GPIO67 reaches EINT6 in mode 1 | patch 0377, in the station series | [0377](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0377-pinctrl-mediatek-mt6797-use-the-EINT-mux-mode-on-ded.patch) |
 | GPIO129-134 are CMD, DAT0-3, CLK, function 1 | vendor GPIO table, matches upstream pin functions | [pads](../2026-07-12-mt6797-msdc-recovery/MICROSD_PADS.md#field-map) |
 | The vendor probe nudges the VMCH and VMC trim fields and sets a pad bias field; upstream does neither | retained kernel | [power](../2026-07-12-mt6797-msdc-recovery/MICROSD_POWER.md), [pads](../2026-07-12-mt6797-msdc-recovery/MICROSD_PADS.md#boundaries-a-direct-table-port-would-miss) |
 | The upstream regulator operations leave the trim bits as they find them | source | [power](../2026-07-12-mt6797-msdc-recovery/MICROSD_POWER.md#the-standard-regulator-operations-preserve-trim-bits) |
@@ -46,7 +46,7 @@ topics from 2026-09-09 are against 7.3-rc1 and are not in the station series.
 
 ## The change
 
-[0579](../../patches/proposals/0579-arm64-dts-mediatek-gemini-station-describe-the-micro.patch),
+[0579](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0579-arm64-dts-mediatek-gemini-station-describe-the-micro.patch),
 one DT change to `mt6797-gemini-pda-station.dts`, appended to `patches/series` and
 `patches/series-a53-station`. No driver, clock or regulator code was missing.
 
@@ -282,7 +282,7 @@ VMCH off the pin can't go high.
 
 ### T1c (predeclared)
 
-[0580](../../patches/proposals/0580-arm64-dts-mediatek-gemini-station-keep-the-microSD-c.patch)
+[0580](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0580-arm64-dts-mediatek-gemini-station-keep-the-microSD-c.patch)
 adds `regulator-always-on` to VMCH at 3.0 V, as the vendor leaves it. The MMC core
 still asks for and releases VMCH around a card; the core just never turns it off.
 VMC is unchanged.
@@ -415,7 +415,7 @@ comparison against known contents.
 
 ### T3, SD high speed (predeclared)
 
-[0606](../../patches/proposals/0606-arm64-dts-mediatek-gemini-station-run-the-microSD-sl.patch)
+[0606](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0606-arm64-dts-mediatek-gemini-station-run-the-microSD-sl.patch)
 adds `cap-sd-highspeed` and raises `max-frequency` from 25 to 50 MHz. Signalling stays
 at 3.3 V, with no UHS mode, so no 1.8 V switch and no tuning.
 
@@ -520,7 +520,7 @@ UHS: 1.8 V signalling, SDR50 or SDR104, and tuning.
 
 Two cards hit the 4-bit, 48 MHz bus limit at SD high speed. The next step up is UHS.
 
-[0609](../../patches/proposals/0609-arm64-dts-mediatek-gemini-station-allow-UHS-SDR50-on.patch)
+[0609](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0609-arm64-dts-mediatek-gemini-station-allow-UHS-SDR50-on.patch)
 makes these changes:
 
 - VMC's range is now 1.8 to 3.0 V. For 3.3 V signalling the MMC core asks
@@ -655,11 +655,11 @@ one go. Each one, and what this image does about it:
 
 | Gap | Change | Patch |
 | --- | --- | --- |
-| eMMC at 25 MHz legacy timing | HS and HS200 at up to 200 MHz, 8 bits, 1.8 V (VIO18). The mux keeps the firmware's parent | [0615](../../patches/proposals/0615-arm64-dts-mediatek-gemini-station-run-the-eMMC-at-HS.patch) |
-| microSD SDR104 | `sd-uhs-sdr104`, `max-frequency` 200 MHz, MSDC30_1 reparented to `msdcpll_d2`, the vendor's 200 MHz source. `msdcpll` and the eMMC's mux are untouched | [0614](../../patches/proposals/0614-arm64-dts-mediatek-gemini-station-allow-UHS-SDR104-o.patch) |
+| eMMC at 25 MHz legacy timing | HS and HS200 at up to 200 MHz, 8 bits, 1.8 V (VIO18). The mux keeps the firmware's parent | [0615](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0615-arm64-dts-mediatek-gemini-station-run-the-eMMC-at-HS.patch) |
+| microSD SDR104 | `sd-uhs-sdr104`, `max-frequency` 200 MHz, MSDC30_1 reparented to `msdcpll_d2`, the vendor's 200 MHz source. `msdcpll` and the eMMC's mux are untouched | [0614](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0614-arm64-dts-mediatek-gemini-station-allow-UHS-SDR104-o.patch) |
 | "assuming write-enable" at each insert | `disable-wp` | 0614 |
-| MSDC1 pads left as the firmware set them | MT6797 pinctrl gains input-enable, TDSEL, RDSEL, drive (2-16 mA) and PUPD/R0/R1 fields for GPIO129-134 | [0612](../../patches/proposals/0612-pinctrl-mediatek-mt6797-describe-the-MSDC1-pad-field.patch) |
-| | The DT then sets the vendor's values: CMD and DAT pulled up (R0), CLK pulled down (R1), TDSEL `0xc`. At 3.3 V, 14 mA and RDSEL `0xc`; in the UHS state, CMD/DAT 8 mA, CLK 10 mA, RDSEL 0 | [0613](../../patches/proposals/0613-arm64-dts-mediatek-gemini-station-set-the-microSD-pa.patch) |
+| MSDC1 pads left as the firmware set them | MT6797 pinctrl gains input-enable, TDSEL, RDSEL, drive (2-16 mA) and PUPD/R0/R1 fields for GPIO129-134 | [0612](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0612-pinctrl-mediatek-mt6797-describe-the-MSDC1-pad-field.patch) |
+| | The DT then sets the vendor's values: CMD and DAT pulled up (R0), CLK pulled down (R1), TDSEL `0xc`. At 3.3 V, 14 mA and RDSEL `0xc`; in the UHS state, CMD/DAT 8 mA, CLK 10 mA, RDSEL 0 | [0613](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0613-arm64-dts-mediatek-gemini-station-set-the-microSD-pa.patch) |
 | exFAT for SDXC cards | `CONFIG_EXFAT_FS=m` with UTF-8 names (`NLS_UTF8=y`) in the station fragment | config |
 
 **Left out, with reasons:**
@@ -1060,7 +1060,7 @@ unless the scan change isn't enough. The pass maps come from one Gemian boot and
 shift between boots; that's why the margin matters.
 
 **Change.**
-[0625](../../patches/proposals/0625-arm64-dts-mediatek-gemini-station-scan-all-eMMC-HS20.patch)
+[0625](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0625-arm64-dts-mediatek-gemini-station-scan-all-eMMC-HS20.patch)
 sets `mediatek,tuning-step = <64>` on the station's `mmc0`. It's DT only, so it needs
 an image.
 
@@ -1468,7 +1468,7 @@ matters, where mainline's is 384 MHz.
 The owner chose HS400 over stepping down to HS (52 MHz).
 
 **Change.**
-[0627](../../patches/proposals/0627-arm64-dts-mediatek-gemini-station-run-the-eMMC-at-HS.patch)
+[0627](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0627-arm64-dts-mediatek-gemini-station-run-the-eMMC-at-HS.patch)
 adds `mmc-hs400-1_8v` and `hs400-ds-delay = <0x1401d>` to the station's `mmc0`. It
 keeps 0625's 64-cell HS200 scan and corrects its comment.
 
@@ -1659,7 +1659,7 @@ analysis only; no device test has run.
 - `mmc_power_cycle` cannot remove the card's power on this board:
   - `mtk-sd` powers off by setting `vmmc` to 0 and disabling `vqmmc` (VMC).
   - The station DT's `vmmc` is VMCH, marked `regulator-always-on` by
-    [0580](../../patches/proposals/0580-arm64-dts-mediatek-gemini-station-keep-the-microSD-c.patch),
+    [0580](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0580-arm64-dts-mediatek-gemini-station-keep-the-microSD-c.patch),
     because card detect reads wrong with VMCH off.
   - So the "power cycle" only drops VMC (I/O) for about 2 ms, and the card stays
     powered. That fits a card that answers but never finishes power-up, and that
@@ -1775,7 +1775,7 @@ in, so they say nothing about the hang itself.
 
 **Recovery: a real power cycle.**
 
-[0758](../../patches/proposals/0758-mmc-mtk-sd-power-the-card-off-for-real-through-a-car.patch)
+[0758](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0758-mmc-mtk-sd-power-the-card-off-for-real-through-a-car.patch)
 lets an `mtk-sd` slot name the supply that card detect needs, as `cd-supply`:
 - The host enables it at probe and holds it, so card detect keeps working with the
   card powered off.
@@ -1784,7 +1784,7 @@ lets an `mtk-sd` slot name the supply that card detect needs, as `cd-supply`:
   and logs "card powered off for N ms".
 - `card_off_ms=0` keeps today's behaviour.
 
-[0759](../../patches/proposals/0759-arm64-dts-mediatek-gemini-station-let-the-microSD-sl.patch)
+[0759](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0759-arm64-dts-mediatek-gemini-station-let-the-microSD-sl.patch)
 gives the station's slot VMCH as `cd-supply` and drops 0580's always-on. The two
 patches belong together.
 
@@ -1935,7 +1935,7 @@ delay. Each one, though, slows its tag for the rest of the boot. The eMMC fallba
 seen in T6-T8 at HS200 was probably made worse the same way.
 
 **Change.**
-[0774](../../patches/proposals/0774-mmc-core-start-each-request-in-multi-block-mode.patch)
+[0774](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0774-mmc-core-start-each-request-in-multi-block-mode.patch)
 clears the flags along with the retry count when a request is first issued. A
 requeued request keeps `RQF_DONTPREP`, so it keeps its single-block retry. The
 change is in the MMC core, which is built in, so it needs an image.
@@ -2627,7 +2627,7 @@ read back after writing, and step 1's values were restored before
   CKGEN is fixed at 1 in `msdc_init_hw`.
 
 **Change.**
-[0778](../../patches/proposals/0778-arm64-dts-mediatek-gemini-station-latch-microSD-read.patch)
+[0778](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0778-arm64-dts-mediatek-gemini-station-latch-microSD-read.patch)
 sets `mediatek,latch-ck = <1>` on `mmc1`, so the tuning works from the later
 latch. It's DT only, so it needs an image. Built, not booted.
 
@@ -2727,12 +2727,12 @@ runs. No `mmc1`, I/O, EXT4, `Remounting`, warning or Oops line.
 
 **Change.**
 
-- [0779](../../patches/proposals/0779-dt-bindings-mmc-mtk-sd-add-mediatek-ckgen-delay.patch)
+- [0779](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0779-dt-bindings-mmc-mtk-sd-add-mediatek-ckgen-delay.patch)
   describes `mediatek,ckgen-delay`.
-- [0780](../../patches/proposals/0780-mmc-mtk-sd-let-DT-set-the-CKGEN-delay.patch)
+- [0780](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0780-mmc-mtk-sd-let-DT-set-the-CKGEN-delay.patch)
   has `mtk-sd` read it, keeping one stage when it is absent, so the eMMC's HS400
   is unchanged.
-- [0781](../../patches/proposals/0781-arm64-dts-mediatek-gemini-station-sample-microSD-dat.patch)
+- [0781](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0781-arm64-dts-mediatek-gemini-station-sample-microSD-dat.patch)
   sets it to 0 on `mmc1` and limits the tuning to 32 steps, so that it chooses a
   short delay. 0778's latch stays.
 - Not compiled yet.

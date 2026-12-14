@@ -421,7 +421,7 @@ cleanup=0`: two pages reserved for a station record that the host's own
 encoder refused with -EINVAL were never released, so the failed join
 carried a false debt into its stop. A join command refused before any
 write owes the device nothing.
-[0267](../../patches/proposals/0267-wifi-mt6797-release-the-page-reservation-of-a-refused-join-command.patch)
+[0267](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0267-wifi-mt6797-release-the-page-reservation-of-a-refused-join-command.patch)
 releases the reservation and the credit wait on -EINVAL at every
 join-command send (eight sites: filter, channel, station at states 1 and
 3, BSS, power-management connected, key, channel release), and nowhere

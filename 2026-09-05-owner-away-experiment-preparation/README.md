@@ -44,7 +44,7 @@ The initial preparation design involved documentation only; it performed no
 device access, build, installation or runtime observation. Subsequent milestones
 belong in their own records. Preparation uses the
 [session contract](../DEVICE_SESSION.md) and
-[safety policy](../../docs/SAFETY.md).
+[safety policy](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md).
 
 Future packets must specify finite action/time budgets, refusal conditions,
 receipt-bound boot attribution and reviewed recovery before admission. Preserve
@@ -97,7 +97,7 @@ console and no retained modifier after release.
 
 Prepare a finite owner key sequence, exact input-device/map checks, event
 classifier and synthetic malformed/missing-event cases using the
-[keyboard evidence](../../docs/hardware/keyboard.md). The [packet](keyboard/README.md)
+[keyboard evidence](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/keyboard.md). The [packet](keyboard/README.md)
 owns the proposed sequence, bounds and coverage; actual metadata, delivery and
 session integration remain prerequisites. IRQ/wake, rollover and unknown
 contacts must not be inferred from a map-only pass.
@@ -135,7 +135,7 @@ Each packet must complete its input audit, frozen protocol and decision map,
 offline fixtures, applicable Buildbox/package validation and independent review.
 Only then can it request a device slot through the session contract. Concrete
 invocations and numeric budgets belong in the completed packet before admission.
-The [roadmap](../../docs/ROADMAP.md) alone orders work.
+The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) alone orders work.
 
 ## Observations, analysis and conclusion
 

@@ -37,9 +37,9 @@ commit a plan, publish READY, or admit a late CPU.
 - Final arm64 commit:
   `22942d1697a9506132165ff8bfd30c92d5a5fe1e`, tree
   `c9d028016968c6f5b0439be23e26e55a175b7cbf`.
-- [Patch 0156](../../patches/v7.1.3/0156-lib-buildid-add-an-exact-GNU-note-parser.patch),
+- [Patch 0156](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0156-lib-buildid-add-an-exact-GNU-note-parser.patch),
   SHA-256 `4bdf4f1d264ab3a7a1debaf4a731df9d7edcf6fa292ab72ab0eaabe9c72597b6`.
-- [Patch 0157](../../patches/v7.1.3/0157-arm64-bind-late-CPU-profile-to-kernel-identity.patch),
+- [Patch 0157](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0157-arm64-bind-late-CPU-profile-to-kernel-identity.patch),
   SHA-256 `e184e3c9e04bc51a75001d8dfcdde87ff333dfdab235cf7780dc89f491561950`.
   Both patches use the synthetic non-certifying author
   `Gemini Mainline Project <noreply@invalid>`, contain no `Signed-off-by`, and
@@ -103,8 +103,8 @@ evidence for this experiment.
 - [Mutation transcript](results/mutation-validation-20260805.txt)
 - [Kernel static review](results/kernel-static-review-20260805.txt)
 - [Buildbox package-authority validation](results/buildbox-provenance-validation-20260806.txt)
-- [Patches 0156](../../patches/v7.1.3/0156-lib-buildid-add-an-exact-GNU-note-parser.patch)
-  and [0157](../../patches/v7.1.3/0157-arm64-bind-late-CPU-profile-to-kernel-identity.patch)
+- [Patches 0156](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0156-lib-buildid-add-an-exact-GNU-note-parser.patch)
+  and [0157](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0157-arm64-bind-late-CPU-profile-to-kernel-identity.patch)
 - [Selected series](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/patches/series-a72-reject-gate-a41-kernel-identity)
 - [Selected fragment](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/configs/gemini-a72-a41-kernel-identity.fragment)
 - Parent experiment:
@@ -181,6 +181,6 @@ hardware-support result, or claim that CPU8 or CPU9 can execute safely.
 
 ## Follow-up boundary
 
-[The roadmap](../../docs/ROADMAP.md) alone owns ordered next steps. This source
+[The roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) alone owns ordered next steps. This source
 experiment records a compile-only package validation but does not authorize a
 deployment, CPU_ON request, boot, or device action.

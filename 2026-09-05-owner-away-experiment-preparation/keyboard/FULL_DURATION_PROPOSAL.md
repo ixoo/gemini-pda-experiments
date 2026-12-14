@@ -2,7 +2,7 @@
 
 This supplements [the capture handoff](CAPTURE_RUNTIME_HANDOFF.md). It proposes
 one offline Buildbox measurement; it neither submits that measurement nor enables
-capture. Work ordering remains in [the roadmap](../../../docs/ROADMAP.md).
+capture. Work ordering remains in [the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 ## Exact scope and inputs
 

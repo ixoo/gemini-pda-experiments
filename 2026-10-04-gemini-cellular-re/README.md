@@ -78,7 +78,7 @@ the public board DTS adds no modem, SIM or antenna node at all (F15, F19).
   (defconfig line 243)
   is index 12 of that table, `ulwctg`, matching the `ulwctg` the retained
   header reports. `modem_3_3g_n.img` in the vendor firmware directory
-  ([firmware inventory](../../docs/hardware/firmware.md)) is therefore the
+  ([firmware inventory](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md)) is therefore the
   MD3/C2K fallback name, not the MD1 image the device runs.
 - **F2. LK performs the same load before a mainline kernel.** A validated
   mainline boot on 2026-07-24 logged the LK-added reservation
@@ -117,7 +117,7 @@ the public board DTS adds no modem, SIM or antenna node at all (F15, F19).
   The power-off path disables them in reverse (lines 542–553). The public DT
   marks `vmodem` and `vmd1` `regulator-always-on` with a 0.6–1.39 V range
   (`mt6797.dtsi` lines 439–456).
-  The local [MT6351 regulator patch 0015](../../patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
+  The local [MT6351 regulator patch 0015](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
   already models `buck-vmodem` (`CON0 0x0628`, `CON2 0x062c`), `buck-vmd1`
   (`0x063c`/`0x0640`) and `buck-vsram-md`, so the register numbers agree with
   the vendor comments; hardware-mode `VOSEL_CTRL` and `VSLEEP_EN` are not
@@ -217,7 +217,7 @@ the public board DTS adds no modem, SIM or antenna node at all (F15, F19).
   (`ccci_fsm.c` lines 232–233 and 464–467).
   The stock userspace serves those requests with `ccci_fsd` and starts the
   modem with `ccci_mdinit`; the RIL stack is `mtkrild`/`gsm0710muxd` under
-  Gemian's `ofono` ([vendor userspace](../../docs/hardware/vendor-userspace.md)).
+  Gemian's `ofono` ([vendor userspace](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/vendor-userspace.md)).
   Between HS1 and HS2 the modem reads its NVRAM through that server; no NVRAM
   content is ever handled by the kernel. This fixes the first safe milestone
   for mainline: HS1 proves power, clocks, image placement, CLDMA and the
@@ -269,7 +269,7 @@ the public board DTS adds no modem, SIM or antenna node at all (F15, F19).
 - **F14. The local Gemini DT keeps the two pre-LK CCCI reservations and
   nothing else.** `reserve-memory-ccci_md1` (`0xa100000`, 32 MiB aligned) and
   `reserve-memory-ccci_share` (`0x600000`, 64 MiB aligned), both `no-map`
-  ([patch 0020 lines 120–133](../../patches/v7.1.3/0020-arm64-dts-mediatek-add-Planet-Gemini-PDA.patch));
+  ([patch 0020 lines 120–133](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0020-arm64-dts-mediatek-add-Planet-Gemini-PDA.patch));
   LK removes them and adds the concrete `mblock-5/6/7-ccci` nodes at
   `0x88000000` (6 MiB), `0xb4000000` (160 MiB) and `0xbe000000` (12 MiB)
   (F2, [handoff](../2026-09-07-mt6797-cellular-upstream-architecture/GEMIAN_HANDOFF.md)).
@@ -290,9 +290,9 @@ the public board DTS adds no modem, SIM or antenna node at all (F15, F19).
   `VSIM1`/`VSIM2` are MT6351 LDOs with a 1.7–3.1 V range
   (`mt6797.dtsi` lines 558–569);
   the live Gemian baseline shows both disabled at the PMIC while the modem is
-  idle ([baseline lines 613–614](../../docs/hardware/gemini-gemian-baseline.md)),
+  idle ([baseline lines 613–614](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md)),
   and the local regulator patch already lists `ldo-vsim1`/`ldo-vsim2`
-  ([patch 0015 lines 289–292](../../patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)).
+  ([patch 0015 lines 289–292](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)).
   The modem asks the AP for hot-plug EINT attributes over the RPC port
   (`IPC_RPC_GET_EINT_ATTR_OP`) by looking up DT nodes named
   `MD1_SIM1_HOT_PLUG_EINT`…`MD1_SIM4_HOT_PLUG_EINT` and reading their
@@ -326,7 +326,7 @@ the public board DTS adds no modem, SIM or antenna node at all (F15, F19).
   and its hostless routes wire `PCM_1/2_CAP` to `ADDA_DL` and `ADDA_UL` to
   `PCM_1/2_PB` exactly as the vendor voice path does
   ([`mt6797-dai-hostless.c` lines 19–33](https://github.com/gregkh/linux/blob/v7.1.3/sound/soc/mediatek/mt6797/mt6797-dai-hostless.c#L19-L33)).
-  The local [disabled AFE node patch 0045](../../patches/v7.1.3/0045-arm64-dts-mediatek-mt6797-add-disabled-audio-afe.patch)
+  The local [disabled AFE node patch 0045](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0045-arm64-dts-mediatek-mt6797-add-disabled-audio-afe.patch)
   is therefore the right base; voice needs no new audio driver, only the
   AFE/MT6351 codec bring-up the roadmap's audio step already owns. Which of
   PCM 1 or PCM 2 is the internal modem on this board is a register fact from

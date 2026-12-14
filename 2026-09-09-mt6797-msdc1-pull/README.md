@@ -9,7 +9,7 @@ host checks and isolated Buildbox compilation pass. No device candidate.
 
 ## Changes
 
-The [generic correction](../../patches/upstream-4d7d9486/pinctrl/0005-pinctrl-mediatek-propagate-advanced-pull-errors.patch)
+The [generic correction](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/pinctrl/0005-pinctrl-mediatek-propagate-advanced-pull-errors.patch)
 propagates R0/R1 field errors from `mtk_pinconf_adv_pull_set()` instead of
 reporting success. It preserves successful writes and the existing PUPD
 fallback. An R1 failure can leave the preceding R0 write in place; no rollback
@@ -17,7 +17,7 @@ or atomicity is claimed. Existing consumers relying on silently ignored
 unsupported advanced-pull requests will now receive an error and need review
 before upstream promotion.
 
-The [data patch](../../patches/upstream-4d7d9486/pinctrl/0006-pinctrl-mediatek-MT6797-MSDC1-pull-fields.patch)
+The [data patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/pinctrl/0006-pinctrl-mediatek-MT6797-MSDC1-pull-fields.patch)
 adds the independent GPIO129–134 PUPD, R0 and R1 fields at IOCFG_B offsets
 `0x100`, `0x110` and `0x120`, bits 18–23 respectively. The pull-type table
 selects PUPD/R0/R1 only for these six pins. Existing combo and advanced-pull

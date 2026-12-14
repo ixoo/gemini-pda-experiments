@@ -34,7 +34,7 @@ and consys match C5. The built System.map contains
 `mt6797_ccmp_observe_terminal`; require this symbol on the new live boot in
 addition to deployment/boot identity checks, without publishing its address.
 
-The [compositor](build-ccmp-candidate-6.py) uses real validated package pins.
+The [compositor](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-candidate-6.py) uses real validated package pins.
 The [receipt](results/ccmp-stable-monitor-candidate-6.json) and its
 [runtime copy](runtime-ccmp6/results/candidate.json) are byte-identical.
 All six composed members were independently size/hash/mode verified;
@@ -60,7 +60,7 @@ Use ignored, non-symlink regular files; do not edit the frozen sources or pins.
 C6's `GEMINI_INSTALLER_SOURCE_ROOT` optionally selects that three-file source
 store. `GEMINI_PRIVATE_REPO` retains the actual credential/tool checkout and
 derived `repo_root`. Omitting the optional variable preserves the old lookup.
-The [source test](tests/ccmp6-installer-sources-test.py) checks both defaults,
+The [source test](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp6-installer-sources-test.py) checks both defaults,
 separate roots, unchanged pin/derive functions, altered-byte and symlink
 refusal. No credentials are copied into the source store.
 

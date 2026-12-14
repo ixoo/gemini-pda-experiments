@@ -124,7 +124,7 @@ runtime value on this unit.
 
 ## Follow-up
 
-- Durable summary: [MT6351 PMIC auxiliary ADC](../../docs/hardware/mt6351-pmic-adc.md).
+- Durable summary: [MT6351 PMIC auxiliary ADC](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6351-pmic-adc.md).
 - Next discriminating step: a read-only request on an unused channel with the
   modem ring untouched, after establishing the PMIC-wrapper ownership boundary,
   before any driver or telemetry patch.

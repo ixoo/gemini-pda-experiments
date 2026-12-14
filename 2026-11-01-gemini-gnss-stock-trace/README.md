@@ -49,7 +49,7 @@ Trace `mnld` from outside, with stock software unchanged:
 
 ## Step 0: read-only inspection (no radio action; standing Gemian authorization)
 
-Under the [standing inspection authorization](../../docs/SAFETY.md#standing-gemian-inspection-authorization).
+Under the [standing inspection authorization](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md#standing-gemian-inspection-authorization).
 Verify the OS, kernel and boot identity first. Then record:
 
 - whether `mnld`, `mtk_agpsd`, `MPED` and any FLP client are running (H0 of the
@@ -330,7 +330,7 @@ which host messages the DSP needs.
 ### Decode (2026-11-01)
 
 Offline, from step 3's capture and the decompile of `libmnl`. The format is in the
-[driver document](../../docs/hardware/gemini-gnss-driver.md#dsp-packets-on-the-host-path). No payload is published here;
+[driver document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gnss-driver.md#dsp-packets-on-the-host-path). No payload is published here;
 decoders and field notes are private under `artifacts/gemian-a0b54f1d/gnss-step3/decode/`.
 
 **Correction:** the XOR `0xCA` reading from step 2 was incomplete. The real transform is a rotate right by 3, then XOR `0x59`, which
@@ -442,7 +442,7 @@ script's service stop, with no fault, crash, or connection seen. After the devic
 
 **Checked against a public broadcast navigation file (IGS, BKG mirror):**
 - GPS orbit data decoded from `0xFE2B` equals the broadcast values for satellites 2, 7, 8 and 9. The first pass did not match satellites 1 and 27; the offline analysis below explains both.
-- `0xFE29` holds Doppler, carrier phase and transmit time, and `0xFE3B` holds GLONASS strings. The [driver notes](../../docs/hardware/gemini-gnss-driver.md#dsp-packets-on-the-host-path) carry the layouts.
+- `0xFE29` holds Doppler, carrier phase and transmit time, and `0xFE3B` holds GLONASS strings. The [driver notes](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gnss-driver.md#dsp-packets-on-the-host-path) carry the layouts.
 
 **Inferred:**
 - The date error is in the vendor engine, not the device clock: `libmnl` has a path that adds a fixed 1024 weeks to the 10-bit GPS week, which gives this date. Its link to the NMEA date is not traced. No HAL answered `mnld`'s time requests in these runs, which may matter.
@@ -452,7 +452,7 @@ script's service stop, with no fault, crash, or connection seen. After the devic
 
 No device action. All from the step 5 capture, the decompile, and the public broadcast file. Scripts and intermediate files are private.
 
-**An independent position works.** The raw `0xFE29` fields alone give a position, starting from no prior position or stock output. The [driver notes](../../docs/hardware/gemini-gnss-driver.md#dsp-packets-on-the-host-path) carry the layout.
+**An independent position works.** The raw `0xFE29` fields alone give a position, starting from no prior position or stock output. The [driver notes](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gnss-driver.md#dsp-packets-on-the-host-path) carry the layout.
 
 | Solution | Orbit data | First position | Epochs with a position | Horizontal scatter around its own median (p50, p90) |
 | --- | --- | --- | --- | --- |
@@ -480,7 +480,7 @@ The three medians agree closely with stock's early fixes. The only independent c
 
 ### Boot map (2026-11-01)
 
-No device action. The boot and running sequence from the step 5 capture and `libmnl` is in the [driver notes](../../docs/hardware/gemini-gnss-driver.md#booting-and-running-the-dsp-on-the-host-path). The 61440-byte DSP image that crossed the wire is byte-for-byte inside `libmnl.so` on the device, which settles where this path gets its code. No start is admitted to test it.
+No device action. The boot and running sequence from the step 5 capture and `libmnl` is in the [driver notes](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gnss-driver.md#booting-and-running-the-dsp-on-the-host-path). The 61440-byte DSP image that crossed the wire is byte-for-byte inside `libmnl.so` on the device, which settles where this path gets its code. No start is admitted to test it.
 
 ## Step 6: a minimal host with `mnld` stopped (radio and firmware action; owner approved)
 

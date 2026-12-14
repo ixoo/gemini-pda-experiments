@@ -34,7 +34,7 @@ or PSCI/CPU_ON call. P24 and real provider ownership remain closed.
 
 ## Provenance
 
-- Patch: [0169](../../patches/v7.1.3/0169-arm64-model-dormant-A72-postprovider-preparation.patch)
+- Patch: [0169](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0169-arm64-model-dormant-A72-postprovider-preparation.patch)
 - Prepared source commit: `afdcd6c9f`
 - Parent: [R03/P29 refusal and rollback](../2026-08-05-a72-provider-refusal-rollback/README.md)
 - Contract rows: [P28 phase contract](../2026-08-05-a72-membership-admission-contract/results/phase-contract.tsv)

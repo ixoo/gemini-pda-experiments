@@ -108,7 +108,7 @@ runtime current/voltage measurement in this study.
 
 ## Follow-up
 
-- Durable summary: [Gemini charging](../../docs/hardware/gemini-charging.md).
+- Durable summary: [Gemini charging](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-charging.md).
 - Next discriminating step: read the BQ25896 status/fault registers and the
   battery NTC while charging on the station, then compare against the three
   gates above before any mainline charging patch.

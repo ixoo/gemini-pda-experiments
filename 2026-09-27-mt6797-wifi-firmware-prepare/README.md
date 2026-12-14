@@ -6,7 +6,7 @@ complete image planner but no kernel firmware acquisition. This slice adds that
 missing software boundary without attaching a WLAN child or attempting a
 hardware transition.
 
-The [internal format patch](../../patches/proposals/0027-wifi-mediatek-prepare-immutable-MT6797-firmware.patch)
+The [internal format patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0027-wifi-mediatek-prepare-immutable-MT6797-firmware.patch)
 uses `request_firmware()` for `mediatek/mt6797/WIFI_RAM_CODE_6797`, retains the
 returned immutable buffer with its validated complete plan, and permits only
 descriptive section metadata to escape. Oversize, invalid and unsupported

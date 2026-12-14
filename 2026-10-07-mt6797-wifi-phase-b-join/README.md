@@ -26,7 +26,7 @@ measurement of that early transport failure.
 
 ## Next-stage EAPOL receive preparation
 
-Proposal [0140](../../patches/proposals/0140-wifi-mt6797-decode-clear-EAPOL-receive-layouts.patch)
+Proposal [0140](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0140-wifi-mt6797-decode-clear-EAPOL-receive-layouts.patch)
 adds an original, unlinked decoder needed for the first WPA2 EAPOL-Key receive.
 The management-only parser cannot handle ordinary RX-data packets. The public
 gen3 RXD definitions
@@ -297,14 +297,14 @@ records selected preparation patches, validation and missing join callbacks.
 init at step 5 before any WLAN initialization. [REVIEW_1.md](REVIEW_1.md)
 records the read-only code review that followed. Two patches came out of it:
 
-- [0141](../../patches/proposals/0141-soc-mediatek-tolerate-a-no-source-BTIF-interrupt-during-a-WMT-exchange.patch):
+- [0141](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0141-soc-mediatek-tolerate-a-no-source-BTIF-interrupt-during-a-WMT-exchange.patch):
   the WMT full I/O treats a non-initial BTIF interrupt whose IIR shows "no
   interrupt pending" (bit 0 set, bits 1, 2 and 6 clear) as benign. It counts
   it against the unchanged service and deadline budgets, touches no FIFO or
   register and makes no protocol transition. Every other unexpected cause
   still fails stop. The last IIR and the no-source count are stored and
   printed in the existing common-init failure footer.
-- [0142](../../patches/proposals/0142-wifi-mt6797-release-the-driver-owned-deauthentication-frame-on-teardown.patch):
+- [0142](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0142-wifi-mt6797-release-the-driver-owned-deauthentication-frame-on-teardown.patch):
   `join_close` and the worker's failure path clear `join_internal` under the
   MAC mutex and free the driver-built deauthentication frame with
   `dev_kfree_skb`, returning only mac80211's own frames with

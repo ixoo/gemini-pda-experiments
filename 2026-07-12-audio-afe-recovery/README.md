@@ -241,7 +241,7 @@ reuse-first comparison.
 mainline drivers exist and now build as modules, but no mainline audio DT
 machine card or runtime test has been performed. The current evidence supports
 the disabled-only AFE resource node in
-[patch 45](../../patches/v7.1.3/0045-arm64-dts-mediatek-mt6797-add-disabled-audio-afe.patch),
+[patch 45](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0045-arm64-dts-mediatek-mt6797-add-disabled-audio-afe.patch),
 not an enabled speaker/microphone claim.
 
 ## Follow-up

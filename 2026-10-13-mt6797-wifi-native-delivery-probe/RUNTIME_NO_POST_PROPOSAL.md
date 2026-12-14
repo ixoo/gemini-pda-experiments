@@ -9,7 +9,7 @@ this proposal. Firmware analysis remains held pending this review.
 
 ## Exact body and source for ROOT review
 
-[0195 format-patch](../../patches/proposals/0195-wifi-mt6797-omit-MAC-runtime-success-post-read.patch)
+[0195 format-patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0195-wifi-mt6797-omit-MAC-runtime-success-post-read.patch)
 is one logical change atop C4 source `b5969e62f02486f70fec2f202e21ec3e724286d9`.
 Review source `85d1d6212d24f8c1d53050dcc4be7060820c06af`; only `hif.c`, `hif.h`
 and the two `mac.c` call sites change: 36 additions/12 deletions, including call

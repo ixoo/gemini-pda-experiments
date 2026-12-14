@@ -87,10 +87,10 @@ fields:
 ```
 
 Patch
-[`0086-i2c-mediatek-use-MT8173-data-for-MT6797.patch`](../../patches/v7.1.3/0086-i2c-mediatek-use-MT8173-data-for-MT6797.patch)
+[`0086-i2c-mediatek-use-MT8173-data-for-MT6797.patch`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0086-i2c-mediatek-use-MT8173-data-for-MT6797.patch)
 implements exactly that one source line. The selected
 `observability-fbcon-rotation-keyboard-wrrd` profile appends
-[`configs/gemini-keyboard-wrrd.fragment`](../../configs/gemini-keyboard-wrrd.fragment)
+[`configs/gemini-keyboard-wrrd.fragment`](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-keyboard-wrrd.fragment)
 after the Candidate V keyboard profile; the controller correction remains in
 the patch rather than in board policy.
 

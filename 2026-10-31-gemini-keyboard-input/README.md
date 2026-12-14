@@ -36,7 +36,7 @@ source and independent documentation without new device work.
 - Retained private preloader and LK images; Gemian configuration
   (`CONFIG_MTK_HALL=y`, `CONFIG_AW9523_HALL` enabled in the driver, FB gating
   commented out).
-- Prior evidence: the [keyboard hardware document](../../docs/hardware/keyboard.md)
+- Prior evidence: the [keyboard hardware document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/keyboard.md)
   and its experiment index.
 
 ## Safety assessment
@@ -120,7 +120,7 @@ latency/rollover measurement.
 
 ## Follow-up
 
-- Durable update: [Gemini PDA keyboard](../../docs/hardware/keyboard.md).
+- Durable update: [Gemini PDA keyboard](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/keyboard.md).
 - Next discriminating work: a lid-closed key injection on the station, and an
   IRQ-versus-polling latency comparison, before changing the mainline input
   profile.

@@ -25,7 +25,7 @@ losing any change?
   `92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec`.
 - Input: the 1037 entries of `patches/series-a53-station` at `714b61ca8`
   (510 `v7.1.3/`, 522 `proposals/`, 5 `upstream-4d7d9486/`).
-- Output: 1036 patches in [`patches/v7.3.8/`](../../patches/v7.3.8/); their
+- Output: 1036 patches in [`patches/v7.3.8/`](https://github.com/ixoo/gemini-pda-linux/tree/main/patches/v7.3.8); their
   concatenation hashes to
   `f6aa11c3fab65501d983e833e4e1bd650f01d1495b700acc88408d2a38ac201b`.
 - [`results/origins.tsv`](results/origins.tsv) maps each new patch to the

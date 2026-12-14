@@ -1,6 +1,6 @@
 # Unwired stable-PTK CCMP decision helper — proposal 0190
 
-This [proposal](../../patches/proposals/0190-wifi-mt6797-add-unwired-stable-ptk-rx-decision-helper.patch)
+This [proposal](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0190-wifi-mt6797-add-unwired-stable-ptk-rx-decision-helper.patch)
 is the first **offline code unit**, not receive delivery, a selected kernel
 input or hardware support. Parent is exact ND6 MAC046012/data021798/native-diag905b;
 all existing driver files remain byte-identical. The patch only adds `ccmp-rx.h`,
@@ -77,7 +77,7 @@ requires a separately reviewed retirement/ownership contract.
 
 [C fixture](tests/ccmp-rx-test.c) reuses the actual existing translated-data
 fixture and baseline tests with neutral synthetic addresses/PN; no real keys or
-packet capture. [Runner](tests/run-ccmp-rx-test.py) pins ND6 and verifies every
+packet capture. [Runner](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/run-ccmp-rx-test.py) pins ND6 and verifies every
 existing source byte/file is unchanged and the added header is unwired.
 
 ```sh

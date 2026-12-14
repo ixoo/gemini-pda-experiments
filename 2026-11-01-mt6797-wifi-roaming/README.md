@@ -16,7 +16,7 @@
 
 Can the station move between access points of the owner's network, on request and then by itself,
 without a firmware restart? This is the roaming part of the
-[daily-use plan's phase 4](../../docs/WIFI_DAILY_USE_PLAN.md#4-a-full-day-anywhere). The owner asked
+[daily-use plan's phase 4](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/WIFI_DAILY_USE_PLAN.md#4-a-full-day-anywhere). The owner asked
 for it on 2026-11-01 ("Yes, start roaming").
 
 The supplicant decides when to roam and mac80211 runs the switch. Reading the code showed four gaps
@@ -24,10 +24,10 @@ in the driver:
 
 | Gap | Change | State |
 | --- | --- | --- |
-| Scan while connected | [0430](../../patches/proposals/0430-wifi-mt6797-scan-while-connected.patch) | Already in station images, never run |
-| A reassociation request closed the lifetime | [0456](../../patches/proposals/0456-wifi-mt6797-accept-reassociation.patch) | Compiled |
-| A lifetime only opened after a scan, and the channel changed under the old link's teardown | [0457](../../patches/proposals/0457-wifi-mt6797-join-without-a-scan-once-the-old-link-is.patch) | Compiled |
-| mac80211 refuses a signal threshold on a beacon-filtering interface unless the driver reports it | [0458](../../patches/proposals/0458-wifi-mt6797-report-the-signal-threshold.patch) | Compiled |
+| Scan while connected | [0430](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0430-wifi-mt6797-scan-while-connected.patch) | Already in station images, never run |
+| A reassociation request closed the lifetime | [0456](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0456-wifi-mt6797-accept-reassociation.patch) | Compiled |
+| A lifetime only opened after a scan, and the channel changed under the old link's teardown | [0457](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0457-wifi-mt6797-join-without-a-scan-once-the-old-link-is.patch) | Compiled |
+| mac80211 refuses a signal threshold on a beacon-filtering interface unless the driver reports it | [0458](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0458-wifi-mt6797-report-the-signal-threshold.patch) | Compiled |
 
 All of this is read from the code, not observed on the device. In 0458, how often beacons reach the
 driver on an idle link is unknown, so its events may be slow; its log line carries a sample count.
@@ -159,7 +159,7 @@ The driver refused it. `mt6797_mac_mgd_complete_tx()` requests the cleanup when 
 request completes, so `join_cleanup_requested` is set all through the data phase, and 0430's condition
 could never hold. Every connected scan since 0430 would refuse, on any boot, so 0430's code past that
 check has still never run.
-[0461](../../patches/proposals/0461-wifi-mt6797-admit-a-connected-scan-while-cleanup-is-.patch)
+[0461](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0461-wifi-mt6797-admit-a-connected-scan-while-cleanup-is-.patch)
 tests `join_cleanup_done` instead. The link stayed up, with no restart and no `TX status` lines.
 
 **Stage A, third try: same boot, fresh `mac` `977c2ea5…` (0461), package `c9bd5a47…`, passive scan,
@@ -179,7 +179,7 @@ figures above come from the raw file, recomputed here for replies and gap.
 Not shown:
 - Sequence recycling. The README expected 70 scans to cross it, but no line logs it, and at 2
   commands a scan from 84 the sequence stays under the 230 refusal with or without a recycle.
-  [0462](../../patches/proposals/0462-wifi-mt6797-log-the-connected-scan-s-command-sequenc.patch)
+  [0462](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0462-wifi-mt6797-log-the-connected-scan-s-command-sequenc.patch)
   logs it, so stage B repeats 100 scans.
 - What the firmware sends when it leaves the channel.
 - A clean first join: this is the boot of the first-join restart.
@@ -213,7 +213,7 @@ The scanless join ran, as far as its first command, under a millisecond after th
 returned -EBUSY and ended the lifetime. Read from the code, the command path returns -EBUSY when
 its mutex is busy or, it seems, when the ledger still owes pages; which one is not shown. The re-arm's own
 comment says its last pages may be unreconciled.
-[0463](../../patches/proposals/0463-wifi-mt6797-wait-for-the-ledger-before-a-scanless-jo.patch) waits for the ledger first.
+[0463](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0463-wifi-mt6797-wait-for-the-ledger-before-a-scanless-jo.patch) waits for the ledger first.
 
 Read from these lines:
 - The link went down before mac80211's `disconnect from AP ... for new auth` could print, and there is no
@@ -242,7 +242,7 @@ Causes, from the code:
 - The -16 is less clear. The first try's sequence numbers put the regulatory commands between the re-arm
   and the mask. In roam 2 the mask has no `failed to insert` line after it, so it probably came from a scan,
   which 0463's wait did not cover, rather than the scanless join. Not proven.
-[0464](../../patches/proposals/0464-wifi-mt6797-send-a-reassociation-and-wait-for-idle-b.patch) fixes the first and moves the wait to the start
+[0464](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0464-wifi-mt6797-send-a-reassociation-and-wait-for-idle-b.patch) fixes the first and moves the wait to the start
 shared by scans and scanless joins.
 
 **Stage B, third try: same boot, core `2542c418…`, `mac` `431e5560…` (0464), package `c0ce36aa…`, run by
@@ -261,7 +261,7 @@ Reading of the cause, from the log and the code, not traced on the device: the l
 35 ms of the roam request, with no mac80211 `disconnect from AP` line, and the driver reports a
 connection loss. The supplicant closes the port when it starts a roam, which reaches the driver as
 `AUTHORIZED` to `ASSOC`, and the driver took any downward step as the end of the link. The loss then
-cleared the supplicant's network. [0465](../../patches/proposals/0465-wifi-mt6797-keep-the-link-when-the-supplicant-closes.patch) only stops the data on that step.
+cleared the supplicant's network. [0465](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0465-wifi-mt6797-keep-the-link-when-the-supplicant-closes.patch) only stops the data on that step.
 
 **Stage B, fourth try: same boot, `mac` `1bd1c32b…` (0465), run by the custodian.** 7 of the 40 roams used; one
 roam, and one plain disconnect and reconnect. The roam failed the same way, with `No SSID info found` four
@@ -275,7 +275,7 @@ times, so 0465 alone was not enough.
 
 Reading: the supplicant removes the keys at the start of a roam too, and the driver's teardown after that
 ends in the loss report. The teardown is needed, but the report need not come so soon.
-[0466](../../patches/proposals/0466-wifi-mt6797-hold-the-loss-report-when-the-keys-are-r.patch) holds it for 2 s. If a roam's authentication arrives,
+[0466](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0466-wifi-mt6797-hold-the-loss-report-when-the-keys-are-r.patch) holds it for 2 s. If a roam's authentication arrives,
 mac80211 takes the link down itself and the report is dropped. Otherwise it goes out late.
 
 **Stage B, fifth try: same boot, `mac` `96c7d1f4…` (0466), run by the custodian.** 8 of the 40 roams used; one
@@ -292,7 +292,7 @@ earlier than on the third and fourth tries, so `No SSID` is not yet tested:
 ```
 
 Bit 8 is `join_bss_valid`. mac80211 now sets up the new access point before the re-arm ends, and the re-arm
-clears the record, and would have cleared the secondary channel offset too. [0467](../../patches/proposals/0467-wifi-mt6797-read-the-new-access-point-s-BSS-after-th.patch) reads the record again from mac80211's state and keeps the offset. Nothing was transmitted on channel 161.
+clears the record, and would have cleared the secondary channel offset too. [0467](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0467-wifi-mt6797-read-the-new-access-point-s-BSS-after-th.patch) reads the record again from mac80211's state and keeps the offset. Nothing was transmitted on channel 161.
 
 `sta_seq` above `sequence` is not a fault: the station sequence takes the next command sequence, and the
 sequence had recycled since. Module swaps do keep the sequence high on this boot, and a `sequence_base`
@@ -316,7 +316,7 @@ Branch 9 has one source, the regulatory stop. mac80211's disconnect for the new 
 restore its regulatory settings, from world back to the country. Its work needs RTNL, which the request
 holds, so it most likely ran as the request returned, which fits the 123 µs. That also fits try 5's
 `status=-125 branch=9`, whose visible cause was the peer refusal.
-[0468](../../patches/proposals/0468-wifi-mt6797-let-a-join-run-while-the-regulatory-doma.patch) lets a starting join run while the domain settles, and a change
+[0468](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0468-wifi-mt6797-let-a-join-run-while-the-regulatory-doma.patch) lets a starting join run while the domain settles, and a change
 still unsettled at the data phase ends the lifetime as before. The firmware stays on its domain throughout.
 
 The plain `wpa_cli` disconnect and reconnect still works on this `mac`: `COMPLETED`, gateway 3/3. `No SSID` is
@@ -389,7 +389,7 @@ That is the `-110` from [stopping during a download](../2026-11-01-mt6797-wifi-a
 there. `branch` is left over from the previous packet: the source is `mt6797_native_diag_pre_read()`, which runs before
 `branch = 4` and allows 64 reads to drain the frames owed after the data phase. A download spends them in milliseconds,
 and a transmit alone does not. That is read from the code, and fits both records.
-[0469](../../patches/proposals/0469-wifi-mt6797-let-the-time-bound-end-the-drain-after-t.patch) lets its existing 750 ms bound decide. Package: Buildbox at `310d4d1a`, inventory `22144aa6…`, `mac` `3ba824b1…`,
+[0469](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0469-wifi-mt6797-let-the-time-bound-end-the-drain-after-t.patch) lets its existing 750 ms bound decide. Package: Buildbox at `310d4d1a`, inventory `22144aa6…`, `mac` `3ba824b1…`,
 with CONSYS `28b5435c…` and core `2542c418…` unchanged. Not run yet.
 
 **Review of 0465-0468, from the code, nothing run.** They were written on the wrong reading of `No SSID`, so the
@@ -453,10 +453,10 @@ interval that would use the radio protocol's ten active scans in about 3 minutes
 
 **0458 alone produced nothing.** `mac` `3ba824b1…`, signal -60: `iw dev wlan0 cqm rssi -40 2` returned 0, and in 30 s there was
 no `signal threshold` line and no `iw event`. No roam or scan was spent, and the link was unharmed. This image can't say why.
-The likely reason, from the [firmware contract](../../docs/hardware/mt6797-wifi-firmware-contract.md#monitoring-ownership) and
+The likely reason, from the [firmware contract](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-wifi-firmware-contract.md#monitoring-ownership) and
 not measured, is that beacons stop reaching the host once connected. Data frames had no signal reported at all, so
 `-60` above is probably left from earlier frames.
-[0470](../../patches/proposals/0470-wifi-mt6797-take-the-signal-from-data-frames.patch) takes the signal from data frames as well, for the average and for mac80211, and logs
+[0470](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0470-wifi-mt6797-take-the-signal-from-data-frames.patch) takes the signal from data frames as well, for the average and for mac80211, and logs
 the threshold with the sample and beacon counts, and the end of the drain. Package: Buildbox at `660a1d87`, inventory `748f64a2…`,
 `mac` `3a6ef88d…`, with CONSYS and core unchanged. Whether data frames carry a usable value is for the run to show.
 

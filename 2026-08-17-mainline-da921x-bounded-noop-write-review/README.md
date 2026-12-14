@@ -119,5 +119,5 @@ Gate 6 and CPU8/CPU9 admission remain open/closed respectively.
 
 ## Follow-up
 
-See [Roadmap Gate 6](../../docs/ROADMAP.md#6-prove-one-bounded-writable-operation)
+See [Roadmap Gate 6](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#6-prove-one-bounded-writable-operation)
 for the authoritative ordered follow-up and exit criteria.

@@ -126,7 +126,7 @@ implement that lifecycle. GTK1 supplies no protected-data or sustained result.
 ## Source refresh, 2026-10-18 UTC
 
 The historical 0179 proposal below is no longer a description of current code.
-[0180](../../patches/proposals/0180-wifi-mt6797-re-arm-a-healthy-join-once-for-a-bounded.patch)
+[0180](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0180-wifi-mt6797-re-arm-a-healthy-join-once-for-a-bounded.patch)
 already implements a bounded healthy re-arm rendezvous. The current
 [validated C9 source](../2026-10-13-mt6797-wifi-native-delivery-probe/results/ccmp9-build-validation.json)
 retains it, but explicitly excludes the stable-CCMP epoch from both re-arm
@@ -137,7 +137,7 @@ C8 ended fatally before cleanup, so it supplies no healthy reuse evidence.
 
 The inspected input is project `79a2c883f2feaff6f5ed4583d05998fe73924ab6`,
 profile `mt6797-a53-wifi-ccmp-framing-hint`, on the
-[manifest-pinned](../../kernel/manifest.json) Linux 7.1.3 archive
+[manifest-pinned](https://github.com/ixoo/gemini-pda-linux/blob/main/kernel/manifest.json) Linux 7.1.3 archive
 `be41c068e88f5242a19bccdbffbe077b18c47b45f627e2325504b4fab79dd1dc`.
 No selected patch modifies the three mac80211 files below. Source identities:
 

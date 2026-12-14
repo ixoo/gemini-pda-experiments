@@ -195,7 +195,7 @@ the fourth differing range. Its
 (SHA-256 `fa5778ab866b48da9fc83ff5e8a415eb9f21ca8604d285d0d4080e5182f3bbed`)
 assigns region 22 to SCP shared memory and requests protection over its
 reserved-memory base and size during SCP helper initialization. The
-[recorded Gemian reservation](../../docs/hardware/gemini-gemian-baseline.md#firmware-reserved-memory-observed-at-boot)
+[recorded Gemian reservation](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md#firmware-reserved-memory-observed-at-boot)
 is `0x8f000000+0x01000000`, exactly the `0x8f000000..0x8fffffff`
 region-22 bounds observed on return. The source-to-running-kernel match is
 not attested, and the sysfs range does not identify the writer by itself;

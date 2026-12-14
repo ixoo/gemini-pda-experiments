@@ -6,7 +6,7 @@ has four validated sections (two ordinary, two EMI); the authenticated mainline
 RAM root requires the existing private firmware staging step. This experiment
 connects those pieces without admitting hardware execution.
 
-[Patch 0035](../../patches/proposals/0035-wifi-mediatek-probe-passive-MT6797-firmware.patch)
+[Patch 0035](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0035-wifi-mediatek-probe-passive-MT6797-firmware.patch)
 populates one `wifi` child only after the owner has acquired its reservation,
 remap, VCN and CONMCU handles and attached to a confirmed-OFF CONN domain. The
 child requests `mediatek/mt6797/WIFI_RAM_CODE_6797`, validates the complete

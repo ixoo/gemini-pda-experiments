@@ -137,7 +137,7 @@ sequencing or an explicit completed-OFF/error contract. A generic successful
 runtime-PM put supplies neither. The unresolved reset/rail/sleep-mask/SPM-key
 and transition-recovery owners still prohibit activation; this source result
 does not change the passive proposal's compilation or physical admission.
-The [roadmap](../../docs/ROADMAP.md) alone orders follow-up work.
+The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) alone orders follow-up work.
 
 ## Evidence and limits
 

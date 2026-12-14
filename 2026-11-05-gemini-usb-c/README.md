@@ -19,7 +19,7 @@ choice, who supplies VBUS in host mode, does it charge, is there PD or video, is
 there firmware, and which upstream drivers fit? And what is the smallest first
 mainline step?
 
-The durable answer is the [USB-C hardware page](../../docs/hardware/usb-c.md).
+The durable answer is the [USB-C hardware page](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/usb-c.md).
 This record keeps the new evidence, the readings still needed and the proposal.
 
 ## Inputs and method
@@ -270,29 +270,29 @@ reasoning; U3 below is its replacement.
 The patches, all proposals, in the canonical series and
 `series-a53-station`:
 
-- [0595](../../patches/proposals/0595-usb-typec-let-a-port-driver-set-the-port-type-of-a-d.patch):
+- [0595](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0595-usb-typec-let-a-port-driver-set-the-port-type-of-a-d.patch):
   the Type-C class gets `typec_set_port_type()`, the body of the
   `port_type` store, so a driver can start a dual-role port as a sink and
   the attribute still tells the truth.
-- [0596](../../patches/proposals/0596-dt-bindings-usb-fusb301-make-the-interrupt-optional-.patch):
+- [0596](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0596-dt-bindings-usb-fusb301-make-the-interrupt-optional-.patch):
   the FUSB301 binding: interrupt optional, either INT_N or the ID output;
   `vbus-out-supply` (renamed from `vbus-supply` after the U1 retry, below).
-- [0597](../../patches/proposals/0597-usb-typec-fusb301-poll-the-status-when-there-is-no-i.patch):
+- [0597](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0597-usb-typec-fusb301-poll-the-status-when-there-is-no-i.patch):
   without an interrupt the driver polls every 500 ms. Also fixes remove,
   which left the devres interrupt live after the port went.
-- [0598](../../patches/proposals/0598-usb-typec-fusb301-switch-VBUS-and-the-USB-role-with-.patch):
+- [0598](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0598-usb-typec-fusb301-switch-VBUS-and-the-USB-role-with-.patch):
   VBUS on and host role only while the port sources an attached sink;
   device role and VBUS off otherwise.
-- [0599](../../patches/proposals/0599-usb-typec-fusb301-start-a-dual-role-port-that-prefer.patch):
+- [0599](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0599-usb-typec-fusb301-start-a-dual-role-port-that-prefer.patch):
   a dual-role connector with `try-power-role = "sink"` starts as a sink.
   The chip has no Try.SNK, and toggling could make the laptop the device.
-- [0600](../../patches/proposals/0600-dt-bindings-power-supply-bq25890-describe-the-OTG-bo.patch),
-  [0601](../../patches/proposals/0601-power-supply-bq25890-let-the-guard-mode-drive-the-OT.patch):
+- [0600](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0600-dt-bindings-power-supply-bq25890-describe-the-OTG-bo.patch),
+  [0601](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0601-power-supply-bq25890-let-the-guard-mode-drive-the-OT.patch):
   in guard mode the charger registers the boost regulator when the board
   has an `usb-otg-vbus` node, lets `OTG_CONFIG` through its write filter,
   and the guard kicks the watchdog while the boost is on. If the guard
   stops, the watchdog clears `OTG_CONFIG` within 40 s (N7).
-- [0602](../../patches/proposals/0602-arm64-dts-mediatek-gemini-station-describe-both-USB-.patch):
+- [0602](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0602-arm64-dts-mediatek-gemini-station-describe-both-USB-.patch):
   the station tree. MTU3 `dr_mode = "otg"` with a role switch defaulting to
   peripheral, USB 2.0 only on its xHCI; the left FUSB301 polled, connector
   dual-role preferring sink, VBUS from the boost; the right FUSB301A on
@@ -300,7 +300,7 @@ The patches, all proposals, in the canonical series and
   GPIO72 as that regulator's supply so the data switch follows; USB11 and
   its PHY enabled.
 
-[`gemini-a53-station-usb.fragment`](../../configs/gemini-a53-station-usb.fragment)
+[`gemini-a53-station-usb.fragment`](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station-usb.fragment)
 joins the `mt6797-a53-station-a72` profile. Built in: the USB host core,
 MTU3 dual-role and the role switch class, which MTU3 needs. Modules that
 nothing loads: `typec`, `fusb301`, `fixed` (regulator), `xhci-hcd`,
@@ -410,13 +410,13 @@ Run by the custodian; evidence kept privately under
 - *Not read:* pins 72 and 94 (no pinctrl debugfs on this boot).
 
 **Fixes, compile- and DT-checked in the VM, not run:**
-- [0603](../../patches/proposals/0603-arm64-dts-mediatek-gemini-station-do-not-hold-the-I2.patch):
+- [0603](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0603-arm64-dts-mediatek-gemini-station-do-not-hold-the-I2.patch):
   both Type-C nodes list their VBUS regulator in `post-init-providers`,
   which makes fw_devlink ignore that supplier for probe ordering. The driver
   still waits for VBUS itself. `CHECK_DTBS` now warns that the FUSB301
   binding does not list `post-init-providers`; this is a schema warning
   only.
-- [0604](../../patches/proposals/0604-arm64-dts-mediatek-mt6797-end-the-USB11-T-PHY-s-shar.patch):
+- [0604](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0604-arm64-dts-mediatek-mt6797-end-the-USB11-T-PHY-s-shar.patch):
   the USB11 T-PHY's shared window ends at `0x800`, as the SSUSB T-PHY's does.
 
 **U1 retry, boot `039510b0` (station-work-60, from `10ad23f3`): failed on
@@ -514,7 +514,7 @@ was ready. Evidence is kept privately under `artifacts/station-work-61/boot-1/`.
 
 *Fixes, VM-built, not run:* the fragment selects `MUSB_PIO_ONLY` (DMA stays
 a later step, as the USB11 study set out), and
-[0605](../../patches/proposals/0605-usb-typec-fusb301-update-the-port-only-when-the-chip.patch)
+[0605](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0605-usb-typec-fusb301-update-the-port-only-when-the-chip.patch)
 updates the class only when the status or type register changes. Both are
 module-only: the station kernel has no module signing or modversions, and
 the rebuilt modules carry its vermagic. So U3 can retry on the running
@@ -537,7 +537,7 @@ board's changes. `mtk_musb_probe()` takes the generic PHY with
 `devm_usb_get_phy()`, and `mtk_musb_remove()` (like the probe error paths)
 unregisters the generic PHY device by hand. Unbinding that device frees the
 `usb_phy`, and devres then puts it from freed memory.
-[0607](../../patches/proposals/0607-usb-musb-mediatek-drop-the-transceiver-before-its-de.patch)
+[0607](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0607-usb-musb-mediatek-drop-the-transceiver-before-its-de.patch)
 takes it with `usb_get_phy()` and puts it before the unregister. It builds
 clean at `W=1`; not run.
 
@@ -574,7 +574,7 @@ gets VBUSVALID, BVALID and AVALID set and SESSEND cleared, `0x6D |= 0x3C`
 forces all four) and forces IDDIG low.
 
 *Fix:*
-[0608](../../patches/proposals/0608-arm64-dts-mediatek-gemini-station-force-the-USB11-PH.patch)
+[0608](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0608-arm64-dts-mediatek-gemini-station-force-the-USB11-PH.patch)
 gives the USB11 PHY port 0077's `mediatek,force-b-session-valid`. That
 forces the same four signals, and IDDIG. The MUSB glue then sets host mode
 after power-on, which clears IDDIG. DT only, so it needs a new image. In the
@@ -636,7 +636,7 @@ seen. One broken D- path explains both results. Candidates:
 The keyboard's speed class is not yet known.
 
 The station has no GPIO tools, so GPIO70 cannot be tried by hand.
-[0610](../../patches/proposals/0610-arm64-dts-mediatek-gemini-station-turn-the-right-por.patch)
+[0610](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0610-arm64-dts-mediatek-gemini-station-turn-the-right-por.patch)
 adds it to the right port's chain for the next image: GPIO70 high (lane
 switch off), then GPIO72, then GPIO94, while a sink is attached. That
 matches the vendor's USB host state. At rest it stays low, as the firmware
@@ -699,7 +699,7 @@ vendor's own debugfs dumps:
 - MUSB ConfigData is `0xaa`, and HS/FS/LS_EOF1 are `0x80`/`0x77`/`0x72`.
 
 So the fault is in mainline's USB11 setup, not the board. To diff it,
-[0616](../../patches/proposals/0616-phy-mediatek-DIAGNOSTIC-dump-the-MT6797-USB11-PHY-re.patch)
+[0616](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0616-phy-mediatek-DIAGNOSTIC-dump-the-MT6797-USB11-PHY-re.patch)
 adds a read-only diagnostic module. It prints the same PHY registers and
 MUSB's index-free byte registers once (it never reads the read-to-clear
 interrupt registers), then refuses to stay loaded. It is built as a module
@@ -720,12 +720,12 @@ full-speed keyboard had failed. Evidence is kept privately under
   match.
 
 *Fix, built in, so a new image:*
-[0617](../../patches/proposals/0617-dt-bindings-phy-mediatek-tphy-add-the-U2-squelch-thr.patch)
+[0617](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0617-dt-bindings-phy-mediatek-tphy-add-the-U2-squelch-thr.patch)
 and
-[0618](../../patches/proposals/0618-phy-mediatek-tphy-let-a-U2-port-name-its-squelch-thr.patch)
+[0618](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0618-phy-mediatek-tphy-let-a-U2-port-name-its-squelch-thr.patch)
 let a U2 port name its squelch threshold with `mediatek,rx-sqth`, keeping
 2 without it. The property is parsed in `xlate`, before `phy_init`.
-[0619](../../patches/proposals/0619-arm64-dts-mediatek-gemini-station-give-the-USB11-PHY.patch)
+[0619](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0619-arm64-dts-mediatek-gemini-station-give-the-USB11-PHY.patch)
 sets 8 on the USB11 port only; the left port keeps 2. VM checks: the T-PHY
 builds clean at `W=1`, the binding validates, the DTB carries the property
 on that one port, and checkpatch is clean. Not run. If 8 does not fix it,
@@ -749,7 +749,7 @@ controller as a plain HDRC: it wrote FADDR, programmed no target speed in
 TYPE0, and printed "kernel must disable external hubs" at every load.
 That fails transfers at any speed while the connect, which needs neither,
 is still seen.
-[0620](../../patches/proposals/0620-usb-musb-mediatek-run-the-MT6797-USB11-controller-as.patch)
+[0620](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0620-usb-musb-mediatek-run-the-MT6797-USB11-controller-as.patch)
 sets multipoint for the USB11 data. It is module-only (`mediatek.ko`), and
 with 0607 the swap no longer oopses. Built clean at `W=1`; not run.
 
@@ -881,7 +881,7 @@ Inference, not tested:
   the same attach and turns host and VBUS back on.
 
 **Fix, compile-checked, not run:**
-[0623](../../patches/proposals/0623-usb-typec-fusb301-end-the-host-role-when-the-port-be.patch)
+[0623](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0623-usb-typec-fusb301-end-the-host-role-when-the-port-be.patch)
 treats a sink partner on a sink-only port as a detach, so `sink` turns the
 host role and VBUS off and they stay off until the cable moves. It changes
 only `fusb301.ko`, so it can be tested by reloading that module, with no new
@@ -914,7 +914,7 @@ at a mainline boot, so what resets the chip is open.
 
 Consequences:
 
-- [0624](../../patches/proposals/0624-usb-typec-fusb301-leave-the-controller-a-sink-on-rem.patch)
+- [0624](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0624-usb-typec-fusb301-leave-the-controller-a-sink-on-rem.patch)
   (compile-checked, not run) makes `fusb301` put the chip back in sink on
   `remove` and on `shutdown`, after ending the host role. The probe already
   writes the mode it wants.
@@ -971,7 +971,7 @@ are not USB: no USB driver is on those buses on this image.
 
 Written after R1, at the owner's request; compile-checked, not run.
 
-- [0800](../../patches/proposals/0800-usb-mtu3-stop-and-power-down-a-device-default-port-w.patch)
+- [0800](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0800-usb-mtu3-stop-and-power-down-a-device-default-port-w.patch)
   (MTU3, built in): for a port whose role switch defaults to device,
   `USB_ROLE_NONE` becomes a role of its own. The port is switched to the
   device side and stopped, a partner that left unnoticed gets its
@@ -981,7 +981,7 @@ Written after R1, at the owner's request; compile-checked, not run.
   the old mapping of *none* to host. A runtime power-down is tracked so that
   resume mirrors it, and a system suspend leaves a runtime-suspended
   controller alone instead of disabling its clocks twice.
-- [0801](../../patches/proposals/0801-power-supply-mt6351-usb-type-set-the-USB-role-from-V.patch)
+- [0801](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0801-power-supply-mt6351-usb-type-set-the-USB-role-from-V.patch)
   (charger-type driver, built in): the PMIC's charger-detect sees VBUS where
   MTU3 can't, since the PHY forces the B-session valid. The driver sets MTU3's
   role switch to *none* when VBUS goes and to *device* when it comes, after

@@ -59,7 +59,7 @@ Output is `session-ccmp1/ccmp1-continuation-result.json`; original failed files 
 not overwritten. Only ROOT may execute this. The agent authored/tested code with
 host mocks; no private64 preflight, live seal or recovery execution is claimed.
 
-[Focused tests](tests/ccmp1-continuation-test.py) exercise exact admission
+[Focused tests](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp1-continuation-test.py) exercise exact admission
 mutations, pending-only append order, original-file preservation, complete-seal
 before one recovery, unknown-request/no-return, failed-return and repeat refusal.
 They simulate the continuation executor, not real device/credential/boot checks;
@@ -91,7 +91,7 @@ quiescence fiction. Successful return is `returned-with-incomplete-log` with
 log-complete/regression/compatibility explicitly false.
 
 ROOT reviewed exact program9f947213 and performed its REAL private offline
-preflight. [Focused host tests](tests/ccmp1-recovery-only-test.py) pass available/
+preflight. [Focused host tests](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp1-recovery-only-test.py) pass available/
 incomplete-log recovery, incomplete-available refusal, all39 unchanged, unknown
 request/no return, failed-return and no second attempt. Worker did not execute
 hardware. ROOT-only, from the admitted current39-file state:

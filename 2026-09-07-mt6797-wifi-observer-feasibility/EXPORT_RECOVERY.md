@@ -4,7 +4,7 @@ The export filesystem parks PID1 after success or refusal. USB cannot therefore
 be its only recovery transport: a failure before enumeration would leave no
 command channel. The prerequisite is one owner-controlled Esc-key restart
 on known-good Gemian, before deploying the export image, with confirmation
-under [safety policy](../../docs/SAFETY.md). The owner-reported check and
+under [safety policy](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md). The owner-reported check and
 subsequent authenticated return are recorded below; the proposed procedure
 remains for provenance, not a request to repeat it.
 

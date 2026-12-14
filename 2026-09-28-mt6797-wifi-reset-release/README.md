@@ -8,7 +8,7 @@ TOPRGU release and waits 20 ms afterward. This experiment tests that next
 common-owner transition once, without an EMI write or firmware transfer.
 
 The named `mt6797-a53-wifi-reset-release` profile extends the previous
-candidate with [patch 0040](../../patches/proposals/0040-soc-mediatek-probe-gated-MT6797-CONMCU-reset-release.patch).
+candidate with [patch 0040](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0040-soc-mediatek-probe-gated-MT6797-CONMCU-reset-release.patch).
 It requires confirmed CONN ON, held CONMCU reset, chip ID `0x0279`, and a
 same-boot powered EMI snapshot: region-1 control exactly `0x44604460`, both
 region-23 range reads zero, and region-18/19 range and policy reads zero.

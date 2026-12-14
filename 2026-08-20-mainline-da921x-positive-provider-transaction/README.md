@@ -102,4 +102,4 @@ This completes the hardware-free positive-provider implementation proof. It
 does not prove a physical `BUCKB_CONT` transition, connect P24/P28/P30, lift
 either CPU veto, create a boot candidate, or authorize device execution. The
 authoritative next boundary remains in
-[Roadmap Gate 7](../../docs/ROADMAP.md#7-bring-up-cpu8).
+[Roadmap Gate 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8).

@@ -14,7 +14,7 @@ state. For example, `IRQ_EN=0x000d` (alarm, one-shot and low-power enables)
 and alarm-only status `0x0001` produce `IRQ_EN=0x0000`, losing the other bits.
 Conversely, low-power status can set its enable bit when it was disabled.
 
-The [single patch](../../patches/upstream-4d7d9486/rtc/0001-rtc-mt6397-preserve-interrupt-enables-on-alarm.patch)
+The [single patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/rtc/0001-rtc-mt6397-preserve-interrupt-enables-on-alarm.patch)
 clears only the alarm enable through a masked update of `IRQ_EN`, under the
 existing mutex. The example now preserves `0x000c`. Notification, IRQ return
 behavior and the write trigger after successful modification are retained.
@@ -84,9 +84,9 @@ the project's selected baseline.
 - **Mainline.** `drivers/rtc/rtc-mt6397.c` at torvalds `master`
   `67f0943b394d920b6c142aad8c6af94340342ae7` is byte-identical to the
   pinned base `4d7d9486…`. Both patches,
-  [0001](../../patches/upstream-4d7d9486/rtc/0001-rtc-mt6397-preserve-interrupt-enables-on-alarm.patch)
+  [0001](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/rtc/0001-rtc-mt6397-preserve-interrupt-enables-on-alarm.patch)
   and
-  [0002](../../patches/upstream-4d7d9486/rtc/0002-rtc-mt6397-report-alarm-IRQ-wake-errors.patch),
+  [0002](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/rtc/0002-rtc-mt6397-report-alarm-IRQ-wake-errors.patch),
   pass `git apply --check` on it.
 - **Subsystem tree.** The RTC maintainer's `rtc-next` and linux-next `master`
   carry the same newer copy, which adds spare-byte NVRAM support. Nothing
@@ -105,8 +105,8 @@ Checked against torvalds `master`
 2026-12-10), in a shallow clone deepened to 2026-08-01.
 
 - **Applies cleanly.** Plain `git am` of
-  [0001](../../patches/upstream-4d7d9486/rtc/0001-rtc-mt6397-preserve-interrupt-enables-on-alarm.patch)
-  and [0002](../../patches/upstream-4d7d9486/rtc/0002-rtc-mt6397-report-alarm-IRQ-wake-errors.patch),
+  [0001](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/rtc/0001-rtc-mt6397-preserve-interrupt-enables-on-alarm.patch)
+  and [0002](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/rtc/0002-rtc-mt6397-report-alarm-IRQ-wake-errors.patch),
   with no three-way fallback. No rebase was needed, so there is no
   `rebased-*` directory.
 - **Not merged or superseded.** The handler still writes `IRQ_EN` from a

@@ -104,7 +104,7 @@ shared-boundary comparisons are within bounds, never device admission.
 
 Broader hotplug, cpufreq/OPP, conversion triggers, filter changes, interrupt
 reads, longer stress, idle/suspend and default integration remain closed.
-The [roadmap](../../docs/ROADMAP.md) owns implementation order.
+The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) owns implementation order.
 
 
 ## Generated program and combined classifier

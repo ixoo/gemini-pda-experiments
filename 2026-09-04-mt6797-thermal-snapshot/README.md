@@ -72,7 +72,7 @@ passes its separate source, KUnit, Buildbox and composition gates.
 This disconnected collector is one dependency of thermal attribution, not the
 finished feature. Exact generation/build/test results belong here. Runtime
 support stays unchanged. Ordered implementation is in the
-[roadmap](../../docs/ROADMAP.md); the first eventual device gate must observe
+[roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md); the first eventual device gate must observe
 without adding a workload.
 
 ## Patch review result
@@ -423,5 +423,5 @@ thermal comparison failures stand. Conversion age, calibrated accuracy and the
 physical cause of the workload-associated rise remain unresolved. The existing
 [source/timing decision](PASSIVE_DISCRIMINATOR_DECISION.md) provides no independent
 acquisition-age contract; this pass does not create one or justify another
-output-only boot. Follow the [roadmap](../../docs/ROADMAP.md) for the measurement
+output-only boot. Follow the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) for the measurement
 dependency and parallel upstream/serviceability work.

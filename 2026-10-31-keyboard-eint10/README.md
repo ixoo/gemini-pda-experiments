@@ -20,7 +20,7 @@ scan. Station 14 measured 1428 I2C5 interrupts a second at idle
 ([scan-cost record](../2026-10-31-keyboard-scan-cost/README.md)).
 
 The vendor kernel uses the AW9523 INT output, GPIO87 as EINT10, level low
-([keyboard research](../../docs/hardware/keyboard.md#interrupt-chain)). It has
+([keyboard research](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/keyboard.md#interrupt-chain)). It has
 never run on mainline. Candidate Q in
 [2026-07-18](../2026-07-18-keyboard-shell-diagnostic/README.md) described it,
 lost the console before any keyboard gate, and polling replaced it. No
@@ -47,7 +47,7 @@ emulation. A negative result narrows that problem too.
   Unbinding and binding `keyboard-matrix` switches modes on one boot. A
   failed interrupt mode therefore returns to polling over SSH, with no
   reboot and no boot2 change.
-- **[0376](../../patches/proposals/0376-arm64-dts-mediatek-gemini-station-describe-the-keybo.patch)**
+- **[0376](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0376-arm64-dts-mediatek-gemini-station-describe-the-keybo.patch)**
   restores the AW9523 `interrupt-parent`, `interrupts = <10 IRQ_TYPE_LEVEL_LOW>`,
   `interrupt-controller` and `#interrupt-cells` on the station only. The
   Wi-Fi service board still deletes them.
@@ -182,10 +182,10 @@ This is inferred from the table, the readback and the two failures. Whether
 the INT pin went low during a press was not sampled.
 
 **Fix candidate.**
-- [0377](../../patches/proposals/0377-pinctrl-mediatek-mt6797-use-the-EINT-mux-mode-on-ded.patch)
+- [0377](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0377-pinctrl-mediatek-mt6797-use-the-EINT-mux-mode-on-ded.patch)
   sets `eint_m = 1` for those 17 pads. The other 155 lines keep mode 0
   until their routing is known.
-- [0378](../../patches/proposals/0378-pinctrl-aw9523-do-not-set-a-default-IRQ-trigger.patch)
+- [0378](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0378-pinctrl-aw9523-do-not-set-a-default-IRQ-trigger.patch)
   removes the gpiolib warning by leaving the AW9523 default trigger as
   `IRQ_TYPE_NONE`.
 
@@ -330,7 +330,7 @@ ran is corrupted, which matches the single wrong column per scan. The same
 race explains station 16's Right arrow + Enter: P1 `0x9f` inverted.
 
 **Fix,
-[0381](../../patches/proposals/0381-pinctrl-aw9523-serialize-the-interrupt-thread-s-port.patch).**
+[0381](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0381-pinctrl-aw9523-serialize-the-interrupt-thread-s-port.patch).**
 Take `i2c_lock` around the thread's port reads, and release it before the
 nested dispatch. The mask and unmask callbacks also call regmap without
 `i2c_lock`. They are left unchanged: `matrix_keypad` calls `enable_irq()`
@@ -394,15 +394,15 @@ timing is undetermined: Fn is in row 4, B and N in row 3. The vendor driver
 keeps rescanning while keys are held, which avoids this.
 
 **Fix, station 19.**
-- [0382](../../patches/proposals/0382-dt-bindings-input-gpio-matrix-keypad-add-held-poll-i.patch)
+- [0382](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0382-dt-bindings-input-gpio-matrix-keypad-add-held-poll-i.patch)
   adds `held-poll-interval` to the binding.
-- [0383](../../patches/proposals/0383-Input-matrix_keypad-keep-scanning-while-a-key-is-hel.patch)
+- [0383](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0383-Input-matrix_keypad-keep-scanning-while-a-key-is-hel.patch)
   makes `matrix_keypad` keep scanning at that interval while any key is
   held, with the row interrupts off and the columns inactive. Row interrupts
   return once a scan finds every key released. A stopped device always
   takes the normal path, which keeps the IRQ disable depth balanced across
   stop and start.
-- [0384](../../patches/proposals/0384-arm64-dts-mediatek-gemini-station-scan-the-keyboard-.patch)
+- [0384](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0384-arm64-dts-mediatek-gemini-station-scan-the-keyboard-.patch)
   removes `poll-interval` from the station's keyboard and sets
   `held-poll-interval = <20>`. **Station 19 boots in interrupt mode.**
   `poll_override` (0375) and the traces (0379, 0380) remain, so a fault can

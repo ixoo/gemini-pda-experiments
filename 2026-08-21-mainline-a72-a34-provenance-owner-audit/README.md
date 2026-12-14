@@ -155,6 +155,6 @@ epoch. No CPU8 request or device boot follows from this audit.
 ## Follow-up
 
 The authoritative next action is maintained in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md). Implement and prove only the
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). Implement and prove only the
 capture-only TOPRGU snapshot on Buildbox, then audit the ram-console/cold-epoch
 combiner. Keep the lifecycle CLOSED and both CPU vetoes unchanged.

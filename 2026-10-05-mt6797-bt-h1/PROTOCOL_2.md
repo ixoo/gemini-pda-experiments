@@ -105,4 +105,4 @@ private log.
 - **BT-on returns an unexpected event.** Keep the bytes private and decode them
   offline before any further boot.
 - Unexpected heat, power or recovery behaviour: follow the stop rules in
-  [SAFETY.md](../../docs/SAFETY.md).
+  [SAFETY.md](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md).

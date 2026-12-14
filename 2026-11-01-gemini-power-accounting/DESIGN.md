@@ -3,16 +3,16 @@
 Status: **proposal**. No implementation, build or device access. This document
 is the design behind the [record](README.md); it carries no runtime claim.
 
-Related: [Gemini fuel gauge](../../docs/hardware/gemini-fuel-gauge.md),
-[Gemini charging](../../docs/hardware/gemini-charging.md),
-[MT6351 PMIC ADC](../../docs/hardware/mt6351-pmic-adc.md),
-[Mali-T880](../../docs/hardware/mali-t880.md), and the evidence records
+Related: [Gemini fuel gauge](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-fuel-gauge.md),
+[Gemini charging](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-charging.md),
+[MT6351 PMIC ADC](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6351-pmic-adc.md),
+[Mali-T880](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mali-t880.md), and the evidence records
 [2026-10-31 fuel gauge](../2026-10-31-gemini-fuel-gauge/README.md),
 [2026-10-31 power status](../2026-10-31-gemini-power-status/README.md) and
 [2026-10-30 development station](../2026-10-30-mainline-dev-station/README.md).
 The Wi-Fi plan already sets an exit criterion in these terms: idle connected
 draw "measured at the battery with charge-guard holding the charger off"
-([daily-use plan](../../docs/WIFI_DAILY_USE_PLAN.md#5-battery)).
+([daily-use plan](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/WIFI_DAILY_USE_PLAN.md#5-battery)).
 
 ## 1. Scope and claim levels
 

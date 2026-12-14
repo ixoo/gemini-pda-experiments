@@ -8,7 +8,7 @@ opening a whole-disk write path?
 
 ## Method
 
-[`scripts/backup-device-mmc`](../../scripts/backup-device-mmc) connects over SSH,
+[`scripts/backup-device-mmc`](https://github.com/ixoo/gemini-pda-mainline/blob/main/scripts/backup-device-mmc) connects over SSH,
 optionally consumes a MediaTek scatter/flash layout with `--layout-config`,
 uses root only for `blockdev`, sysfs label discovery, and `dd`, and writes the
 stream into a mode-0700 Git-ignored directory below

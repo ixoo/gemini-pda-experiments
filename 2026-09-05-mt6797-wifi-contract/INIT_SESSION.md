@@ -153,5 +153,5 @@ that supplies truthful ownership observations, extracts and attributes each
 logical record, runs the deadline, stops transfers and proves recovery.
 Calibration production history remains a separate dependency; it does not
 block this offline command/resource model. No device action budget or new
-readiness claim is created. The [roadmap](../../docs/ROADMAP.md) remains the
+readiness claim is created. The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) remains the
 only owner of ordered work.

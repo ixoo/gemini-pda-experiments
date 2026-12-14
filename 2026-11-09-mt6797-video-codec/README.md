@@ -485,7 +485,7 @@ configuration and a station capture.
 
 **Changes** (proposals `0696`–`0699`, appended to `patches/series` and
 `patches/series-a53-station`; new fragment
-[`gemini-a53-station-vdec.fragment`](../../configs/gemini-a53-station-vdec.fragment)
+[`gemini-a53-station-vdec.fragment`](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station-vdec.fragment)
 in the three station profiles):
 
 | Patch | What | Kind |
@@ -864,7 +864,7 @@ still need the VA-API bridge (Stage 4).
 
 ## Stage 3c: H.264 in the same driver (V12 passed 2026-11-11)
 
-[Patch 0729](../../patches/proposals/0729-media-mediatek-mt6797-vdec-add-H.264-decoding.patch)
+[Patch 0729](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0729-media-mediatek-mt6797-vdec-add-H.264-decoding.patch)
 adds progressive 8-bit 4:2:0 H.264 (Baseline, Main, High) to `mt6797-vdec`
 through the V4L2 stateless H.264 API, frame-based with Annex-B start codes.
 The pattern is HEVC's: for every picture the CPU resets the core, reads the
@@ -927,7 +927,7 @@ V4L2 allocates the two planes separately, so the distance varies per
 buffer. The HEVC path writes a chroma address per reference and sets
 `MC+0xB5C = 1`; VP9 has per-reference chroma registers too.
 
-[Patch 0731](../../patches/proposals/0731-media-mediatek-mt6797-vdec-give-H.264-references-the.patch)
+[Patch 0731](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0731-media-mediatek-mt6797-vdec-give-H.264-references-the.patch)
 writes the per-reference chroma tables:
 
 - B-list 0 at `MC+0xBE0` and B-list 1 at `MC+0xC60`, as HEVC does [O in
@@ -969,7 +969,7 @@ larger sizes, sustained playback and power.
 
 ## Stage 3d: VP9 in the same driver (V15 passed 2026-11-11)
 
-[Patch 0733](../../patches/proposals/0733-media-mediatek-mt6797-vdec-add-VP9-decoding.patch)
+[Patch 0733](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0733-media-mediatek-mt6797-vdec-add-VP9-decoding.patch)
 adds VP9 profile 0 (8-bit 4:2:0) through the V4L2 stateless VP9 API:
 
 - The CPU programs the frame header, segmentation, loop filter and
@@ -1047,7 +1047,7 @@ compressed-header parse, probability SRAM loading and tile words all work.
   the compressed header itself, which it skips for this driver [I]. The
   rejected frames left stale buffers, hence 2 interrupts for 43 frames.
 
-[Patch 0738](../../patches/proposals/0738-media-mediatek-mt6797-vdec-fix-VP9-inter-frames.patch)
+[Patch 0738](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0738-media-mediatek-mt6797-vdec-fix-VP9-inter-frames.patch)
 swaps the `MC+0xD88` halves and takes `reference_mode` from the bitstream.
 The C port and the model, now fed `reference_mode = 0` as GStreamer sends
 it, still agree on 105/105 frames.
@@ -1083,7 +1083,7 @@ reference reads at x = height. That matches `vp9` (288) and `feat` (360). In
 `tiles` (1024x192) and `compound` (320x240), most motion-compensated reads
 cross that false edge.
 
-[Patch 0740](../../patches/proposals/0740-media-mediatek-mt6797-vdec-fix-the-VP9-reference-bou.patch)
+[Patch 0740](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0740-media-mediatek-mt6797-vdec-fix-the-VP9-reference-bou.patch)
 writes `h | w << 16` and restores `MC+0xD88` to the decompile's order, rows
 low, which matches. The C port and the model still agree on 105/105 frames.
 
@@ -1147,7 +1147,7 @@ a time with `VIDIOC_CREATE_BUFS`, also after `STREAMON`, and its pools can
 exceed 17 buffers. mt6797-vdec allocated H.264 and HEVC motion-vector buffers
 only at `STREAMON` and used the buffer index, capped at 17, as the hardware
 picture slot, so H.264 and HEVC would have failed from the second frame.
-[Patch 0744](../../patches/proposals/0744-media-mediatek-mt6797-vdec-support-capture-buffers-c.patch)
+[Patch 0744](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0744-media-mediatek-mt6797-vdec-support-capture-buffers-c.patch)
 allocates each motion-vector buffer when its capture buffer is created and
 maps pictures to hardware slots 0 to 16 that stay stable while a picture is
 referenced. Buffers below 17 keep slot = index, so the programming for the
@@ -1251,7 +1251,7 @@ release 2 (`6c224a83…`). The dma-buf heap was opened to group `video`
   vb2 maps the capture buffers uncached on this non-coherent SoC, so the
   detiler reads 3 MB per frame from uncached memory [I, strong].
   - Driver patch
-    [0748](../../patches/proposals/0748-media-mediatek-mt6797-vdec-allow-cache-hints-on-the-.patch)
+    [0748](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0748-media-mediatek-mt6797-vdec-allow-cache-hints-on-the-.patch)
     allows `V4L2_MEMORY_FLAG_NON_COHERENT` on the capture queue.
   - Package patch 0004 (release 3) requests it for MM21. vb2 then maps the
     buffers cached and syncs them at `QBUF` and `DQBUF`.
@@ -1436,7 +1436,7 @@ Suspend (step 6) was not run. Evidence (private): `artifacts/card-32/v21/`.
 
 *Analysis and fixes.*
 
-- [Patch 0750](../../patches/proposals/0750-media-mediatek-mt6797-vdec-power-cycle-the-decoder-a.patch):
+- [Patch 0750](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0750-media-mediatek-mt6797-vdec-power-cycle-the-decoder-a.patch):
   after a timeout the driver released runtime PM with the 100 ms
   autosuspend, and the client's next job kept the domain on. So the wedged
   H.264 engine was never reset; the per-picture H.264 reset does not clear
@@ -1444,7 +1444,7 @@ Suspend (step 6) was not run. Evidence (private): `artifacts/card-32/v21/`.
   off. 0750 powers the domain down at once after a timeout, so the next job
   starts from a power-cycled decoder, and rate-limits the message [I,
   untested].
-- [Patch 0751](../../patches/proposals/0751-media-mediatek-mt6797-vdec-support-system-sleep.patch)
+- [Patch 0751](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0751-media-mediatek-mt6797-vdec-support-system-sleep.patch)
   adds system sleep. On suspend it stops the mem2mem queue (waiting for the
   running job) and forces runtime suspend; resume undoes both [untested].
 - *Next:* rerun V21 steps 1 (per-clock files), 5 and 6 with 0750 and 0751.
@@ -1484,10 +1484,10 @@ Suspend (step 6) was not run. Evidence (private): `artifacts/card-32/v21/`.
   while the vendor appends an access unit delimiter after each picture "so
   the HW sees an end marker". When corruption throws the parse off, the
   decoder never reaches its macroblock count and waits for more data.
-- [Patch 0752](../../patches/proposals/0752-media-mediatek-mt6797-vdec-end-each-H.264-picture-wi.patch)
+- [Patch 0752](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0752-media-mediatek-mt6797-vdec-end-each-H.264-picture-wi.patch)
   writes that delimiter (and zeros) into the margin after the data, which
   the bitstream window already covers.
-- [Patch 0753](../../patches/proposals/0753-media-mediatek-mt6797-vdec-time-a-decode-out-after-1.patch)
+- [Patch 0753](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0753-media-mediatek-mt6797-vdec-time-a-decode-out-after-1.patch)
   cuts the watchdog from 500 ms to 100 ms, still an order of magnitude above
   the 7 ms a 1080p picture takes.
 - The H.264 C port and model still agree on all 168 harness pictures.
@@ -1546,7 +1546,7 @@ because suspend with the microSD root is not established yet.
 
 ## Follow-up
 
-Durable facts: [MT6797 video codec hardware](../../docs/hardware/mt6797-video-codec.md).
+Durable facts: [MT6797 video codec hardware](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-video-codec.md).
 
 ### Staged plan
 

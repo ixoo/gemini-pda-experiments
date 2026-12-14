@@ -19,7 +19,7 @@ the interrupt question.
 
 ## Driver change
 
-[c2b/0002](../../patches/v7.1.3/c2b/0002-power-supply-bq25890-add-an-opt-in-verified-charge-start.patch)
+[c2b/0002](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/c2b/0002-power-supply-bq25890-add-an-opt-in-verified-charge-start.patch)
 adds an opt-in `linux,verified-charge-start`, valid only with
 `linux,skip-reset`. At probe it:
 
@@ -34,7 +34,7 @@ adds an opt-in `linux,verified-charge-start`, valid only with
 
 Afterwards the input-limit property refuses values above the verified limit.
 Without the property the driver behaves exactly as before.
-[c2b/0001](../../patches/v7.1.3/c2b/0001-dt-bindings-power-supply-bq25890-describe-verified-charge-start.patch)
+[c2b/0001](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/c2b/0001-dt-bindings-power-supply-bq25890-describe-verified-charge-start.patch)
 documents the properties, including the existing `linux,skip-reset`.
 
 The profile also selects the upstream

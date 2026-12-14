@@ -88,7 +88,7 @@ observed mismatches and no-copy/poison; host tests do not prove firmware effects
 
 ## Authored input and local host validation
 
-[Proposal 0200](../../patches/proposals/0200-wifi-mt6797-compare-observed-mask-only-control.patch)
+[Proposal 0200](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0200-wifi-mt6797-compare-observed-mask-only-control.patch)
 adds the default-off option, fixed encoder/validator and HIF helper, the existing
 MAC action-site selection and the stable-arm registration gate. Its bounded
 source snapshot is `0b88350`; it is not a standalone Linux revision. Other driver

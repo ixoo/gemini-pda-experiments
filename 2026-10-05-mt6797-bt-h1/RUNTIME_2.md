@@ -47,7 +47,7 @@ which refuses frames for any other task. Every task-0 command therefore failed
 in `mt6797_stp_task_prepare()` with `-EINVAL`. The earlier
 [host test](test-bt-h1.c) covered receive routing only, not TX preparation.
 
-Patch [0114](../../patches/proposals/0114-soc-mediatek-accept-non-WMT-frames-at-full-STP-TX-init.patch)
+Patch [0114](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0114-soc-mediatek-accept-non-WMT-frames-at-full-STP-TX-init.patch)
 validates with the shared full-STP decoder and keeps the WMT size limit. The
 new [prepare test](test-bt-h1-prepare.c) compiles the real I/O header. It
 prepares HCI Reset on task 0 from C3-2's post-BT-on link state, checks the

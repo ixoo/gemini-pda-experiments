@@ -61,4 +61,4 @@ changes, forced conversion, filter changes, interrupt reads and additional CPU
 hotplug. Existing background activity means a no-owned-worker interval is not
 an assertion that the whole system is idle. Reuse the exact deployed image only
 if the complete host protocol can satisfy these requirements; no rebuild is
-selected. Implementation order and admission belong to the [roadmap](../../docs/ROADMAP.md).
+selected. Implementation order and admission belong to the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

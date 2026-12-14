@@ -134,4 +134,4 @@ recorded here.
 - [Gemian CPU/scheduler policy](../2026-07-21-gemian-cpu-scheduler-policy/README.md)
 - [A72 firmware/power contract](../2026-07-22-a72-firmware-power-contract/README.md)
 - [Secure CPU-off attribution](../2026-08-05-a72-secure-cpu-off-attribution/README.md)
-- [CPU clusters hardware record](../../docs/hardware/mt6797-cpu-clusters.md)
+- [CPU clusters hardware record](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-cpu-clusters.md)

@@ -7,7 +7,7 @@ Unsigned upstream-preparation checkpoint, not a device candidate.
 
 An `input-enable` request for GPIO129–134 currently fails because the upstream
 MT6797 pin controller has no IES register calculation. The
-[single patch](../../patches/upstream-4d7d9486/pinctrl/0001-pinctrl-mediatek-add-MT6797-MSDC1-input-enable-fields.patch)
+[single patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/pinctrl/0001-pinctrl-mediatek-add-MT6797-MSDC1-input-enable-fields.patch)
 maps their six independent input-buffer enables to IOCFG_B offset `0x020`,
 bits 25–30. The existing Paris operations perform the read and masked update;
 no new callback or register resource is introduced. Other pins retain their

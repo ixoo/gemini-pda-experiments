@@ -8,7 +8,7 @@ remove prerequisites from uncertain hardware. The preceding
 prevents a live island from being published as OFF at registration, but does
 not cover transition failures.
 
-The [single format-patch](../../patches/proposals/0009-pmdomain-mediatek-retain-opted-failed-domain-state.patch)
+The [single format-patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0009-pmdomain-mediatek-retain-opted-failed-domain-state.patch)
 adds an opt-in fault latch to the direct-control callbacks. The flag requires
 confirmed initial OFF. A post-request ON error retains acquired supply and
 clock votes and avoids additional rollback register operations; an OFF error

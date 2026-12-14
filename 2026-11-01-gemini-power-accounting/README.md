@@ -35,7 +35,7 @@ what does each of them claim?
 - Cgroup v2 CPU accounting is enabled in the configurations this project
   composes (`CGROUP_SCHED`, `CGROUP_CPUACCT`, `FAIR_GROUP_SCHED`).
 - The GPU has no runtime: the node is disabled and the bring-up is offline-only
-  ([Mali-T880 record](../../docs/hardware/mali-t880.md)).
+  ([Mali-T880 record](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mali-t880.md)).
 
 ## The proposal
 

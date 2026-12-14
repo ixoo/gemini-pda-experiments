@@ -29,7 +29,7 @@ falsified if the controller does not come up, or the link cannot carry the strea
 
 ## What changed since the earlier records
 
-The [Bluetooth document](../../docs/hardware/mt6797-bluetooth.md) and the
+The [Bluetooth document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-bluetooth.md) and the
 [2026-10-06 design](../2026-10-06-mt6797-bt-hci-design/README.md) predate the station.
 Read from the current code:
 
@@ -46,10 +46,10 @@ Read from the current code:
 
 ## The change
 
-[0511](../../patches/proposals/0511-soc-mediatek-mt6797-consys-let-Bluetooth-share-the-S.patch)
+[0511](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0511-soc-mediatek-mt6797-consys-let-Bluetooth-share-the-S.patch)
 lets several clients share the link and exports Bluetooth function control.
-[0512](../../patches/proposals/0512-Bluetooth-add-the-MT6797-CONSYS-controller.patch)
-adds the `btmt6797` module. [The fragment](../../configs/gemini-a53-station-bluetooth.fragment)
+[0512](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0512-Bluetooth-add-the-MT6797-CONSYS-controller.patch)
+adds the `btmt6797` module. [The fragment](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station-bluetooth.fragment)
 builds the core and driver as modules, and nothing loads them at boot.
 
 **Loading `btmt6797` powers Bluetooth for about 2 s.** `hci_register_dev` always
@@ -93,7 +93,7 @@ unaffected.
 ## HFP and SCO
 
 Not built. The vendor path is the CVSD SRAM described in the
-[Bluetooth document](../../docs/hardware/mt6797-bluetooth.md#cvsd-hardware-contract),
+[Bluetooth document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-bluetooth.md#cvsd-hardware-contract),
 not HCI SCO. The cheap discriminating test is one SCO connection over HCI to a
 headset; `BT_RFCOMM` is already in the module set so BlueALSA can try it. If the ROM
 refuses it, HFP needs a Gemini `btcvsd` node, a machine-driver link and a CVSD/mSBC
@@ -147,7 +147,7 @@ Wi-Fi at this light traffic. That is one boot, 4 opens and no ACL.
 
 ## After T1
 
-[0523](../../patches/proposals/0523-Bluetooth-btmt6797-keep-the-core-off-LE.patch) clears
+[0523](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0523-Bluetooth-btmt6797-keep-the-core-off-LE.patch) clears
 the LE bit in the Read Local Features reply, so the core skips LE init. Classic
 Bluetooth is what A2DP uses. This gives up LE until someone shows it works, including
 LE keyboards; the alternative, chasing each LE step the core takes with one device run
@@ -176,7 +176,7 @@ established. The code reads as if taking `wlan0` down closes it until `mac` relo
 **Read from public source:** Gemian's 3.18 `hci_core.c` has this exact command under
 `#if 0`, with a note that it fails the whole init because of the chip. So it is the
 chip, not a state we failed to set.
-[0524](../../patches/proposals/0524-Bluetooth-btmt6797-don-t-ask-for-the-MWS-transport-c.patch)
+[0524](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0524-Bluetooth-btmt6797-don-t-ask-for-the-MWS-transport-c.patch)
 sets the core's existing quirk for it.
 
 **For later LE work, inferred:** that same core's LE mask is `0x0f` plus LTK and
@@ -247,7 +247,7 @@ stop.
 
 ## After T2
 
-[0525](../../patches/proposals/0525-soc-mediatek-mt6797-consys-resend-unacknowledged-STP.patch)
+[0525](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0525-soc-mediatek-mt6797-consys-resend-unacknowledged-STP.patch)
 adds the vendor's resend. It changes the CONSYS module, so also GNSS, and halts now log
 `timeouts` and `resent`. The [engine fixture](../2026-11-01-gemini-gnss-link/test-stp-engine.c)
 covers order, resync bytes, ACKs during a resend and the final fail-stop, under ASan and
@@ -361,7 +361,7 @@ address, `gemian_radio` off, after a long CONSYS lifetime. Evidence is private u
 - Link clean: `failed=0 timeouts=0 resent=0`, assert 0, no call trace.
 
 **Inferred, and the leading explanation:** the firmware carries voice through the CVSD SRAM
-path whatever the host asks, as [the vendor's design](../../docs/hardware/mt6797-bluetooth.md#bluetooth-audio)
+path whatever the host asks, as [the vendor's design](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-bluetooth.md#bluetooth-audio)
 does on this chip (`hw_if == 3`). So the uplink goes to SRAM and never reaches HCI, and the
 downlink the headset hears comes from SRAM with nothing feeding it, so noise. HCI TX would be
 ignored.
@@ -482,9 +482,9 @@ the coded microphone packets straight back to the headset.
 
 | Change | What |
 | --- | --- |
-| [0527](../../patches/proposals/0527-ASoC-mediatek-btcvsd-stop-the-interrupt-before-unmap.patch) | Upstream's `remove` unmapped the registers while the interrupt was still live. Closes the gate and frees the interrupt first |
-| [0528](../../patches/proposals/0528-ASoC-mediatek-mt6797-add-a-card-for-the-Bluetooth-vo.patch) | A separate small card, so the working audio card neither waits on this driver nor changes |
-| [0529](../../patches/proposals/0529-arm64-dts-mediatek-gemini-station-describe-the-Bluet.patch) | The block and the card in the station's device tree. **Needs one new image** |
+| [0527](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0527-ASoC-mediatek-btcvsd-stop-the-interrupt-before-unmap.patch) | Upstream's `remove` unmapped the registers while the interrupt was still live. Closes the gate and frees the interrupt first |
+| [0528](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0528-ASoC-mediatek-mt6797-add-a-card-for-the-Bluetooth-vo.patch) | A separate small card, so the working audio card neither waits on this driver nor changes |
+| [0529](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0529-arm64-dts-mediatek-gemini-station-describe-the-Bluet.patch) | The block and the card in the station's device tree. **Needs one new image** |
 
 **Hazards read from the driver:**
 - It requests the interrupt at probe, before it closes the gate, and the idle path of its handler
@@ -669,7 +669,7 @@ disabled`, and SSH and USB ping stopped.
 **Verified in the code:** the driver sets no `dma_area`, and ASoC cannot supply `fill_silence`, so ALSA's default writes at
 `NULL + offset`, here 450 frames. It holds the stream lock with interrupts off, which fits the system
 stopping. alsa-lib's `snd_pcm_hw_drain` asks for that silence: 800 frames here, which is the fault's size.
-[0531](../../patches/proposals/0531-ASoC-mediatek-btcvsd-don-t-let-the-core-fill-silence.patch) gives
+[0531](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0531-ASoC-mediatek-btcvsd-don-t-let-the-core-fill-silence.patch) gives
 playback an area for it and stops declaring MMAP, which nothing backs. No notes reached the headset, so
 this says nothing about the coder.
 
@@ -1193,8 +1193,8 @@ The T14 table's next branch, repeating with switching, waits: switching isn't wh
 ## T16: the microphone in applications (2026-12-13)
 
 The owner's "Yes, build it". Image 159 on the daily Arch system, PipeWire 1.6.12, WirePlumber 0.5.19, BlueZ 5.88, on the charger with Wi-Fi joined.
-Only `btmt6797` was replaced, by hand: build from [1046](../../patches/v7.3.8/1046-Bluetooth-btmt6797-carry-voice-links-through-the-CON.patch)
-and [1047](../../patches/v7.3.8/1047-Bluetooth-btmt6797-report-the-end-of-a-cancelled-inq.patch). No ALSA card, no separate program.
+Only `btmt6797` was replaced, by hand: build from [1046](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1046-Bluetooth-btmt6797-carry-voice-links-through-the-CON.patch)
+and [1047](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1047-Bluetooth-btmt6797-report-the-end-of-a-cancelled-inq.patch). No ALSA card, no separate program.
 
 **Design.** T12 showed that the SRAM holds exactly what HCI voice packets would: mSBC frames of 60 bytes. So the bridge is in the HCI driver, not
 in front of ALSA. It serves interrupt 286 while a transparent link is up, hands three 60-byte SCO packets to the core for each batch, and writes

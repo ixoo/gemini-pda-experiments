@@ -56,8 +56,8 @@ was performed. Existing hardware evidence is linked rather than reclassified.
 Pages 129-131 specify VS1/VS2 voltage as `(0.6 + 0.00625 * code) * 2` volts
 and VPA as `(0.16 + 0.016 * code) * 3.125` volts. The latter simplifies to
 `0.5 + 0.05 * code`. Both the
-[integration regulator patch](../../patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
-and the [upstream-preparation patch](../../patches/upstream-4d7d9486/mt6351/0005-regulator-mt6351-add-E2-rails-with-device-local-desc.patch)
+[integration regulator patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
+and the [upstream-preparation patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/mt6351/0005-regulator-mt6351-add-E2-rails-with-device-local-desc.patch)
 instead use 600000 microvolts plus 6250 per selector for all three rails.
 The local regulator operations map these selectors directly through regmap;
 there is no scaling stage in those operations.
@@ -138,10 +138,10 @@ The PDF makes the buck-conversion audit a concrete priority and strengthens
 several existing control/trim interpretations. It does not close VCN33 enable
 logic, VCN28 source selection, exclusive PMIC writers, RTC reload or physical
 recovery behavior. No driver changes or new hardware-support claims result
-from this assessment. The [roadmap](../../docs/ROADMAP.md)
+from this assessment. The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md)
 owns current follow-up; the reconciliation above qualifies the historical
 open questions. The
-[support matrix](../../docs/HARDWARE_SUPPORT.md) retains its demonstrated scope.
+[support matrix](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md) retains its demonstrated scope.
 
 Validation: document/source cross-check, visual inspection of the material
 tables, host arithmetic for the four voltage vectors and two recorded words,

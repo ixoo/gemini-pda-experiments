@@ -180,7 +180,7 @@ this CPU preflight failure. No WMT request, firmware load or WLAN cycle occurred
 through the diagnostic action. Raw console and USB inventory remain private.
 
 HPS was disabled at initialization and preflight, but CPU0–7 was absent. The
-[historical LK handoff](../../docs/hardware/gemini-gemian-baseline.md#boot-handoff-and-storage-boundary)
+[historical LK handoff](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md#boot-handoff-and-storage-boundary)
 supplied `maxcpus=5`. The selected native source's `smp_prepare_cpus()` and
 `smp_init()` honor that limit; later `hps_cpu_init()` marks the remaining CPUs
 present without itself bringing them online. CPU0–4 therefore fits an initial

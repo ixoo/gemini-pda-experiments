@@ -22,7 +22,7 @@ side-key charging start leaves primary `boot` writable.
 Prior reports: the boot contract and FDT fixup audits (July), the boot2
 selection audit (July), the station's power-off tests and the side-key record.
 They are linked below rather than repeated. The durable summary is the
-[LK hardware page](../../docs/hardware/lk.md).
+[LK hardware page](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/lk.md).
 
 ## Provenance and environment
 
@@ -264,7 +264,7 @@ Acceptance of our image on primary `boot` remains inferred.
 
 ## Follow-up
 
-- The [LK hardware page](../../docs/hardware/lk.md) holds the durable facts
+- The [LK hardware page](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/lk.md) holds the durable facts
   and the open questions.
 - Next read-only reading, one request to the custodian when a station is
   already up, with no power cycle: the station's

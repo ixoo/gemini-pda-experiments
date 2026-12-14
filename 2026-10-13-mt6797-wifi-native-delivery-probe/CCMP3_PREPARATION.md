@@ -1,6 +1,6 @@
 # CCMP3 — strict management RX repair, fresh runtime only
 
-ROOT materially reviewed and approved the exact [0193 patch](../../patches/proposals/0193-wifi-mt6797-retain-strict-management-rx-in-ccmp-mode.patch),
+ROOT materially reviewed and approved the exact [0193 patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0193-wifi-mt6797-retain-strict-management-rx-in-ccmp-mode.patch),
 SHA256 `0297b9ee121ad5bff43fcca7f44ad0435cb588c89cc7032479da4d3e22a7d075`;
 source `e1ecfcd967a246ad72627b9fd2d92caaa31c59a0`, parent0fcdc1;
 MAC `261a159513497d6e541831f1db442ddbd4974f781173fac4d3c718d095cc6139`.
@@ -78,7 +78,7 @@ config-input `147330a1ffa587495babe41f72979778806847544c781e5cb93bbc8ba645ead1`.
 All actual built driver files equal approved sourcee1ecfcd9/MAC261a1595.
 Compilation/validation do not prove management response arrival or Wi-Fi support.
 
-[CCMP3 compositor](build-ccmp-candidate-3.py) is CCMP2's reviewed compositor with
+[CCMP3 compositor](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-candidate-3.py) is CCMP2's reviewed compositor with
 only real package/input/profile/series/source/patch pins changed. C32 parent,
 private64 RAM inventory/release substitution, config oracle, DT/PSCI/clock,
 container/header/padding and disk gates remain unchanged. No private image/RAM
@@ -103,11 +103,11 @@ No private image/RAM/key was copied to a worker. No rebuild or device action.
 
 [Fresh host](passive-host-ccmp3.py) uses capture-ccmp3/session-ccmp3/runtime-ccmp3
 through all underlying namespaces and the unchanged genuine-no-scan function.
-[Actual failure-main fixture](tests/ccmp3-no-scan-host-test.py) passes never-started
+[Actual failure-main fixture](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp3-no-scan-host-test.py) passes never-started
 helper failure, keeps failed compatibility false, and refuses started-child
 bypass. Private executor is mocked; no hardware preflight/execution claimed.
-[Composition oracle](tests/ccmp3-composition-test.py) reuses exact C32 config/
-negative gates. Optional [actual management fixture](tests/ccmp-management-path-test.py)
+[Composition oracle](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp3-composition-test.py) reuses exact C32 config/
+negative gates. Optional [actual management fixture](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp-management-path-test.py)
 also compares whole state on decoder-false and old-mode/new-goto queued content/
 status/state/strict parsed offset from identical synthetic input; ASan/UBSan pass.
 These tooling-only tests do not change approved0193 or require a binding rebuild.
@@ -159,7 +159,7 @@ seal/return does not imply Wi-Fi pass. Missing lease/leaf/cycle/ACK evidence sta
 absent; partial remains partial. Preserve available evidence and recover once
 through the reviewed identity/tool-bound path, never fabricate quiescence.
 
-[Actual wiring fixture](tests/ccmp3-wiring-test.py) passes real receipt/runtime
+[Actual wiring fixture](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp3-wiring-test.py) passes real receipt/runtime
 copy identity, fresh private binder/root/refusal/namespace paths, actual derived
 installer receipt/program/digest routing, missing-candidate CLI refusal, helper
 single spawn and actual passive-session private64/supplicant/CLI requirements.

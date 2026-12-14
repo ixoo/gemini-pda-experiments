@@ -29,7 +29,7 @@ The exact retained firmware passed the selected gen3 MTKE structural validator
 
 ## Proposed shared deltas for the integrator
 
-- Link the dedicated [hardware contract](../../docs/hardware/mt6797-wifi.md)
+- Link the dedicated [hardware contract](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-wifi.md)
   from `docs/hardware/README.md` and the Wi-Fi workstream evidence.
 - In `docs/hardware/mt6797-live-resource-map.md`, replace descriptions of a
   "proprietary gen2" host implementation with "vendor gen3 AHB SDIO-like"

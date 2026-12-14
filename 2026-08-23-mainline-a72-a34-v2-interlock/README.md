@@ -133,5 +133,5 @@ membership owner, bind physical readers, or create a boot candidate.
 ## Follow-up
 
 The authoritative next action is in
-[Roadmap Gate 7](../../docs/ROADMAP.md#7-bring-up-cpu8). Atomic publication is
+[Roadmap Gate 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8). Atomic publication is
 not part of this completed experiment.

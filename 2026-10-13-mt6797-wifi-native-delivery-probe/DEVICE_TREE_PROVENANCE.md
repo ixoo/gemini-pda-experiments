@@ -99,7 +99,7 @@ refused, a missing tree is refused, an equivalent tree is accepted).
 
 ## The fix: proposal 0261, the Wi-Fi service tree
 
-[`0261`](../../patches/proposals/0261-arm64-dts-mediatek-add-the-Gemini-PDA-Wi-Fi-service-tree.patch)
+[`0261`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0261-arm64-dts-mediatek-add-the-Gemini-PDA-Wi-Fi-service-tree.patch)
 adds `mt6797-gemini-pda-wifi-service.dts`, built on the current board file:
 the service enables, the connectivity configuration the driver runs with,
 and the later board changes undone. Proof, offline: the variant built in

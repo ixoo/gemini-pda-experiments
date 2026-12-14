@@ -103,7 +103,7 @@ no `CONFIG_MTK_PMIC_LEGACY` definition and WLAN carrier 1. Thus the selected sou
 branch uses both the PMIC selector operation and `regulator_enable()`; source
 and running binary are not byte-attested.
 
-The selected mainline [MT6351 regulator patch](../../patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
+The selected mainline [MT6351 regulator patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0015-regulator-mt6351-add-regulator-driver.patch)
 defines VCN28 enable as bit 1 of `LDO_VCN28_CON0` and uses regmap regulator
 enable/disable operations. It does not control the separately observed bit 3.
 Therefore a future CONSYS power-on cannot assume its VCN28 regulator vote

@@ -51,7 +51,7 @@ resolved config `483e0165368ce521f7f6e082e5acbc612c26badab7cacdc1e1cd60166f15c35
 is byte-identical to C4. Actual built driver files all equal approved85d1d621,
 including HIF904ee916/header55cea740/MACfdc2d7fb; consys76e11464 unchanged.
 
-[Compositor5](build-ccmp-candidate-5.py) changes only real input/package/profile/
+[Compositor5](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/build-ccmp-candidate-5.py) changes only real input/package/profile/
 series/source/patch pins from frozen compositor4. C32 private64 RAM, config/DT,
 container, padding and disk gates remain. ROOT executes with Python3.13 also
 resolved for child commands/derived shell via PATH:
@@ -121,7 +121,7 @@ export GEMINI_WIFI_SSH_BOOT=<fresh-authenticated-CCMP5-boot-UUID>
 "$PYTHON" "$P/laptop-session-ccmp5.py" --candidate "$CANDIDATE" --execute
 ```
 
-The [actual wiring fixture](tests/ccmp5-wiring-test.py) passes real receipt/copy,
+The [actual wiring fixture](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/tests/ccmp5-wiring-test.py) passes real receipt/copy,
 fresh private binder/roots, installer predecessor/program/digest, absent-candidate
 CLI refusal, capture/deployment routing, lower session/private64/supplicant/CLI
 requirements and helper single-spawn binding. It uses private executor fixtures,

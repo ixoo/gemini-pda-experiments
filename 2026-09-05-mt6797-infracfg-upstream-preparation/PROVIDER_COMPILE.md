@@ -16,7 +16,7 @@ previously missing compiler and linkage check, not kernel execution evidence.
 
 ## Exact source and profile
 
-The [manifest](../../kernel/manifest.json) reuses the existing complete source
+The [manifest](https://github.com/ixoo/gemini-pda-linux/blob/main/kernel/manifest.json) reuses the existing complete source
 tuple for upstream `4d7d9486c04d917265f64c55bd23b2cc4fe7749c` (7.3-rc1),
 archive SHA-256 `45590c057805bc9cf7281ce04d5dbde5316b7c8b017998cafac301f67e92682d`.
 The [two-patch series](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/patches/series-mt6797-provider-compile) contains only

@@ -21,7 +21,7 @@ The eMMC read budget remains unconsumed, with new-session admission still
 required before the read. It is not a ready-to-run test on the basis of this
 screen report. Keyboard preparation has a runnable userspace build path awaiting
 coordinator review and a Buildbox window; see [monitor handoff](../keyboard/MONITOR.md).
-The [roadmap](../../../docs/ROADMAP.md) retains ownership of work ordering.
+The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) retains ownership of work ordering.
 
 
 A later separate coordinator authorization admitted one current-state inspection

@@ -6,7 +6,7 @@ resume. Generic PM can skip a provider callback when its software state already
 says ON, including after an inconclusive OFF. A successful runtime-PM return
 alone is therefore insufficient before MCU or HIF access.
 
-The [single logical patch](../../patches/proposals/0034-pmdomain-mediatek-report-confirmed-opted-domain-on.patch)
+The [single logical patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0034-pmdomain-mediatek-report-confirmed-opted-domain-on.patch)
 adds `mtk_pm_domain_confirmed_on()` beside the existing OFF and retained-fault
 queries. It reuses the provider's checked dual-status reader, refuses mixed
 bits and read errors, and returns zero only when both CONN status bits are ON

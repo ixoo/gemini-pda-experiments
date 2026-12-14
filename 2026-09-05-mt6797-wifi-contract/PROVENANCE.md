@@ -19,7 +19,7 @@ The device scope is the named project's Gemini described in the
 | Input | Verification and use | Limit |
 | --- | --- | --- |
 | Existing [partition backup](../2026-07-14-mmc-partition-backup/README.md), capture `20260715T020041Z` | Private manifest integrity, successful capture status, full image hashes, exact sizes and restricted host permissions checked for the five calibration-related images and the Linux image | Non-atomic capture; file presence is historical, not necessarily current or coherent |
-| Retained `gemian-2019` userspace corpus | Selected ELF files verified against its 696-entry private manifest; static analysis through the [read-only RE environment](../../docs/DEV_VM.md#reverse-engineering) | This is the earlier corpus documented there, not the later 621-entry July extraction; no equality with the installed July producer is claimed |
+| Retained `gemian-2019` userspace corpus | Selected ELF files verified against its 696-entry private manifest; static analysis through the [read-only RE environment](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/DEV_VM.md#reverse-engineering) | This is the earlier corpus documented there, not the later 621-entry July extraction; no equality with the installed July producer is claimed |
 | Pinned public Gemini/Gemian configuration and selected Planet gen3 source | Public configuration files re-fetched and hashed; consumer identity remains the pin in [CALIBRATION.md](CALIBRATION.md) | Public source selection is not proof of the installed configuration or loaded driver/firmware pair |
 
 Host and VM free space were checked before image inspection. No source tree,
@@ -120,7 +120,7 @@ The remaining dependency is an attributable record-production history and
 exact board/firmware application contract. This result supplies no device
 action budget and no permission to initialize the radio. Shared ownership
 and recovery requirements remain in [OWNERSHIP.md](OWNERSHIP.md); ordering
-remains solely with [the roadmap](../../docs/ROADMAP.md).
+remains solely with [the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 ## Reproduction and review
 

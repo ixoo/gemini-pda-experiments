@@ -208,7 +208,7 @@ recovery success, not current custody or fresh admission.
 
 ## Deployment reuse boundary
 
-The current [shared boot2 guard](../../../scripts/boot2-device-guard.sh)
+The current [shared boot2 guard](https://github.com/ixoo/gemini-pda-mainline/blob/main/scripts/boot2-device-guard.sh)
 must run after live GPT selection and immediately before a write. The
 [V4 guard derivation](../../2026-09-04-mt6797-thermal-snapshot/scripts/v4_installer_guard.py)
 and [strict receipt parser](../../2026-09-04-mt6797-thermal-snapshot/scripts/v4_deployment_receipt.py)

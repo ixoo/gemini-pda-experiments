@@ -77,4 +77,4 @@ input identity refusal, Python syntax, local links, diff checks and the
 repository manifest-series invariant checks passed. No shell or kernel source
 changed; no kernel build was required. Source material was referenced rather
 than copied, and no raw ADC values or calibration data were used or published.
-Ordered follow-up belongs only to the [roadmap](../../docs/ROADMAP.md).
+Ordered follow-up belongs only to the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

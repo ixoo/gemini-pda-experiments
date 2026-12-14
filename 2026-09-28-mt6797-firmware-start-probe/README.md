@@ -7,7 +7,7 @@ not run. This experiment connects the existing CONFIG/ACK/PDA and WIFI_START
 transport to that retained, four-section image. It remains a diagnostic
 profile, not a network driver or a claim of usable Wi-Fi.
 
-[Patch 0045](../../patches/proposals/0045-soc-mediatek-probe-bounded-MT6797-WLAN-firmware-start.patch)
+[Patch 0045](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0045-soc-mediatek-probe-bounded-MT6797-WLAN-firmware-start.patch)
 extends the same serialized, one-boot CONSYS owner behind
 `mediatek,one-shot-firmware-start-probe`. The owner repeats the previously
 accepted power, chip-ID, reset, HIF and region-18 admission sequence in the

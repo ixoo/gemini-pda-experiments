@@ -11,7 +11,7 @@ failed. For example, a successful regulator request followed by pinctrl
 `-EINVAL` returns zero. The MMC core consequently retains the requested
 signaling voltage as though the full transition succeeded.
 
-The [single patch](../../patches/upstream-4d7d9486/mmc/0001-mmc-mtk-sd-propagate-pinctrl-errors-during-voltage.patch)
+The [single patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/upstream-4d7d9486/mmc/0001-mmc-mtk-sd-propagate-pinctrl-errors-during-voltage.patch)
 returns the pinctrl result for both the 1.8 V and 3.3 V paths. It preserves
 operation order, unsupported-voltage rejection, regulator errors and the
 existing missing-supply behavior. It introduces no retry or driver-local

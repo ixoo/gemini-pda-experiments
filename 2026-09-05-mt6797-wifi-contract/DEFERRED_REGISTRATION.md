@@ -2,7 +2,7 @@
 
 This work follows `df61a2356023d7db4f74901624ae95ba28f2fc8a` and implements
 the provider-registration operation identified in [POWER_DOMAIN.md](POWER_DOMAIN.md).
-The [kernel proposal](../../patches/proposals/0001-pmdomain-mediatek-defer-initial-activation.patch)
+The [kernel proposal](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0001-pmdomain-mediatek-defer-initial-activation.patch)
 adds an explicit capability for an initially-off standalone domain to register
 without an initial power callback. A refused domain occupies a NULL onecell
 slot; other domains keep their indices and normal registration behavior.
@@ -138,7 +138,7 @@ standard subsystem interfaces. No consumer is enabled here.
 The exact remaining rail/reset/SPM-control/order/rollback prerequisites stay
 in [the power-domain contract](POWER_DOMAIN.md). Passive registration is not
 Wi-Fi support, a safe power transition or authorization for a device action.
-The [roadmap](../../docs/ROADMAP.md) alone orders subsequent work.
+The [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) alone orders subsequent work.
 
 ## Reproduction and validation
 

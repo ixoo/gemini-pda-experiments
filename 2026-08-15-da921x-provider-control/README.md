@@ -150,7 +150,7 @@ closed.
 
 ## Follow-up
 
-Follow the single ordered action in [`docs/ROADMAP.md`](../../docs/ROADMAP.md):
+Follow the single ordered action in [`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md):
 audit the shared current kernel/container against the last serviceable and
 retained-pstore baselines, then add one earliest durable checkpoint before any
 further boot. Do not repeat either observer or control candidate.

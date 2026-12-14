@@ -43,7 +43,7 @@ and no-network KUnit gates pass, a separately named candidate may replace the
 retired image. Its only new decision path is the explicit pre-clock stage.
 
 The ordered continuation remains in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md#7-bring-up-cpu8).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8).
 
 ## Current result
 

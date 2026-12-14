@@ -8,7 +8,7 @@ reservation of at least 1 MiB, but then checks the busy iomem resource as
 **exactly** 1 MiB and retains only its base. A valid larger reservation would
 fail probe, and the later image owner could not revalidate its full extent.
 
-[Patch 0042](../../patches/proposals/0042-soc-mediatek-retain-full-MT6797-CONSYS-boot-reservation.patch)
+[Patch 0042](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0042-soc-mediatek-retain-full-MT6797-CONSYS-boot-reservation.patch)
 retains the complete resource returned by the reserved-memory API and requires
 the busy boot resource to match its start and end. It changes no power, HIF,
 firmware, remap or EMI protection operation. The

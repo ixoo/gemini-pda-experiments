@@ -274,7 +274,7 @@ modified logo, initramfs, boot image, or device partition was produced or used.
 ## Follow-up
 
 Durable conclusions are summarized in
-[`../../docs/hardware/boot-graphics.md`](../../docs/hardware/boot-graphics.md).
+[`../../docs/hardware/boot-graphics.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/boot-graphics.md).
 The owner has deliberately deferred graphical redesign, repacking, and all
 device writes. This record does not add an implementation step to the roadmap
 and does not authorize work on `logo`, primary `boot`, or any other protected

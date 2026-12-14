@@ -13,7 +13,7 @@
 | Device variant | The project's development Gemini PDA |
 | Date(s) | 2026-11-06 to 2026-12-10 |
 | Investigator(s) | Julien Etienne |
-| Tracking issue | [Roadmap step 1](../../docs/ROADMAP.md#1-after-v1), [v1 gaps 1, 4, 6, 10](../../docs/RELEASE_READINESS.md#known-gaps-in-v1) |
+| Tracking issue | [Roadmap step 1](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#1-after-v1), [v1 gaps 1, 4, 6, 10](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/RELEASE_READINESS.md#known-gaps-in-v1) |
 
 ## Question or hypothesis
 
@@ -62,7 +62,7 @@ Today's decisions:
   go in `IgnorePkg`, since only boot-slot writes change the kernel.
 - **Firmware.** The device's own files are copied to `/usr/lib/firmware/mediatek/mt6797/`,
   with no package owning them, by [`gemian-firmware`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-11-06-gemini-arch-root/gemian-firmware) from the owner's
-  Gemian system ([firmware](../../docs/hardware/firmware.md#the-set-the-card-root-carries)).
+  Gemian system ([firmware](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/firmware.md#the-set-the-card-root-carries)).
   Without that system, [`planet-firmware`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-11-06-gemini-arch-root/planet-firmware) fetches the same files from Planet's
   own download first (2026-12-13; not yet tried on a card).
   They are never in a published image.
@@ -259,7 +259,7 @@ First implementation steps, in order:
 ### Step 1 result
 
 **Changes:**
-- [`configs/gemini-a53-station.fragment`](../../configs/gemini-a53-station.fragment) adds
+- [`configs/gemini-a53-station.fragment`](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station.fragment) adds
   `CRYPTO_USER_API_HASH`, `CRYPTO_USER_API_SKCIPHER` and `KEY_DH_OPERATIONS`.
 - The station's [`init`](https://github.com/ixoo/gemini-pda-mainline/blob/cd7503205315b1aa4f125ff8af2c4b310dda3e98/experiments/2026-10-30-mainline-dev-station/initramfs/init) gains the
   handover branch.
@@ -1218,7 +1218,7 @@ while the Mali sat idle.
   - Bluetooth voice: hand-load only.
 - **Limits that now apply at every boot:** with Panfrost loaded, the GPU's VGPU rail and LDOs
   stay on at idle. Each group's other limits are in
-  [the support matrix](../../docs/HARDWARE_SUPPORT.md).
+  [the support matrix](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/HARDWARE_SUPPORT.md).
 
 ### Card-14 first boot (2026-11-08, `station-work-89` `a01d1b0c`, boot `bc53ae17`)
 
@@ -1334,7 +1334,7 @@ through Panfrost, or falls back to software, needs the device.
 #### Keybindings on the Gemini keyboard (owner, 2026-11-08)
 
 The owner asked that the Umbriel and Noctalia bindings "make sense on the gemini". What the
-keyboard has ([keyboard](../../docs/hardware/keyboard.md)):
+keyboard has ([keyboard](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/keyboard.md)):
 
 - **Modifiers:** Ctrl and Alt at the bottom left, and both Shift keys.
 - **Fn:** it is `KEY_LEFTMETA`, but the Gemini layouts make it xkb level 3 (Mod5), the symbol

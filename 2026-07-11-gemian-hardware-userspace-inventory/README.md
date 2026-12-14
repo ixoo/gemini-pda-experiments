@@ -34,7 +34,7 @@ properties and process output to avoid unique identifiers and user command
 lines.
 
 The repository-level
-[`scripts/extract-device-userspace`](../../scripts/extract-device-userspace)
+[`scripts/extract-device-userspace`](https://github.com/ixoo/gemini-pda-mainline/blob/main/scripts/extract-device-userspace)
 uses [`scripts/list-extract-files.sh`](scripts/list-extract-files.sh) to create a
 private, checksummed copy beneath Git-ignored `artifacts/`. Extraction is
 explicit because the payload has unknown or proprietary redistribution terms.
@@ -71,6 +71,6 @@ The corpus remains below the Git-ignored `artifacts/` tree.
 `confirmed` that Gemian depends on a substantial Android vendor compatibility
 stack, not just firmware plus standard Linux interfaces. The durable subsystem
 map and migration implications are in
-[Gemian hardware-specific userspace](../../docs/hardware/vendor-userspace.md).
+[Gemian hardware-specific userspace](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/vendor-userspace.md).
 No support-matrix runtime state changes because this describes the historical
 vendor environment, not current mainline.

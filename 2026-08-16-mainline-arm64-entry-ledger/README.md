@@ -212,4 +212,4 @@ Image is serviceable with the Stage-27 DTB.
 
 Do not repeat this artifact or reuse returned empty slots as a negative entry
 oracle. Follow the DTB repair action owned by
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).

@@ -68,5 +68,5 @@ run; throughput and the per-frame cost are.
 `artifacts/wifi-throughput-quiet-console-1/` (sealed session, PRE_RECOVERY and
 FINAL hash lists), `artifacts/device-install-evidence/mt6797-wifi-tx-quiet-console-deployment-1/`
 (install receipt, full readback verified),
-[validator](validate-tx-quiet-console-candidate.py),
+[validator](https://github.com/ixoo/gemini-pda-experiments/blob/64f7a6b5bad65e532789d77afb199f2e5cb211c7/2026-10-13-mt6797-wifi-native-delivery-probe/validate-tx-quiet-console-candidate.py),
 [scalars](results/tx-quiet-console-runtime-scalars.json).

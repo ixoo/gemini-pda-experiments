@@ -55,7 +55,7 @@ upstream packaging instead of maintaining a second kernel-file layout. The
 retained-loader adapter must consume an explicitly selected package/release,
 its matching Gemini DTB and an explicitly selected initramfs. Keep the original
 package files intact. Construct and validate the development Android-v0 image
-with the existing [kernel/container workflow](../../docs/KERNEL_WORKFLOW.md),
+with the existing [kernel/container workflow](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/KERNEL_WORKFLOW.md),
 including LK size/format constraints and exact provenance. A generated distro
 initramfs is a new input; it does not inherit the tested diagnostic initramfs's
 size, drivers, authentication, startup behavior or recovery result.

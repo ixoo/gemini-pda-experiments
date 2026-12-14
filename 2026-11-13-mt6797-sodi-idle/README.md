@@ -10,7 +10,7 @@
 | Device variant | Named Gemini PDA development unit, mainline station on boot2 |
 | Date(s) | 2026-11-13 to 2026-11-24 |
 | Investigator(s) | Julien Etienne |
-| Tracking issue | none; [roadmap](../../docs/ROADMAP.md) section 2, Power |
+| Tracking issue | none; [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) section 2, Power |
 
 ## Question or hypothesis
 
@@ -56,8 +56,8 @@ The owner chose to pursue the vendor's system idle states instead of more
 hotplug automation ("Pursue SODI instead", relayed by the custodian). The
 target is the screen-off state while the station stays awake: music playing,
 a download running, the Wi-Fi link kept. This section plans it from what is
-already known (the [programs page](../../docs/hardware/mt6797-spm-programs.md),
-the [SPM sleep page](../../docs/hardware/mt6797-spm-sleep.md), this record's
+already known (the [programs page](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-programs.md),
+the [SPM sleep page](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-sleep.md), this record's
 S0-S1, W3b and items 1-5). Nothing is built yet.
 
 ### Which state
@@ -341,7 +341,7 @@ which processes arm the timers (`/proc/timer_list` or a short trace of
 
 The owner approved the module and its writes ("yes", relayed by the
 custodian).
-[`0768`](../../patches/proposals/0768-soc-mediatek-add-a-module-that-gates-the-MT6797-s-un.patch)
+[`0768`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0768-soc-mediatek-add-a-module-that-gates-the-MT6797-s-un.patch)
 adds `mt6797-gate-unused` (`=m`, `CONFIG_MT6797_GATE_UNUSED` in
 `gemini-a53-station-spm-sleep.fragment`). At load it gates D0's group 1, and
 only a gate that is still on, that no enabled device tree node lists in its
@@ -360,7 +360,7 @@ only a gate that is still on, that no enabled device tree node lists in its
 - **Nothing on the station uses these.** UART1-3 are `disabled` in
   `mt6797.dtsi` and nothing enables them; the console is UART0 (`ttyS0` and
   `tty1` on the command line). The SPI controllers come from
-  [0073](../../patches/v7.1.3/0073-arm64-dts-mediatek-mt6797-add-disabled-SPI-controllers.patch)
+  [0073](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0073-arm64-dts-mediatek-mt6797-add-disabled-SPI-controllers.patch)
   and are disabled; no MT6797 PWM, IR or AES node exists; ICUSB is only on
   the disabled USB 1.1 node from 0070. The module checks all of this again
   at run time and logs every gate it leaves on and why.
@@ -479,7 +479,7 @@ these gates. It is worth a separate look at what the card root's software
 ### G2: the disabled I2C controllers' gates (prepared 2026-11-13)
 
 The owner approved G2 ("go", relayed by the custodian).
-[`0770`](../../patches/proposals/0770-soc-mediatek-mt6797-gate-unused-gate-the-disabled-I2.patch)
+[`0770`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0770-soc-mediatek-mt6797-gate-unused-gate-the-disabled-I2.patch)
 adds I2C2 and I2C3 (`0x10001080` bits 13 and 14) and I2C2_IMM and I2C2_ARB
 (`0x100010a8` bits 3 and 4) to `mt6797-gate-unused`, with the matching
 clears at `rmmod`, under the same three checks.
@@ -558,7 +558,7 @@ Checked against v7.1:
 - In addition, `uart_resume_port()` powers a console port back on after
   every suspend, which would undo any detach at the first resume.
 
-[`0769`](../../patches/proposals/0769-serial-core-power-a-port-down-when-its-console-is-de.patch)
+[`0769`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0769-serial-core-power-a-port-down-when-its-console-is-de.patch)
 (built in, `serial_core.c`, which no other patch in the series touches):
 on detach it clears `port->console` and powers the port off unless it is
 open; on re-attach it powers it on and sets the flag before registering;
@@ -596,7 +596,7 @@ stayed *initialized* with nobody holding it. 0769 powers a port off on
 detach only if it is not initialized, so it skipped the power-off. The
 console's own reference is the one that came and went with each toggle.
 
-[`0777`](../../patches/proposals/0777-serial-core-shut-down-a-closed-port-when-its-console.patch)
+[`0777`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0777-serial-core-shut-down-a-closed-port-when-its-console.patch)
 (built in, on top of 0769): on detach, a port that no one has open but
 that is still initialized gets the shutdown the earlier close skipped,
 which ends in the power-off; a never-initialized port is powered off as
@@ -672,7 +672,7 @@ few mA.
 `/usb@11200000` (the MUSB driver is neither loaded nor autoloaded): a loader
 leftover that `mt6797-gate-unused` skipped only because an enabled node lists
 it.
-[`0789`](../../patches/proposals/0789-soc-mediatek-mt6797-gate-unused-gate-a-clock-whose-n.patch)
+[`0789`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0789-soc-mediatek-mt6797-gate-unused-gate-a-clock-whose-n.patch)
 counts a listing node as a user only when a driver is bound to its platform
 device; a node that is not a platform device still counts as one, and a
 driver that binds later enables the clock through the framework as usual. It
@@ -693,7 +693,7 @@ and 27 as the audio 26 MHz gates. It is not a deep-idle or SODI condition.
 
 The custodian found in the vendor display driver (`disp_lowpower.c`,
 `_acquire_wrot_resource`; recorded in
-[display-panel §3.6](../../docs/hardware/display-panel.md)) that in video
+[display-panel §3.6](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/display-panel.md)) that in video
 mode the vendor lends MDP WROT's SRAM to RDMA0 while the display idles
 (`DISP_REG_RDMA_SRAM_SEL`, RDMA `0x0b0`, then the RDMA FIFO settings again),
 "to increase the SODI ratio". A deeper scanout FIFO leaves longer gaps
@@ -772,7 +772,7 @@ and the BSI setting applies only with modem, C2K and CONN off.
 
 ### D3 implementation (0802, 2026-11-16)
 
-[`0802`](../../patches/proposals/0802-soc-mediatek-mt6797-spm-sleep-run-one-SODI-period-on.patch)
+[`0802`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0802-soc-mediatek-mt6797-spm-sleep-run-one-SODI-period-on.patch)
 turns S1's `.enter` into one function for both programs and adds a debugfs
 file, `/sys/kernel/debug/sodi_once_ms`. Writing 1-2000 runs one SODI period
 of that many milliseconds on CPU0 and logs a `sodi cg:` (or `sodi pdn:`)
@@ -892,7 +892,7 @@ worked.
 `mediatek,mt6797-i2c`, but the Gemini DT gives I2C6 its own,
 `mediatek,mt6797-idvfs-i2c` (0116), so the lookup found nothing and the path
 returned without a log line.
-[`0803`](../../patches/proposals/0803-soc-mediatek-mt6797-spm-sleep-find-I2C6-by-path-and-.patch)
+[`0803`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0803-soc-mediatek-mt6797-spm-sleep-find-I2C6-by-path-and-.patch)
 finds it by path, `/i2c@1100e000`, as the project's other I2C6 code does
 (`i2c-mt65xx` binds that compatible and registers a normal adapter), and logs
 a line for every refusal. Module only; compile-checked with `W=1` on the
@@ -949,7 +949,7 @@ key, an audio period and a Wi-Fi packet; D5 is the CPU0-only cpuidle driver.
 ### D4: device wakes through SYS_CIRQ (prepared 2026-11-16)
 
 **What changes from D3.**
-[`0804`](../../patches/proposals/0804-soc-mediatek-mt6797-spm-sleep-SODI-device-wakes-thro.patch)
+[`0804`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0804-soc-mediatek-mt6797-spm-sleep-SODI-device-wakes-thro.patch)
 (module only) gives a SODI period the vendor's SODI wake sources and
 SYS_CIRQ:
 
@@ -973,7 +973,7 @@ SYS_CIRQ:
 - **Two more refusals.** The vendor's conditions also require the MSDC
   clocks off (its `msdc_clk_status`), and its audio driver forbids SODI
   while a buffer is in DRAM (`AudDrv_Emi_Clk_On()`, see the
-  [audio page](../../docs/hardware/gemini-audio.md)). The period is refused
+  [audio page](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-audio.md)). The period is refused
   in two cases:
   - MSDC0 (eMMC) or MSDC1 (microSD) is clocked (`0x10001094` bits 2 and 4
     not gated);
@@ -1104,7 +1104,7 @@ saw it because its wake set was only the timer and EINT. The PCM timer
 already ends each period, so APXGPT is not needed.
 
 **Change.**
-[`0805`](../../patches/proposals/0805-soc-mediatek-mt6797-spm-sleep-leave-APXGPT-out-of-th.patch)
+[`0805`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0805-soc-mediatek-mt6797-spm-sleep-leave-APXGPT-out-of-th.patch)
 leaves APXGPT out by default. The wake set becomes a module parameter,
 `sodi_wake_src`, always limited to the vendor set with the timer forced on,
 so another source found stuck can be dropped without a new build (`D4_WAKE=`
@@ -1156,7 +1156,7 @@ every interrupt must reach the program, is to record **level** SPIs in
 SYS_CIRQ too.
 
 **Change.**
-[`0806`](../../patches/proposals/0806-soc-mediatek-mt6797-spm-sleep-optionally-record-leve.patch)
+[`0806`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0806-soc-mediatek-mt6797-spm-sleep-optionally-record-leve.patch)
 adds `sodi_cirq_level`, off by default. When set:
 - every enabled level SPI in the CIRQ range is recorded too, with its
   polarity;
@@ -1373,7 +1373,7 @@ intact. The next stage is D5.
 ### D5: SODI as CPU0's idle state (prepared 2026-11-16)
 
 **What changes.**
-[`0816`](../../patches/proposals/0816-soc-mediatek-mt6797-spm-sleep-SODI-as-CPU0-s-idle-st.patch)
+[`0816`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0816-soc-mediatek-mt6797-spm-sleep-SODI-as-CPU0-s-idle-st.patch)
 (module only) registers a cpuidle driver for CPU0 alone, with two states:
 WFI and SODI. SODI starts disabled; writing 0 to
 `/sys/devices/system/cpu/cpu0/cpuidle/state1/disable` enables it. The menu
@@ -1628,7 +1628,7 @@ explained.
 
 ### Request D5b (approved 2026-11-17): the order up to 0806, on image 137
 
-[`0817`](../../patches/proposals/0817-soc-mediatek-mt6797-spm-sleep-program-SYS_CIRQ-after.patch)
+[`0817`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0817-soc-mediatek-mt6797-spm-sleep-program-SYS_CIRQ-after.patch)
 (module only) programs SYS_CIRQ and masks the GIC after the kick again, as
 up to 0806. It keeps the pending check, now before the PCM reset with the
 GIC unmasked. It is compile-checked with `W=1`, with and without
@@ -1750,7 +1750,7 @@ reached from the SODI state.
 
 ### Request D5d (approved 2026-11-17): 0817 without the cpuidle driver
 
-[`0819`](../../patches/proposals/0819-soc-mediatek-mt6797-spm-sleep-optionally-skip-the-SO.patch)
+[`0819`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0819-soc-mediatek-mt6797-spm-sleep-optionally-skip-the-SO.patch)
 (module only) adds `sodi_idle` (default on). Loaded with `sodi_idle=0`, the
 module does not register the cpuidle driver and is otherwise 0817. It is
 compile-checked with `W=1`, with and without `CONFIG_CPU_IDLE`, and
@@ -1821,7 +1821,7 @@ on a quiet link.
 
 ### Request D5e (approved 2026-11-17): the WFI state alone
 
-[`0820`](../../patches/proposals/0820-soc-mediatek-mt6797-spm-sleep-optionally-register-th.patch)
+[`0820`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0820-soc-mediatek-mt6797-spm-sleep-optionally-register-th.patch)
 (module only) adds `sodi_idle_states` (default 2). Loaded with
 `sodi_idle_states=1`, the module registers the cpuidle driver with the WFI
 state alone. The idle loop then skips the governor and stops the tick as
@@ -1891,7 +1891,7 @@ missing P1-P3 and in SODI entered from idle.
 
 ### Request D5f (approved 2026-11-17): two states, test periods end before the tick
 
-[`0821`](../../patches/proposals/0821-soc-mediatek-mt6797-spm-sleep-optionally-end-test-pe.patch)
+[`0821`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0821-soc-mediatek-mt6797-spm-sleep-optionally-end-test-pe.patch)
 (module only) adds a line to each test period's log: the time from entry
 to CPU0's next local timer event, and the period's length. It also adds
 `sodi_timer_cap` (default off). With it on, a test period ends 1 ms before
@@ -1973,7 +1973,7 @@ middle of a SODI period hangs the bus.
 
 ### Request D5g (approved 2026-11-17): check CPU0's SGIs and PPIs
 
-[`0822`](../../patches/proposals/0822-soc-mediatek-mt6797-spm-sleep-check-CPU0-s-SGIs-and-.patch)
+[`0822`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0822-soc-mediatek-mt6797-spm-sleep-check-CPU0-s-SGIs-and-.patch)
 (module only) maps CPU0's redistributor, checking that its affinity is 0.
 The pending check then also refuses a period when:
 - an enabled SGI or PPI is pending there (`GICR_ISPENDR0` &
@@ -2153,7 +2153,7 @@ is what is stuck when a period does not return:
 During a period, nothing but the program can end CPU0's wait: its timers
 are masked, and so is every device interrupt at the GIC.
 
-[`0824`](../../patches/proposals/0824-soc-mediatek-mt6797-spm-sleep-bound-the-SODI-wait-wi.patch)
+[`0824`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0824-soc-mediatek-mt6797-spm-sleep-bound-the-SODI-wait-wi.patch)
 (module only) arms CPU0's physical timer (CNTP, INTID 30, which stays
 enabled through the GIC mask) as a backstop for SODI periods. It fires
 100 ms after the PCM timer should end the period. If it fires first:
@@ -2215,7 +2215,7 @@ with a 31 s timeout. So a CPU hang alone would be reset by the watchdog
 about 31 s later. A power event, such as a rail collapsing, would reset
 it sooner and by another path. LK passes the preloader's reason to Gemian
 as `boot_reason`: 0 power key, 3 watchdog, 4 watchdog reboot, 6 two-second
-reboot ([LK](../../docs/hardware/lk.md)). Gemian booted after every D5
+reboot ([LK](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/lk.md)). Gemian booted after every D5
 reset, so its kernel log for those boots holds the reason, if Gemian
 keeps it.
 
@@ -2819,7 +2819,7 @@ with `PCM_FSM_STA`, `r6` and `SPM_SW_RSV_5`:
 
 ### Request D5p (approved 2026-11-18): the PCM watchdog ends a stuck period
 
-[`0826`](../../patches/proposals/0826-soc-mediatek-mt6797-spm-sleep-optionally-end-stuck-t.patch)
+[`0826`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0826-soc-mediatek-mt6797-spm-sleep-optionally-end-stuck-t.patch)
 (module only) adds `sodi_pcm_wdt` (default off). For test periods it sets
 `PCM_WDT_VAL` (`0x034`) to the PCM timer plus 65,536 ticks (2 s), sets
 `PCM_CON1` watchdog enable and wake mode before the kick, and adds wake
@@ -2986,7 +2986,7 @@ wake, and it may have changed the reset path and cost the latches.
   request was down, which would freeze far more than the PCM. The latch
   is taken at the TOPRGU reset, not at the hang.
 
-[`0828`](../../patches/proposals/0828-soc-mediatek-mt6797-spm-sleep-log-r0-r7-and-their-st.patch)
+[`0828`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0828-soc-mediatek-mt6797-spm-sleep-log-r0-r7-and-their-st.patch)
 (module only, read only) logs `POWER_ON_VAL0/1` at each entry and `r0`
 and `r7` after each return. `d4.sh` logs the line. It is compile-checked
 with `W=1`, with and without `CONFIG_CPU_IDLE`, and checkpatch
@@ -3040,7 +3040,7 @@ program from the DRAM carveout into the SPM's IM.
 The no-driver hang (`LATCH_1` `fd8d3239`) ran past `0x411`, so it is
 probably a different stall. D5p's part 1 still covers it.
 
-[`0827`](../../patches/proposals/0827-soc-mediatek-mt6797-spm-sleep-optionally-wait-for-or.patch)
+[`0827`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0827-soc-mediatek-mt6797-spm-sleep-optionally-wait-for-or.patch)
 (module only) adds two test-period options, both off by default:
 - `sodi_im_wait`: just before the PCM kick, poll `PCM_FSM_STA` for up to
   200 us until its IM state (bits 9:7) is back at its idle value. If it
@@ -3336,7 +3336,7 @@ give "kicked, never ran `0x402`". Against it:
 
 So it can only be a timing-dependent cause.
 
-[`0830`](../../patches/proposals/0830-soc-mediatek-mt6797-spm-sleep-optionally-start-r7-fr.patch)
+[`0830`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0830-soc-mediatek-mt6797-spm-sleep-optionally-start-r7-fr.patch)
 (module only) adds `sodi_r7_vendor` (default off). For test periods, `r7`
 starts from `0x00015820`. Only the value of the approved
 `PCM_REG_DATA_INI` write changes. `POWER_ON_VAL1` itself is not written,
@@ -3375,7 +3375,7 @@ takes `D4_R7_VENDOR=1`.
 - The zero-length returns stop at the pre-pause wait (`0x42e`) and exit
   before `0x47a`, where the program writes the enable.
 
-[`0831`](../../patches/proposals/0831-soc-mediatek-mt6797-spm-sleep-log-PCM_EVENT_VECTOR_E.patch)
+[`0831`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0831-soc-mediatek-mt6797-spm-sleep-log-PCM_EVENT_VECTOR_E.patch)
 (module only) logs `PCM_EVENT_VECTOR_EN` after the PCM reset and just
 before the kick (`vec_en=A>B` on the `io` line). This only reads. It also
 adds `sodi_vec_clear` (default off), which writes 0 there before the kick
@@ -3523,13 +3523,13 @@ registers do not record. Two ways on, for the owner to choose:
 
 The owner chose option 1, the CPU8 observer.
 
-[`0832`](../../patches/proposals/0832-soc-mediatek-mt6797-spm-sleep-acknowledge-SYS_CIRQ-w.patch)
+[`0832`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0832-soc-mediatek-mt6797-spm-sleep-acknowledge-SYS_CIRQ-w.patch)
 (module only) is the fix for the early aborts above. `spm_cirq_disable()`
 now writes `~0` to every `CIRQ_ACK` word right after the flush, so no
 status is left for the next kick. That is a new write at a new time, and
 it applies to every SODI period, with no parameter.
 
-[`0833`](../../patches/proposals/0833-soc-mediatek-mt6797-spm-sleep-optionally-observe-the.patch)
+[`0833`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0833-soc-mediatek-mt6797-spm-sleep-optionally-observe-the.patch)
 (module only) adds `sodi_obs` (default off, load time only):
 - **What may stay online.** CPU8 may stay online beside CPU0. Test and idle
   periods then accept CPU0 and CPU8 as the only online CPUs. A period
@@ -3864,7 +3864,7 @@ cable out.
 ### Request D5t run 4 (run 2026-11-20): read the RAM console in Gemian
 
 Gemian uses the same ramoops layout as the station
-([baseline](../../docs/hardware/gemini-gemian-baseline.md#exact-active-ramoops-layout)),
+([baseline](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md#exact-active-ramoops-layout)),
 and has shown a station's console record in its own pstore after a station
 `reboot` (station boot eda50de3). Booting Gemian again, or booting boot2,
 overwrites that zone. So when a hang lands in Gemian, the custodian reads
@@ -4141,7 +4141,7 @@ no observer. Battery 37 %, lid open, cable out. Pre-module read: latches 0,
 ### Request D5w (proposed): D5v again, with the side key held through the reset
 
 LK selects boot2 when the side key is held as it starts
-([keyboard](../../docs/hardware/keyboard.md)), so the catch does not need
+([keyboard](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/keyboard.md)), so the catch does not need
 the owner to see the bootloader. The custodian sees the hang live: the
 pings stop. From then the owner holds the side key down until the boot2
 kernel is up, however long the reset takes. A clip or a rubber band can
@@ -6451,7 +6451,7 @@ programs, no vendor text.
   1.2 µs if it counts 26 MHz PCM cycles); `0x20000200` is about 20 µs.
 
 **Variants 6 and 7 (0847).**
-[`0847`](../../patches/proposals/0847-soc-mediatek-mt6797-spm-sleep-add-SODI-variants-chan.patch)
+[`0847`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0847-soc-mediatek-mt6797-spm-sleep-add-SODI-variants-chan.patch)
 (module only) adds two variants that change one data word each, checked
 against its original before the write (the load fails otherwise):
 - **6:** `0x2b2` `20000020` > `20000200`, the pause wait ten times longer,
@@ -6493,7 +6493,7 @@ cautions:
   paused ports only matter at lower rates.
 
 **Kick to first WFI (0848).**
-[`0848`](../../patches/proposals/0848-soc-mediatek-mt6797-spm-sleep-log-the-time-from-the-.patch)
+[`0848`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0848-soc-mediatek-mt6797-spm-sleep-log-the-time-from-the-.patch)
 (module only) reads the arch counter at the PCM kick write and just
 before CPU0's first WFI and logs `<what>: kick to first WFI N ns` after
 each returned period. In between CPU0 programs SYS_CIRQ, the GIC masks,
@@ -6564,7 +6564,7 @@ idle path that 0846 does not.
 | Hangs | The two-state setup has a second hazard besides the OPP | Variant 7 there too, then its own split |
 
 **The hold, as a module option (0846).**
-[`0846`](../../patches/proposals/0846-soc-mediatek-mt6797-spm-sleep-optionally-hold-CPU0-a.patch)
+[`0846`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0846-soc-mediatek-mt6797-spm-sleep-optionally-hold-CPU0-a.patch)
 (module only) adds `sodi_min_khz` (default 0, off). With it set, each
 `sodi_once_ms` period adds a frequency QoS minimum on CPU0's policy
 before the PMIC preparation and drops it after the restore. The limit is
@@ -6740,7 +6740,7 @@ boot) confirms its pin at 221000 kHz and `sodi_variant 7`, then `period
   hung at the first kick.
 
 **Variants 8-10 (0849).**
-[`0849`](../../patches/proposals/0849-soc-mediatek-mt6797-spm-sleep-add-SODI-variants-sett.patch)
+[`0849`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0849-soc-mediatek-mt6797-spm-sleep-add-SODI-variants-sett.patch)
 (module only) sets both pause mask data words at entry, request kept,
 each checked against its original before any is written:
 
@@ -6848,7 +6848,7 @@ with `sodi_variant=10`, then 9.
   race it.
 
 **Variant 11 (0850).**
-[`0850`](../../patches/proposals/0850-soc-mediatek-mt6797-spm-sleep-add-a-SODI-variant-tak.patch)
+[`0850`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0850-soc-mediatek-mt6797-spm-sleep-add-a-SODI-variant-tak.patch)
 (module only) adds variant 11, which writes the two mask words from
 load-time parameters `sodi_pause_mask` and `sodi_pause2_mask` (defaults:
 the program's own values), after the same check of the originals. The
@@ -7309,12 +7309,12 @@ coherency and in the firmware's WFI before the pause.
 
 ### The PSCI power-down entry (0851, 0852)
 
-- [`0851`](../../patches/proposals/0851-firmware-psci-export-psci_cpu_suspend_enter.patch)
+- [`0851`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0851-firmware-psci-export-psci_cpu_suspend_enter.patch)
   (**built in**) exports `psci_cpu_suspend_enter()`, the helper that
   issues PSCI `CPU_SUSPEND` with arm64's context save and resumes at
   `cpu_resume`. It is the one built-in change S2 always needed; it needs
   a new image and changes nothing until a module calls it.
-- [`0852`](../../patches/proposals/0852-soc-mediatek-mt6797-spm-sleep-optionally-power-CPU0-.patch)
+- [`0852`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0852-soc-mediatek-mt6797-spm-sleep-optionally-power-CPU0-.patch)
   (module) adds `sodi_cpu_pdn` (default off). In `sodi_once_ms` periods
   it clears flag bit 0, skips the `ACINACTM` writes, and in place of the
   WFI loop calls `cpu_pm_enter()`, `psci_cpu_suspend_enter(0x01010000)`
@@ -7324,7 +7324,7 @@ coherency and in the firmware's WFI before the pause.
   The kick-to-WFI line also logs `cpu pdn` and the PSCI path's result.
   The cpuidle path is unchanged.
 - What the firmware does with that request is on the
-  [hardware page](../../docs/hardware/mt6797-spm-sleep.md#1-the-secure-firmwares-suspend-path):
+  [hardware page](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-sleep.md#1-the-secure-firmwares-suspend-path):
   it clears CPU0's retention, sets the warm-boot entry, turns off the GIC
   CPU interface, takes the cluster out of CCI and lets the L2 reset, then
   waits in WFI for the program to power the core off and back on.
@@ -7355,7 +7355,7 @@ D6a's `SPM_SW_FLAG` `0x0009b238`. It needs no flag we do not set.
     program waits at `0x5000aaaa` for ever.
   - `CPU_EXT_BUCK_ISO` bit 1 stays set after each period; the A72
     module's bring-up already clears bits 1:0 before CPU8 returns
-    ([cluster page](../../docs/hardware/mt6797-cpu-clusters.md#33-a72-external-preparation-and-mp2-control)).
+    ([cluster page](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-cpu-clusters.md#33-a72-external-preparation-and-mp2-control)).
 - **Bit 25:** the PSCI path protects only if that master's stuck traffic
   originates in the cluster, which the firmware's flush and CCI exit
   remove; unproven. Test with the stock masks first; SODI's masks minus
@@ -9303,7 +9303,7 @@ the trip card. The discriminating boot waits until after the trip.
 
 ### Request D5n (proposed): two states with no resource events
 
-[`0825`](../../patches/proposals/0825-soc-mediatek-mt6797-spm-sleep-optionally-set-SODI_NO.patch)
+[`0825`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0825-soc-mediatek-mt6797-spm-sleep-optionally-set-SODI_NO.patch)
 (module only) adds `sodi_no_event` (default off). With it on, test
 periods set `SPM_SW_FLAG` bit 13 (`SODI_NO_EVENT`). The program then arms
 no resource event, so the APSRC handler, and DRAM self-refresh, cannot
@@ -9395,4 +9395,4 @@ until the SODI to deep-suspend handoff is fixed.
   suspend: [deep suspend for daily use](../2026-11-30-mt6797-deep-suspend-daily/README.md).
 - An overnight soak of the idle state (soak D above) once it is unmasked.
 - The parent record: [idle states below WFI](../2026-11-07-mt6797-cpuidle/README.md);
-  the hardware page: [MT6797 SPM sleep](../../docs/hardware/mt6797-spm-sleep.md).
+  the hardware page: [MT6797 SPM sleep](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-spm-sleep.md).

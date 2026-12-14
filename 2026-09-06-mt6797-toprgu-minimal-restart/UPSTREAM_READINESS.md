@@ -23,8 +23,8 @@ explicit MT6797 match in its inspected driver; that file's SHA-256 is
 `41b864a2db9fa466d8454bc3f7127e8cd46240824f0dfcfa2627275a8c6b06f2`.
 These are file checks, not a complete merge or mail-review search.
 
-Local [patch 0087](../../patches/v7.1.3/0087-watchdog-mtk-prioritize-MT6797-TOPRGU-restart.patch)
-sets priority through `mt6797_data`, which [patch 0081](../../patches/v7.1.3/0081-watchdog-mtk-set-MT6797-auto-restart-mode.patch)
+Local [patch 0087](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0087-watchdog-mtk-prioritize-MT6797-TOPRGU-restart.patch)
+sets priority through `mt6797_data`, which [patch 0081](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0081-watchdog-mtk-set-MT6797-auto-restart-mode.patch)
 introduced along with separate firmware auto-start behavior. Patch 0087 is
 therefore not a standalone current-upstream topic. Conversely, the 255-priority
 runtime result cannot certify a new 130-priority patch or removal of the
@@ -54,9 +54,9 @@ and there is no `rebased-*` directory. Writing the coherent current-base
 patch is development, and it waits on the gates above.
 
 - **The local patches don't apply.** `git apply --check` fails on
-  `mtk_wdt.c` for [0081](../../patches/v7.1.3/0081-watchdog-mtk-set-MT6797-auto-restart-mode.patch),
-  [0087](../../patches/v7.1.3/0087-watchdog-mtk-prioritize-MT6797-TOPRGU-restart.patch)
-  and [0543](../../patches/v7.1.3/0543-watchdog-mtk-minimal-MT6797-restart.patch).
+  `mtk_wdt.c` for [0081](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0081-watchdog-mtk-set-MT6797-auto-restart-mode.patch),
+  [0087](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0087-watchdog-mtk-prioritize-MT6797-TOPRGU-restart.patch)
+  and [0543](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0543-watchdog-mtk-minimal-MT6797-restart.patch).
 - **Not merged or superseded.** Upstream still has no `mediatek,mt6797-wdt`
   match data, never sets `WDT_MODE_AUTO_START`, and keeps restart priority
   128.

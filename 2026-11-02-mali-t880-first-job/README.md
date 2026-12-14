@@ -58,7 +58,7 @@ controller binding. The built-in additions are `IOMMU_SUPPORT` and the LPAE tabl
 code, with no IOMMU driver, plus small `DRM_BRIDGE`, `DRM_PANEL`, `DEV_COREDUMP`
 and `KCMP` code. The SMMU drivers, `MTK_IOMMU` and the other 50 display and GPU
 drivers that `DRM` exposes are off, listed in
-[the fragment](../../configs/gemini-a53-station-gpu.fragment). The fragment is in
+[the fragment](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station-gpu.fragment). The fragment is in
 the `mt6797-a53-station-a72` profile only. Later iteration on the sequence itself
 needs no boot, because all of it is in `panfrost.ko`.
 
@@ -167,18 +167,18 @@ clock is the mux register and the clock framework's rate, not a measurement.
 sequence is ordered and bounded to prevent that. A bus access to an unprotected or
 unpowered block can hang the SoC with no log. The recovery is the watchdog or the
 reviewed path. Any heat, charging anomaly or unexplained reset stops testing, per
-[SAFETY](../../docs/SAFETY.md).
+[SAFETY](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md).
 
 **Never read `clk_summary` with `clk-mt6797-mfg` loaded and the GPU off.** It reads the
 gate register in an unpowered block. The test unloads that module for this reason.
 
 ## Associated code
 
-- [`0476`](../../patches/proposals/0476-pmdomain-mediatek-describe-the-MT6797-MFG-domains.patch)
-  MFG domains; [`0477`](../../patches/proposals/0477-drm-panfrost-add-the-MT6797-power-sequence.patch)
-  Panfrost sequence; [`0478`](../../patches/proposals/0478-arm64-dts-mediatek-gemini-enable-the-Mali-T880-on-th.patch)
+- [`0476`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0476-pmdomain-mediatek-describe-the-MT6797-MFG-domains.patch)
+  MFG domains; [`0477`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0477-drm-panfrost-add-the-MT6797-power-sequence.patch)
+  Panfrost sequence; [`0478`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0478-arm64-dts-mediatek-gemini-enable-the-Mali-T880-on-th.patch)
   device tree.
-- [Fragment](../../configs/gemini-a53-station-gpu.fragment), in profile
+- [Fragment](https://github.com/ixoo/gemini-pda-linux/blob/main/configs/gemini-a53-station-gpu.fragment), in profile
   `mt6797-a53-station-a72`.
 - [`gpu-job.c`](gpu-job.c): identity and Write Value jobs. Job layout from Mesa
   `src/panfrost/genxml/v4.xml`. Build on Buildbox with
@@ -319,7 +319,7 @@ while loaded, off after, LDO enable off, tainted 0, no GPU fault, reset or timeo
 ### Runs 6 and 7, same boot: sustained shader load, about 364 MHz
 
 Limits: from the vendor's adaptive cooler in
-[MT6797 thermal management](../../docs/hardware/mt6797-thermal-management.md), stop at SoC 75 C (its
+[MT6797 thermal management](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-thermal-management.md), stop at SoC 75 C (its
 target Tj) and refuse to start at 55 C (its exit). Battery stops at 46 C (where the vendor cuts charging).
 Stopping at them is our inference, since there is no cooling device; the vendor keeps running and cuts a
 power budget. The owner asked for these limits. Battery 91% and not charging; on USB power (inference).

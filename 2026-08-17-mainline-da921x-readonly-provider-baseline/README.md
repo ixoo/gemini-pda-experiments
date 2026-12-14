@@ -34,7 +34,7 @@ than bypassing the established I2C6 access-controller boundary.
 - Predecessor runtime record:
   [LK CPU-clock iterator repair](../2026-08-17-mainline-lk-cpu-clock-iterator-repair/results/runtime-attempt-1-serviceable-20260817.txt).
 - New canonical patch:
-  [0282](../../patches/v7.1.3/0282-arm64-dts-mediatek-add-Gemini-LK-CPU-clock-rates.patch).
+  [0282](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0282-arm64-dts-mediatek-add-Gemini-LK-CPU-clock-rates.patch).
 - Named profile: `da921x-lk-clock-readonly-provider`.
 - Build backend: Buildbox only after the exact repository revision is committed
   and pushed. A native VM kernel build is prohibited by project policy.

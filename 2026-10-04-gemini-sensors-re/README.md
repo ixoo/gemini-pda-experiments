@@ -17,7 +17,7 @@
 What does the stock Gemian kernel actually do to power, identify, configure
 and read each sensor, which of the eight I2C1 client addresses have a driver
 behind them at all, and what does that imply for a mainline IIO description?
-The roadmap's [sensors step](../../docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)
+The roadmap's [sensors step](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)
 listed rails, interrupts and mount orientation as unknowns. This record
 answers what the pinned public vendor source can answer, separates verified
 facts from hypotheses, and ranks the hypotheses by how they should be tested.
@@ -31,7 +31,7 @@ topology, vendor HAL/axis contracts, patch 0052), the
 with its [BMI identity](../2026-09-07-gemini-sensors-upstream-architecture/BMI_IDENTITY.md)
 (`0xd1`), [STK identity](../2026-09-07-gemini-sensors-upstream-architecture/STK_IDENTITY.md)
 (`0x11`/`0xc2`) and [BMI resources](../2026-09-07-gemini-sensors-upstream-architecture/BMI_RESOURCES.md)
-observations, and the [live resource map](../../docs/hardware/mt6797-live-resource-map.md#sensors-and-iio-boundary).
+observations, and the [live resource map](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-live-resource-map.md#sensors-and-iio-boundary).
 Nothing in those records is repeated as a new finding here; this record adds
 the vendor driver behaviour behind them.
 
@@ -66,7 +66,7 @@ and a live capture disagree, the live capture wins.
   `mt6797.dtsi` line 4286 includes `cust.dtsi`, which is absent from the
   public `arch/arm64/boot/dts/` directory, and the DTS `Makefile` lists no
   MediaTek target. The live DTB's eight I2C1 children (`0x30`, `0x48`, `0x5f`,
-  `0x68`, `0x69`, `0x6a`, `0x6b`, `0x77`; [live resource map](../../docs/hardware/mt6797-live-resource-map.md#sensors-and-iio-boundary))
+  `0x68`, `0x69`, `0x6a`, `0x6b`, `0x77`; [live resource map](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-live-resource-map.md#sensors-and-iio-boundary))
   therefore come from a board file this public commit does not carry, exactly
   as the charging record found for the charger node.
 - **F2. The sensor EINT pseudo-nodes differ between the public tree and the
@@ -324,12 +324,12 @@ and a live capture disagree, the live capture wins.
 - **F21. Repository state.** Patch 0052 adds one disabled `bosch,bmi160`
   child at `0x69` with the direction-7 matrix under the still-disabled
   `&i2c1`, with no pinctrl, supplies or interrupt
-  ([patch 0052](../../patches/v7.1.3/0052-arm64-dts-mediatek-add-disabled-Gemini-BMI160-candidate.patch));
+  ([patch 0052](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0052-arm64-dts-mediatek-add-disabled-Gemini-BMI160-candidate.patch));
   `configs/gemini.fragment` sets `CONFIG_IIO=y`, `CONFIG_BMI160_I2C=m`,
   `CONFIG_STK3310=m` (lines 32–45) and nothing for MMC35240, BMP280 or
   HTS221; no patch configures I2C1 pins. Lid/hall switch on GPIO66/EINT5 is a
   `gpio-keys` matter already in the
-  [live resource map](../../docs/hardware/mt6797-live-resource-map.md), not a
+  [live resource map](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-live-resource-map.md), not a
   sensor chip, and is out of scope here.
 
 ## Part 2: hypotheses, ranked by value per device minute
@@ -339,7 +339,7 @@ kernel over the known-good LAN SSH path under the standing authorization;
 "mainline boot" means a new reviewed experiment with its own candidate,
 hypothesis and stop conditions. The I2C1 enablement that every mainline test
 below needs is shared with the display bias chip
-([roadmap step 7](../../docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)).
+([roadmap step 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#after-wi-fi-remaining-driver-gaps)).
 None of these is admitted by this record.
 
 1. **H1. One BMI160 is populated with SDO high, answering only at `0x69`; a
@@ -408,7 +408,7 @@ None of these is admitted by this record.
    documentation treats as default; the alternates are function 3/4 on pins
    the public board DTS assigns to other roles. Test: a Gemian read of the
    live pinmux state for GPIO53–60 in the existing private GPIO dump (the
-   [live resource map](../../docs/hardware/mt6797-live-resource-map.md)
+   [live resource map](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/mt6797-live-resource-map.md)
    capture family) before the first mainline I2C1 boot; a wrong pair costs a
    full boot with a dead bus. Confidence: medium.
    **Answered offline, 2026-10-06:** the public board DWS sets GPIO55/56 to

@@ -19,7 +19,7 @@ compile reproduction uses `mt6797-a53-stp-task-routing-compile`.
 
 Bluetooth task 0 and WMT task 4 share full-mode STP framing. The existing
 codec accepts only WMT and limits commands to 1005 payload bytes. Patch
-[0103](../../patches/proposals/0103-soc-mediatek-extract-task-aware-full-STP-framing.patch)
+[0103](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0103-soc-mediatek-extract-task-aware-full-STP-framing.patch)
 extracts the ordinary task codec and retains the WMT API, task filter and
 command ceiling. Existing WMT callers use the extracted implementation.
 The separate owner-held byte parser prepares complete-frame collection for

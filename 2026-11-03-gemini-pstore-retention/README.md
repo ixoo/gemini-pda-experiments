@@ -47,7 +47,7 @@ from the first fault line to that marker, is about 2.4 KB of text and about 3.1 
 with syslog prefixes, so it fits in 4084 bytes with some earlier context. A longer
 trace or module list would lose its start from that record, but the 64 KiB console
 record still holds it. Changing `record-size` would also move the dmesg zones away
-from the layout Gemian reads ([baseline](../../docs/hardware/gemini-gemian-baseline.md#exact-active-ramoops-layout)).
+from the layout Gemian reads ([baseline](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md#exact-active-ramoops-layout)).
 
 ## Fix
 

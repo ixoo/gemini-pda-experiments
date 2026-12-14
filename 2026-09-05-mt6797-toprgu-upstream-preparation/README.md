@@ -137,6 +137,6 @@ sensitive-data exclusions passed. The Linux-only artifact-provenance fixture was
 skipped on macOS; no kernel build, Checkpatch, DT schema or device test was run.
 
 Integration owns adoption and scheduling through
-[the roadmap](../../docs/ROADMAP.md) and
+[the roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) and
 [the upstream topic registry](https://github.com/ixoo/gemini-pda-mainline/blob/7f964a9a/project/upstream-topics.json).
 Hardware support and the registry remain unchanged by this assessment.

@@ -9,7 +9,7 @@
 | Subsystem | MediaTek clocks/resets and Devicetree |
 | Device variant | Gemini PDA MT6797; no hardware operation in this audit |
 | Investigator | Gemini mainline project, integration owner |
-| Tracking | [upstream delivery gate](../../docs/ROADMAP.md#upstream-delivery-gate) |
+| Tracking | [upstream delivery gate](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#upstream-delivery-gate) |
 
 ## Question and result
 
@@ -182,7 +182,7 @@ use the clean pushed revision and explicit Buildbox backend.
   review, target selection, focused validation and truthful certification.
 - Removal condition: accepted equivalent changes must be present in a selected
   pinned upstream baseline and pass regression before removing local patches.
-- Follow-up priority is owned by the [roadmap](../../docs/ROADMAP.md), not this
+- Follow-up priority is owned by the [roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md), not this
   historical handoff. This audit does not authorize a boot or upstream send.
 
 ## Coherent derivation tooling
@@ -412,7 +412,7 @@ owner's.
 Checked against torvalds `master`
 `b3b75d4f18c4fe2f2be3cb718095483d46330808` (after v7.4-rc6, committed
 2026-12-10), in a shallow clone deepened to 2026-08-01. The six patches are
-the ones [`series-mt6797-infracfg-revised-kunit`](../../patches/series-mt6797-infracfg-revised-kunit)
+the ones [`series-mt6797-infracfg-revised-kunit`](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/series-mt6797-infracfg-revised-kunit)
 selects, unchanged.
 
 - **Applies cleanly.** Plain `git am` of all six, in order, with no three-way

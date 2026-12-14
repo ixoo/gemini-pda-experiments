@@ -37,15 +37,15 @@ Prior reports, not observed by this project:
 
 The wiki puts the PMIC `red`/`green` pair beside the power LED, on the outside.
 Output 20 is blue and that pair has no blue, so the open question in the
-[hardware document](../../docs/hardware/aw9120-led.md) looks answered: they are
+[hardware document](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/aw9120-led.md) looks answered: they are
 different LEDs. Step 3 checks the inside half of that.
 
 ## Provenance and environment
 
 - Linux 7.1.3 with `patches/series-a53-station` through
-  [0573](../../patches/proposals/0573-arm64-dts-mediatek-gemini-station-describe-the-indic.patch).
-- Driver [0572](../../patches/proposals/0572-leds-rgb-add-a-driver-for-the-AWINIC-AW9120.patch),
-  binding [0571](../../patches/proposals/0571-dt-bindings-leds-add-AWINIC-AW9120.patch).
+  [0573](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0573-arm64-dts-mediatek-gemini-station-describe-the-indic.patch).
+- Driver [0572](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0572-leds-rgb-add-a-driver-for-the-AWINIC-AW9120.patch),
+  binding [0571](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0571-dt-bindings-leds-add-AWINIC-AW9120.patch).
 - Register and channel facts:
   [2026-10-31 study](../2026-10-31-gemian-aw9120-led/README.md), AW9120 V1.4 data
   sheet (public, not copied), public
@@ -240,7 +240,7 @@ state through power off, Wi-Fi and Bluetooth triggers, suspend, and any higher c
 ## Follow-up
 
 - The owner chose caps lock only (2026-11-05): `kbd-capslock` as the default on
-  `red:indicator-7`, in [0577](../../patches/proposals/0577-arm64-dts-mediatek-gemini-station-show-caps-lock-on-.patch).
+  `red:indicator-7`, in [0577](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0577-arm64-dts-mediatek-gemini-station-show-caps-lock-on-.patch).
   The other LEDs stay for userspace to set.
 - The owner decided the station should load the module at boot once that default was
   checked. It now has: the station's `init` loads `leds-aw9120` after `gemini-lid` and

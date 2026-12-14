@@ -225,4 +225,4 @@ no display conclusion follows from the thermal result.
 This pass proves the bounded observation path on this exact candidate only.
 It does not identify the cause of the earlier thermal-rise rejection or admit
 another read on this boot. Further protocol selection belongs to the
-[roadmap](../../docs/ROADMAP.md); the closed workload remains closed.
+[roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md); the closed workload remains closed.

@@ -56,7 +56,7 @@ down a device.
 - [Validation transcript](results/source-oracle-validation-20260805.txt)
 - [Offline integration validation](results/offline-validation-20260805.txt)
 - [Kernel static review](results/kernel-static-review-20260805.txt)
-- [`0158` dormant model patch](../../patches/v7.1.3/0158-arm64-add-dormant-late-CPU-startup-arbitration.patch)
+- [`0158` dormant model patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0158-arm64-add-dormant-late-CPU-startup-arbitration.patch)
 
 No privileges or external dependencies are required.
 
@@ -129,6 +129,6 @@ CPU_ON request, or device action.
 
 ## Follow-up
 
-[The roadmap](../../docs/ROADMAP.md) alone owns ordered next steps. Production
+[The roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md) alone owns ordered next steps. Production
 code must be reviewed independently against this oracle before any build or
 runtime claim can be made.

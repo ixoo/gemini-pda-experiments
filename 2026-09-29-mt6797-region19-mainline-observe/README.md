@@ -8,7 +8,7 @@ unattributed workqueue reason. The preflight asks whether region 19 still
 contains nonzero data in a fresh mainline boot **before** any CONN power,
 firmware or EMI transition. It does not retry START.
 
-[Patch 0046](../../patches/proposals/0046-soc-mediatek-observe-reserved-MT6797-region19.patch)
+[Patch 0046](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0046-soc-mediatek-observe-reserved-MT6797-region19.patch)
 adds one DT-gated, read-only sample after the exact boot reservation guard.
 The named profile removes the preceding diagnostic's power, reset, HIF, EMI
 and START flags. The kernel maps only the neighboring 512 KiB and logs its

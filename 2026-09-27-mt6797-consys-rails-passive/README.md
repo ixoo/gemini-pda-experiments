@@ -10,9 +10,9 @@ remap contents, EMI protection, firmware, radio or DMA.
 
 The selected `mt6797-a53-consys-rails-passive` profile extends the successful
 passive owner series with three separate internal format patches: the
-[binding](../../patches/proposals/0024-dt-bindings-soc-require-passive-CONSYS-VCN-supply-li.patch),
-[owner](../../patches/proposals/0025-soc-mediatek-acquire-passive-MT6797-CONSYS-VCN-handl.patch),
-and [Gemini DT](../../patches/proposals/0026-arm64-dts-mediatek-link-Gemini-CONSYS-VCN-supplies.patch).
+[binding](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0024-dt-bindings-soc-require-passive-CONSYS-VCN-supply-li.patch),
+[owner](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0025-soc-mediatek-acquire-passive-MT6797-CONSYS-VCN-handl.patch),
+and [Gemini DT](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0026-arm64-dts-mediatek-link-Gemini-CONSYS-VCN-supplies.patch).
 The patches use a synthetic, non-certifying author and have no DCO sign-off.
 The original passive profile and candidate remain frozen.
 
@@ -64,7 +64,7 @@ validation of the built Gemini DTB. Its three VCN phandles resolve to the
 three named MT6351 children; the corrected owner probe is linked.
 The pinned MT6351 driver has matching descriptors for all three child names
 and registers them after its E2 revision check. The earlier
-[live PMIC read](../../docs/hardware/gemini-gemian-baseline.md#power-pmic-and-thermal-data)
+[live PMIC read](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/hardware/gemini-gemian-baseline.md#power-pmic-and-thermal-data)
 matches that revision gate. This is source and reference-boot evidence, not
 proof that those providers registered in this mainline boot.
 

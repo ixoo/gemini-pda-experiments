@@ -163,7 +163,7 @@ static, and `memchr_inv()` checks it without creating another large stack
 object.
 
 The exact canonical
-[`0401` patch](../../patches/v7.1.3/0401-arm64-mediatek-move-MT6797-A72-owner-KUnit-state-off-stack.patch)
+[`0401` patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0401-arm64-mediatek-move-MT6797-A72-owner-KUnit-state-off-stack.patch)
 has SHA-256
 `28d73ca2035d457022c4d8589db7344599044d83a5b1a6d4bf130093136edaf7`.
 Strict checkpatch reports zero errors, warnings, or checks. Generation and
@@ -183,7 +183,7 @@ test state. Exact identities are in the
 
 The harness now pins single-thread TCG for deterministic launch. Buildbox
 generated and replay-validated the exact canonical
-[`0402` patch](../../patches/v7.1.3/0402-arm64-mediatek-isolate-MT6797-A72-owner-KUnit-state.patch),
+[`0402` patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0402-arm64-mediatek-isolate-MT6797-A72-owner-KUnit-state.patch),
 with SHA-256
 `e0f55cfbf702186518de20b6c1bef7637d64a1a682bae4f99fa00322e36528d5`.
 It retains all 30 owner cases, adds one coupled case reset, converts 11 basic
@@ -201,7 +201,7 @@ while this profile selects the owner KUnit option. The exact failure is in the
 
 Buildbox generated and replay-validated that bounded repair as the exact
 canonical
-[`0403` patch](../../patches/v7.1.3/0403-arm64-expose-MT6797-A72-owner-KUnit-P30-reset.patch),
+[`0403` patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0403-arm64-expose-MT6797-A72-owner-KUnit-P30-reset.patch),
 with SHA-256
 `862542ec2a89db3eda79358fecd823b720f173b891cdee47325266fa692833b9`.
 It widens only the existing reset's preprocessor guard to either test
@@ -219,7 +219,7 @@ late-startup KUnit option. The exact failure is in the
 
 Buildbox generated and replay-validated that bounded repair as the exact
 canonical
-[`0404` patch](../../patches/v7.1.3/0404-arm64-guard-late-CPU-online-KUnit-reset-state.patch),
+[`0404` patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0404-arm64-guard-late-CPU-online-KUnit-reset-state.patch),
 with SHA-256
 `e677de07b9d48c1030a144df4517be620b30083f741ef2e670579a83876299b5`.
 It changes only `late_cpu_startup.c` and adds exactly one `#ifdef/#endif` pair
@@ -266,7 +266,7 @@ It completes preflight, validation, and claim in both P29 fixtures, changes no
 production file, and has patch SHA-256
 `d85a84dc5458c5cd6c513f17596f58b08de727acad2f37b9727f1670c0f36b9c`.
 Strict checkpatch reports zero errors, warnings, or checks. The exact canonical
-[`0406` patch](../../patches/v7.1.3/0406-arm64-mediatek-claim-CPU8-in-P29-KUnit-fixtures.patch)
+[`0406` patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0406-arm64-mediatek-claim-CPU8-in-P29-KUnit-fixtures.patch)
 was admitted in signed commit
 `3efb123a64b9eb86e307cf957cdb81298b1986f5`.
 
@@ -289,7 +289,7 @@ not a boot candidate.
 ## Follow-up
 
 The authoritative ordered next step is
-[Roadmap Gate 7](../../docs/ROADMAP.md#7-bring-up-cpu8). This experiment
+[Roadmap Gate 7](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md#7-bring-up-cpu8). This experiment
 proves the default-off binder and its dependencies without hardware access. It
 does not itself admit a device candidate; Gate 7 now owns the separate design
 and validation of one decision-bearing CPU8 physical candidate.

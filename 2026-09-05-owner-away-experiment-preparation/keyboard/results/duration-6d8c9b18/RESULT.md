@@ -66,7 +66,7 @@ require their own review. No capture admission follows automatically.
 The [implementation handoff](../../FULL_DURATION_IMPLEMENTATION.md) describes
 the route and failure-retention policy. This result changes the full-duration
 prerequisite evidence only; work ordering stays in the
-[roadmap](../../../../../docs/ROADMAP.md).
+[roadmap](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md).
 
 ## Unfulfilled capture admission contract
 

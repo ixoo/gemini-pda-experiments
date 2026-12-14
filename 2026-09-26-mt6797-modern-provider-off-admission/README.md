@@ -8,7 +8,7 @@ and treats mixed dual-status bits as OFF. This is unsafe as the initial
 admission rule for CONN. The exact source comparison is in the
 [integration gate](../2026-09-26-mt6797-conn-spm-register-control/README.md#child-domain-provider-comparison).
 
-The [single format-patch](../../patches/proposals/0008-pmdomain-mediatek-require-confirmed-initial-off.patch)
+The [single format-patch](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/proposals/0008-pmdomain-mediatek-require-confirmed-initial-off.patch)
 adds an opt-in requirement for both status registers to be readable and the
 selected bits clear before `pm_genpd_init`. It refuses the flag without
 `KEEP_DEFAULT_OFF`; any ON, mixed or unreadable state fails domain creation.

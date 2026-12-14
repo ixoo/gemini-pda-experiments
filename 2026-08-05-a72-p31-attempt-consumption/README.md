@@ -36,7 +36,7 @@ consumed attempts.
 
 ## Provenance
 
-- Patch: [0162](../../patches/v7.1.3/0162-arm64-add-dormant-P31-attempt-consumption.patch)
+- Patch: [0162](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.1.3/0162-arm64-add-dormant-P31-attempt-consumption.patch)
 - Prepared source commit: `950bdf936` (`arm64: add dormant P31 attempt consumption`)
 - Parent milestone: [A28 entry gate](../2026-08-05-a72-a28-entry-gate/README.md)
 - Profile remains the source-only closed-hooks profile; no new build profile

@@ -154,7 +154,7 @@ semantics and authorizes no device work.
 ## Follow-up
 
 The authoritative order remains in
-[`docs/ROADMAP.md`](../../docs/ROADMAP.md). The capture-only boundary is now
+[`docs/ROADMAP.md`](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/ROADMAP.md). The capture-only boundary is now
 closed. Audit the separate strict retained-ram-console reader and cold-
 platform-epoch combiner before adding any A34 production caller or lifecycle
 publication.
