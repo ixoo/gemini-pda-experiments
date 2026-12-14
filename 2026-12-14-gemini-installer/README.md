@@ -1,13 +1,13 @@
-# Experiment: the public installer, from Gemian to the desktop, without a Gemini
+# Experiment: the public installer, from Gemian to the desktop
 
 ## Record
 
 | Field | Value |
 | --- | --- |
 | ID | `2026-12-14-gemini-installer` |
-| Status | `completed` in emulation; not run on a Gemini |
+| Status | `completed` in emulation; on a Gemini, v2.0.0 failed and the corrected installer passed |
 | Subsystem | installer, first start, release |
-| Device variant | None. A copy of one Wi-Fi Gemini's Gemian in a virtual machine, and the [QEMU model](../2026-12-12-gemini-qemu/README.md) |
+| Device variant | The author's Wi-Fi Gemini for the [last part](#on-a-real-gemini). Before it, none: a copy of one Wi-Fi Gemini's Gemian in a virtual machine, and the [QEMU model](../2026-12-12-gemini-qemu/README.md) |
 | Date(s) | 2026-12-14 |
 | Investigator(s) | Julien Etienne |
 | Tracking issue | none |
@@ -17,7 +17,7 @@
 Does the published way to install the system work from end to end: `gemini-install` in Gemian, the first start
 of the card it makes, and the way back? What happens if the power goes in the middle of the first start?
 
-Nothing here is hardware evidence. The way `boot2` is selected, the real card, the battery, Wi-Fi and the
+Until the part about the real Gemini, nothing here is hardware evidence. The way `boot2` is selected, the real card, the battery, Wi-Fi and the
 firmware's use are all untested by it.
 
 ## Setup
@@ -93,9 +93,87 @@ setting, and checked its next update both ways.
 A refused list stays on the disk, and the hook then stops every installation, also of other packages, until
 `pacman -Sy` has fetched a good one.
 
+## On a real Gemini
+
+The same day, on the author's Gemini, with the card of its daily system.
+
+**v2.0.0 does not install.** It erased the card, then `pacman` said "missing required signature" for every
+package list. `pacman` looks for a file with `faccessat` and `AT_SYMLINK_NOFOLLOW`. The C library of the
+installer's Alpine root passes that to `faccessat2`, a system call of Linux 5.8, and Gemian's 3.18 lacks it, so
+no signature file was ever found. The virtual machine ran Gemian's files on a newer kernel and could not show
+it. [The fix](https://github.com/ixoo/gemini-pda-arch/commit/cb183a5) is a small library for `pacman` that uses
+plain `faccessat`. With it, on the device, a good list and package were accepted, and a changed package and a
+changed list refused.
+
+| Step | Result |
+| --- | --- |
+| Corrected installer in Gemian, 3.18 | Passed, in about 5 minutes. `boot2` read back as `374b1010…`; the card's file system was clean |
+| Packages at the first start | 2 minutes 18 seconds, 367 packages |
+| Questions and desktop | Reached. systemd's messages were mixed with the notice on the screen |
+| State after it | No failed unit, ten processors, Wi-Fi on 5 GHz, battery charging, camera listed. The owner tried sound, camera and Bluetooth |
+| `sudo pacman -Syu` | Checked the signatures; nothing to update |
+
+Not tested: `restore`, since `boot2` already held an image of ours and the installer saves only other ones; and
+sleep on battery.
+
+**Gemian's clock was in 2094**, so it refused every certificate until it was set by hand. Our kernel had counted
+the years of the MT6351's clock from 1900, and the vendor's counts them from 1968: 2026 written as 126 reads as
+2094. Setting the clock from Gemian did not change the chip's year.
+[Patch 1048](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1048-rtc-mt6397-count-the-MT6351-s-year-from-1968.patch)
+makes ours count from 1968 too. The emulator's model of the clock had the same mistake.
+
+**The second installation**, that afternoon, was a trial of the next release: the kernel with patch 1048, the
+graphical first start below, and packages signed with trial keys.
+
+| Step | Result |
+| --- | --- |
+| Installer in Gemian | Passed, in under 6 minutes. `boot2` read back as `ce9bce7d…` |
+| First try to start, charger in | The boot image refused the card. With the charger in, a Gemini that is switched off starts again in charging mode, in which LK leaves more of the storage writable. The installer had said to leave the charger in; it now says to unplug it |
+| Second try | `finish-root` stopped at once: this kernel can't change `delalloc` on a mounted file system. See the power cuts below |
+| Third try, card corrected from Gemian | Packages in 2 minutes 42 seconds, the first page 3 minutes 15 seconds after the kernel's start, the desktop less than a minute later |
+| State after it | No failed unit, no empty program, ten processors, the clock chip in 2026 |
+| Gemian after a restart | The right date from the first line of its log |
+
+The battery's learned values were saved from the old card and put on the new one by hand. For this unit only,
+the corrected card also set the clock at the first start, since the chip still held 2094.
+
+## The graphical first start
+
+The text questions became pages, drawn by a Qt program in an Umbriel of its own, and the package step a page
+with a bar. In the emulator, with packages built from the working copy:
+
+| Test | Result |
+| --- | --- |
+| Bar, pages and desktop | Passed, with no boot message on the screen; a few seconds of black between the parts |
+| Layout chosen on the page | The next key typed already followed it, as did the rest of the pages |
+| Saved | Layout, time zone, Wi-Fi country, user and password |
+| Short or refused answers | Each page says what is wrong and stays |
+| Pages that fail to load | The text questions, to the desktop |
+| Pages that never appear | The text questions, after 90 seconds. The first try stayed black: `firstboot` waited for the log's reader, which the stuck program kept open |
+| Power cut on the Welcome page, then on the Keyboard page | The pages start again at the first one, and lead to the desktop |
+| After the pages | Noctalia's own welcome, for its look and settings |
+| On the real Gemini | Passed, by touch and keys, with the layout changing at once, by the owner's account |
+
+**A cut while the packages install** spoiled a card. At the next start `pacman` said "no usable package
+repositories configured": 19 programs in `/usr/bin`, `sed` among them, were empty files. ext4 writes the names
+of new files first and their contents some seconds later, and `pacman` does not wait for them. The installer
+now makes the card with `nodelalloc`, so that contents come first, and `finish-root` turns that off for the
+next start. Four cards were cut, then started again:
+
+| Card | Cut after | Empty programs | Second start |
+| --- | --- | --- | --- |
+| Without it | 260 s | 1 | Finished |
+| With it | 180 s | 0 | Finished |
+| With it | 252 s | 0 | Finished |
+| With it | 260 s | 0 | Finished |
+
+The first three tests of this fix said nothing: an edit of the card images had failed without a word, and they
+still held the old script. The formatting step itself ran in Gemian, on a file.
+
 ## Limits and next step
 
-One run of each, on one Gemian. A power cut while pacman replaces itself or the C library can still leave a card
-that cannot finish; the installer has to be run again then.
+One Gemini, and one run of most tests. A power cut while `pacman` replaces itself or the C library may still
+leave a card that cannot finish; the installer has to be run again then.
 
-Next: the same on a real Gemini with a spare card, then by somebody else on another one.
+Next: the published release on a real Gemini, `restore`, sleep on battery, then all of it by somebody else on
+another one.
