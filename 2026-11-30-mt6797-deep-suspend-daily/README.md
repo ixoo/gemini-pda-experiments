@@ -1097,3 +1097,29 @@ kernel's own line at entry.
   offline, so theirs was restored without an error but not read back [O].
 
 The `boot` check passed on this same boot, so no further restart is needed for it.
+
+## Gemian and this system side by side (2026-12-14)
+
+The same Gemini, on battery with the cable out, lid open, Wi-Fi joined, full backlight and an idle desktop.
+First Gemian (3.18.41+), then the trial of the next public release (7.3.8, `gemini-base` 93, balanced
+profile). Both scripts waited a minute, read the current every 5 s in the two awake phases, and took the
+draw from the PMIC's charge counter.
+
+| Phase | Gemian | This system |
+| --- | --- | --- |
+| Screen on, 3 min | 435 mA (22 mAh in 182 s); samples 455 mA | 467 mA; samples 467 mA |
+| Screen off and awake, 3 min | 139 mA (7 mAh in 181 s); samples 194 mA | 62 mA; samples 62 mA |
+| Asleep | 38 mA (6 mAh in 524 s, 7 mAh in 688 s) | 48 mA (20.5 mAh in 1531 s) |
+
+- **Precision:** Gemian's counter shows whole mAh, so its first two figures are good to about 20 mA and the
+  third to about 3 mA. Ours shows the fraction. Gemian's samples with the screen off are higher than its
+  counter; reading them may wake it.
+- **Screen on:** no difference beyond that precision.
+- **Screen off and awake:** this system draws less than half. It ran on CPU0 alone with SODI, as in daily use
+  on battery after two idle minutes.
+- **Asleep:** Gemian draws about 10 mA less, and keeps Wi-Fi powered, while this system unloads it. Both use
+  the SPM suspend program. What the 10 mA are is open.
+- **Not compared:** how soon each one goes to sleep by itself, other brightness levels, and work of any kind.
+
+The RTC alarm set for 1200 s did not end the deep suspend, as in the two earlier tries. The sleep ended after
+1531 s, most likely by a key.
