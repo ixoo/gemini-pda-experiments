@@ -183,6 +183,7 @@ installer runs from. [It now asks](https://github.com/ixoo/gemini-pda-arch/commi
 | Recognition, on this Gemini's own images | Gemian, its recovery as another system, ours, an empty and an unreadable one: all right, with dash and busybox |
 | Nine combinations of contents and answers, on stand-in files | It went on, or refused, as it should. It refuses the only copy of the running Gemian, and an unreadable partition when Gemian was not found |
 | Saving, writing and `restore`, on stand-in files with a stand-in writer | Both partitions came back byte for byte. `restore` left alone a partition that had been given another image since |
+| The real Gemian, with each answer, up to the question about erasing the card | Right for all three: Gemian in `boot`, ours in `boot2`, and in `boot3` a Linux 7.1.3 from [a test in July](../2026-07-15-display-console-write/README.md). It refused `boot`. The three partitions read the same before and after |
 | A card for `boot3` in the emulated Gemini | The setup names its keys; `gemini-boot` wrote `boot3` and left `boot` and `boot2` as they were |
 
 A start from `boot3` has not been tried on a real Gemini. The boot image stays in its shell if a key is held while
