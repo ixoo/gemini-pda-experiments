@@ -201,12 +201,26 @@ Tag `v2.1.0` is gemini-pda-arch commit `495da7d`, built by [this run](https://gi
   all nine packages, the ML-DSA signatures of the installer and the list, and each package's checksum in the list are
   right. `verify-list` refused a list with one byte changed. The installer's three scripts are those of the tag.
 
-The published files have not been installed on a real Gemini yet.
+**On the author's Gemini, the same evening,** following the README, from the public addresses:
+
+- Before it, `boot2` was given back the Gemini's own Gemian image, as a new user's Gemini would have it.
+- The installer, SHA-256 `103990b28c85...`, read the three boot partitions right (Gemian in `boot` and `boot2`,
+  Linux 7.1.3 in `boot3`), took `boot2`, saved it and wrote the boot image `2902bb69b319...` with a full readback,
+  in 6 minutes. The card was clean, with `nodelalloc` set for the first start.
+- **`restore`, first run on a Gemini:** it put back the saved Gemian, byte for byte. Run again, it changed nothing
+  and said so. The new image was then written again.
+- **First start:** to the desktop through the pages, with `gemini-base` 93-1 and `gemini-boot` 7.3.8-2. No failed
+  unit, the clock and time zone right, the battery's learned values kept, Wi-Fi joined, sound and eight cores up.
+  Two files are empty, as in Arch's own packages. The first start's preset errors are the known ones from before
+  the root is writable ([arch-root record](../2026-11-06-gemini-arch-root/README.md)).
+- **Sleep on battery:** with the lid closed, about 2 min in deep suspend; it woke when the lid opened, and Wi-Fi
+  rejoined by itself.
+
+So v2.1.0 works as published on one Wi-Fi Gemini. `boot3` and the 4G model are untried.
 
 ## Limits and next step
 
 One Gemini, and one run of most tests. A power cut while `pacman` replaces itself or the C library may still
 leave a card that cannot finish; the installer has to be run again then.
 
-Next: the published release on a real Gemini, `restore`, sleep on battery, then all of it by somebody else on
-another one.
+Next: all of it by somebody else, on another Gemini.
