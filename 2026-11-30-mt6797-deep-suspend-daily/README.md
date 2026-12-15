@@ -1123,3 +1123,37 @@ draw from the PMIC's charge counter.
 
 The RTC alarm set for 1200 s did not end the deep suspend, as in the two earlier tries. The sleep ended after
 1531 s, most likely by a key.
+
+## The 10 mA against Gemian: what the vendor's kernel sets for a suspend (offline, 2026-12-14)
+
+From the vendor's kernel source and a kept Gemian boot log, with no device access. "Ours" is the
+v2.1.0 kernel.
+
+- **The vendor's expected power-chip state in a suspend.** The vendor's power checker carries a
+  61-register table of MT6351 values for a suspend. Among them: VMODEM (`0x062C` bit 0) and VMD1
+  (`0x0640` bit 0) disabled, with hardware sleep control off (`CON9` bit 8); VSRAM_MD enabled;
+  VCORE, VS1, VS2 and VGPU enabled under hardware sleep control; VMCH, VEMC, VCN18, VCN28, VCN33,
+  VSIM1/2, VIBR, VGP3, VBIF28, VXO22, VSRAM_PROC and VMC with their enable and control bits clear;
+  VA18, VIO18, VIO28, VUSB33, VA10 and VDRAM on under hardware control (`CON0` `0x0006`); VTCXO28,
+  VRF18, VRF12 and VMIPI with `0x0808`. It is the vendor's reference for a phone without a card or
+  a running modem, not a reading of Gemian [source].
+- **The modem's supplies.** The vendor's kernel switches VMODEM, VMD1 and VSRAM_MD on only to start
+  the modem and off when it stops it [source]. Our device tree does not describe them, so Linux never
+  touches them, and they stay as the loaders leave them; neither our state nor the loaders' is
+  known [I]. Gemian runs the modem (its MD1 CCCI is live), so on Gemian they are on, under hardware
+  sleep control, as the July register reading shows [O].
+- **The clock buffers.** Gemian's log shows the 26 MHz clock coming from the RF chip, not the
+  power chip (`afcdac=0x2a80008, SPM_BSI_EN_SR=0x2a80008`) [O], so the vendor's power-chip
+  clock-buffer setup does not run there [source]. The value it writes, `SPM_BSI_EN_SR`, is copied
+  by the suspend program to `0x10229008` at the start of its sleep sequence [O, program listing].
+  Ours never writes it. That register looks like the RF crystal's frequency correction, so it
+  is not expected to change the draw [I].
+- **Why this points away from the radios.** Gemian sleeps at 38 mA with its modem running and,
+  by the vendor's design, Wi-Fi still connected [I; neither was checked during the 2026-12-14 run].
+  The 10 mA is therefore more likely in the power chip's or the SoC's own sleep state than in a
+  radio [I].
+
+The table can only be compared with our values once they are read, and the release kernel has no
+debugfs. Next: read those 61 registers and the three modem supplies on our system, read-only and
+awake with the screen dark, then on Gemian through the vendor's read path. Every register that
+differs from Gemian's becomes one change for a 600 s window.
