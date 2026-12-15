@@ -1157,3 +1157,24 @@ The table can only be compared with our values once they are read, and the relea
 debugfs. Next: read those 61 registers and the three modem supplies on our system, read-only and
 awake with the screen dark, then on Gemian through the vendor's read path. Every register that
 differs from Gemian's becomes one change for a 600 s window.
+
+### Our supplies, read (2026-12-14, boot `ad53d8d4`, v2.1.0)
+
+Read-only from `/sys/class/regulator`, awake, on battery, CPUs 0-7 online, Wi-Fi joined. The script is a
+loop over each regulator's `name`, `state`, `microvolts` and `num_users`.
+
+- **The modem's supplies are off:** VMODEM, VMD1 and VSRAM_MD are disabled [O]. That candidate is out.
+- **On with no user, and expected off by the vendor's reference:** VXO22 (2.2 V) and VBIF28 (2.8 V) [O].
+  Both are LDOs that the loaders leave on and that Linux does not describe [I]. With no load, an LDO costs
+  its quiescent current, well under 1 mA [I].
+- **On for a reason:** VMCH and VMC (the microSD root); vcn28, vcn18 and vcn33-wifi (Wi-Fi, which the
+  sleep hook unloads, taking these supplies off); vio18, vproc1, vsram_l and the RT5735's vgpu [O].
+- **On with no user and expected on by the reference:** VCORE, VIO28, VA10, VDRAM, VS1, VS2, VSRAM_PROC
+  and VTCXO24 (the RF chip's crystal) [O]. Whether each one is under hardware sleep control is not
+  visible in sysfs.
+- **MT6351's own VGPU buck** is on at 1.21875 V with no user, while the GPU runs from the RT5735 [O].
+  The July reading had it under software control [O], so it probably keeps that voltage in a suspend,
+  where the reference expects hardware sleep control [I].
+
+No supply that is on here explains 10 mA by itself [I]. What is left needs the sleep-control bits (a
+read-only module) or a comparison of how deep each system's sleep program gets.
