@@ -1202,8 +1202,7 @@ reports it as `debug_flag`.
 - **Flags [O]:** Gemian sets `EN_NFC_CLOCK_BUF_CTRL` (bit 20); we don't, which accounts for bits 10-11
   missing [I]. We set three it doesn't: `DIS_MD_INFRA_PDN` (7), `DIS_VPROC_VSRAM_DVS` (9, which keeps
   the program away from the A72 buck on I2C6, on purpose) and bit 19, which the vendor marks unused.
-- **DDREN [I]:** its sleep event is armed in both, so in ours the DRAM-enable request never dropped. Which
-  source holds it is not known.
+- **DDREN [I]:** its sleep event is armed in both. Why ours never runs it is [below](#why-ddren-never-runs-2026-12-17).
 - **Gemian keeps more on [O]:** its kernel warned `SYS_CONN is on` and reported `SYS_MD1: on` at the
   suspend. So the power domains of its connectivity block (Wi-Fi, Bluetooth, GPS) and of its modem stay
   on asleep, and it still draws about 10 mA less. That points the gap at the sleep program's setup, not at
@@ -1228,4 +1227,26 @@ boot). Charger out, display and seven cores off, Wi-Fi up, 56 % at the start.
   levels can differ by, so turning the NFC output off is not the 10 mA. The flag stays off; patch 1049
   stays as a test option.
 
-Next: find what holds DDREN.
+### Why DDREN never runs (2026-12-17)
+
+Read from the decoded suspend program, against the vendor's register and event definitions [O, from the
+listing]; what it means for the draw is [I].
+
+- **Vectors:** the low byte of each event vector is the event it waits on. EV9 is APSRC sleep (extended
+  event 5), EV15 DDREN sleep (13), EV14 DDREN wake (12).
+- **Arming:** before its wait the program arms APSRC sleep, VRF18 sleep and DDREN sleep together (event
+  mask `0x20a0`). Each handler re-arms the mask when it finishes.
+- **The APSRC sleep handler goes further than the DDREN one.** It does an EMI clock-off handshake and
+  puts DRAM in self-refresh as the DDREN one does, then also powers down both DRAM PHY channels (unless
+  `DIS_DDRPHY_PDN` is set; we leave it clear), changes `SPM_PLL_CON` and sets an infra clock-gate bit. Afterwards it arms only APSRC wake and the VRF18 pair (`0x58` or
+  `0x90`), so DDREN sleep can't fire any more.
+- **The DDREN handlers are the shallower path.** The program reaches them only when DDREN drops while
+  something still holds APSRC, as Gemian's running modem can.
+- **Ours took the deeper path:** `SW_DEBUG` bit 5 is written only after the EMI handshake was acknowledged.
+  A timeout skips that write and sets `SPM_CPU_WAKEUP_EVENT`, which would have ended the suspend at once. So
+  in our suspends DRAM was in self-refresh, with its PHY powered down.
+- **Our request masks match the vendor's suspend table:** `SPM_SRC_REQ` `0x40`, `SPM_SRC_MASK` `0x10aa007e`,
+  `SPM_SRC2_MASK` `0x00f1001f`.
+
+So nothing holds DDREN, and there is nothing to fix there [I]. Gemian's extra handler bits come from its modem
+holding APSRC, not from a deeper sleep. The 10 mA gap is not in which handlers the program runs.
