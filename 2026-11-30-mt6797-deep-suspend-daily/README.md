@@ -1289,3 +1289,20 @@ before and after a 1,021 s sleep [O].
 Next: find out whether the PMIC drives EINT 176 at all while the SPM sleeps. Log the EINT controller's
 status for 176 when the program returns, before Linux handles it, after an alarm that fell during the
 sleep. Also check whether a PMIC interrupt ends a SODI idle period.
+
+**EINT 176 at the return (boot `6e514921`, [1053](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1053-soc-mediatek-mt6797-spm-sleep-log-the-PMIC-EINT-at-a.patch)).**
+A 60 s alarm was set, with the PCM timer ending the suspend at 120 s (`timer_sec=120`, `timer_resleep=0`,
+`reserve_pct=100`), so no key touched any EINT [O].
+
+- The suspend ran the full 120 s (`timer_out` `0x003c008a`). The alarm at 60 s did not end it [O].
+- At the return `r12` was `0x41`, the timer and EINT, with `raw=0x40`. EINT port 5 read `00010000` (176
+  latched) with mask `fffeffff` (176 unmasked) [O]. `pm_wakeup_irq` was 191, the PMIC's EINT, and the RTC
+  interrupt counted once [O].
+
+So the PMIC's line was high by the time the program returned, and once latched it reached the SPM's EINT
+input. During the sleep it did not end the wait, while the keyboard's EINT 10 does [O]. The likely reading
+is that EINT 176, which has no hardware debounce, is only latched once the clocks come back at the timer
+wake, while debounced EINTs (0 to 15) latch during the sleep [I, not shown].
+
+Either way, a timer wake sees a fired alarm: `r12` is then more than the timer, so `timer_resleep` does not
+send it back to sleep [O]. Ending the PCM period at the armed RTC alarm would make alarms wake a suspend [I].
