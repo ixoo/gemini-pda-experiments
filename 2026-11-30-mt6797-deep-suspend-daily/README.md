@@ -1117,7 +1117,7 @@ draw from the PMIC's charge counter.
 - **Screen on:** no difference beyond that precision.
 - **Screen off and awake:** this system draws less than half. It ran on CPU0 alone with SODI, as in daily use
   on battery after two idle minutes.
-- **Asleep:** Gemian draws about 10 mA less, and keeps Wi-Fi powered, while this system unloads it. Both use
+- **Asleep:** Gemian draws about 10 mA less. This system unloads Wi-Fi; whether Gemian keeps it powered asleep was not checked. Both use
   the SPM suspend program. What the 10 mA are is open.
 - **Not compared:** how soon each one goes to sleep by itself, other brightness levels, and work of any kind.
 
