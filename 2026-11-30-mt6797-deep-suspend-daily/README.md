@@ -1255,3 +1255,37 @@ listing]; what it means for the draw is [I].
 
 So nothing holds DDREN, and there is nothing to fix there [I]. Gemian's extra handler bits come from its modem
 holding APSRC, not from a deeper sleep. The 10 mA gap is not in which handlers the program runs.
+
+### The RTC alarm and the PMIC interrupt (2026-12-17, boots `534fc6fe` and `0f341f73`)
+
+On battery, with the release image and the sleep module loaded by hand.
+
+- **Awake [O]:** a 10 s alarm fired on time. The RTC interrupt counted once and the PMIC's EINT 176 with it.
+- **Asleep [O]:** alarms of 60 s and 30 s, set before `systemctl suspend`, did not end the suspend (1,021 s
+  and 106 s of sleep). Each time the RTC interrupt counted once, right after the resume. Each sleep ended
+  on a key: `r12=0x40`, `raw=0x40` and `pm_wakeup_irq` 25, the keyboard expander (`aw9523`, EINT 10). A press of
+  the power button also woke it through IRQ 25. The PMIC's power-key interrupts were handled after the
+  resume.
+- **Against the vendor's kernel [O, source]:** the PMIC line is the same, GPIO 262, which is EINT 176,
+  level-high, with no hardware debounce on either side. Both drivers put every EINT in the CPU's domain at
+  init. The vendor's EINT driver leaves its masks alone in a suspend, and ours unmasks 176 as a wake
+  source. The PMIC's interrupt clock is on in ours as in the vendor's (`TOP_CKPDN_CON2` bit 11 clear).
+- **The SPM wake mask is not the cause [O]:** our suspend lets only the PCM timer and EINT through (`0x41`),
+  and the vendor's lets about 17 sources through. [1052](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1052-soc-mediatek-mt6797-spm-sleep-let-a-test-widen-the-s.patch)
+  adds `sleep_wake_src`, with its default unchanged. On boot `0f341f73`, 60 s alarms did not end a
+  suspend with `0x00420041` (secure EINT and SYS_CIRQ added) or with `0x0f47c5c7` (the vendor's set without
+  CONN2AP). Both sleeps ran about three minutes and ended on a key, with `r12` and `raw` both `0x40`.
+- **The PCM timer is not meant to end a suspend:** `timer_resleep` re-runs the program when only the timer
+  woke it, until the battery estimate runs out (about 42 h on these boots).
+
+So the alarm fires in the PMIC, but nothing reaches the SPM's wake inputs from the PMIC's line during the
+sleep [I]. The cable wake of 2026-12-11 above also logged `pm_wakeup_irq` 25, so it may have come through
+the keyboard expander, not the PMIC [I]. No deep suspend has yet been shown to end on EINT 176.
+
+`srclken_hw` (1051) set on boot `534fc6fe`: three suspends entered and resumed normally [O]. Its draw is
+not measured. The battery was at 100%, where the gauge holds `charge_now` at full: it read 3,579,618 uAh
+before and after a 1,021 s sleep [O].
+
+Next: find out whether the PMIC drives EINT 176 at all while the SPM sleeps. Log the EINT controller's
+status for 176 when the program returns, before Linux handles it, after an alarm that fell during the
+sleep. Also check whether a PMIC interrupt ends a SODI idle period.
