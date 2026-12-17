@@ -1248,5 +1248,10 @@ listing]; what it means for the draw is [I].
 - **Our request masks match the vendor's suspend table:** `SPM_SRC_REQ` `0x40`, `SPM_SRC_MASK` `0x10aa007e`,
   `SPM_SRC2_MASK` `0x00f1001f`.
 
+- **Measured at wake [O]:** in all four suspends with this log, three on boot `ad53d8d4` and the flag-20 one
+  on `df2b4336`, the raw extended event status was `0x2aaaa`. Its DDREN-sleep bit (13) is set and its
+  DDREN-wake bit (12) clear. `PCM_REG13` was `0x00060000`, so the modem, second-modem and connectivity
+  DRAM-enable requests (bits 12, 28 and 4) were all low. Gemian's showed `MD2_DDR_EN` (bit 28) high.
+
 So nothing holds DDREN, and there is nothing to fix there [I]. Gemian's extra handler bits come from its modem
 holding APSRC, not from a deeper sleep. The 10 mA gap is not in which handlers the program runs.
