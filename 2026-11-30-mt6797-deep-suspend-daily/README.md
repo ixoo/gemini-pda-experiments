@@ -1212,5 +1212,20 @@ reports it as `debug_flag`.
   charger-detect report at resume, with the cable out), not on its 120 s alarm, so it did not show its
   draw. The handlers had all run before that wake [O].
 
-Next, from the running station: one suspend with flag 20 set, read `debug_flag` and the draw; then find
-what holds DDREN.
+### Flag 20 set (2026-12-16, boot `df2b4336`)
+
+One suspend from the station with `EN_NFC_CLOCK_BUF_CTRL` (bit 20) added to the program's flags,
+through a test-only `sleep_nfc_ckbuf=1` option (patch 1049 in gemini-pda-linux, loaded by hand, never at
+boot). Charger out, display and seven cores off, Wi-Fi up, 56 % at the start.
+
+- **Handlers [O]:** `debug_flag` came back `0x00001cff`, and `r6` `0xfd1d02b0` carries bit 20. The NFC
+  clock-buffer off and on handlers (bits 10-11) now run. DDREN (bits 8-9) is the only handler Gemian runs
+  that ours still doesn't.
+- **Draw [O]:** 50.1 mA over 28,752 s asleep (2,021,202 to 1,622,271 µAh by the fuel gauge). The 1,200 s
+  alarm did not end it; a key press did, after eight hours. The returned wake had no backstop, and the
+  station came back on the same boot.
+- **Reading [I]:** no saving. 50 mA against 48 mA earlier is within what two runs at different charge
+  levels can differ by, so turning the NFC output off is not the 10 mA. The flag stays off; patch 1049
+  stays as a test option.
+
+Next: find what holds DDREN.
