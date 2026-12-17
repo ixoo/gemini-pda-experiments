@@ -4,6 +4,8 @@ The experiments behind mainline Linux on the Gemini PDA, a 2018 pocket computer 
 chip. Each folder is one investigation: the question, the code that probed the hardware, the result and
 its evidence, failures included, so that someone else can repeat or challenge it.
 
+**See the result** at [pdalinux.com](https://pdalinux.com).
+
 These are records, not instructions. **Don't run anything here on a device** without the
 [safety rules](https://github.com/ixoo/gemini-pda-mainline/blob/main/docs/SAFETY.md): some of it can
 damage hardware, and much of it is for kernels that are gone.
