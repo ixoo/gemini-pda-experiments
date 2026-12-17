@@ -1117,7 +1117,8 @@ draw from the PMIC's charge counter.
 - **Screen on:** no difference beyond that precision.
 - **Screen off and awake:** this system draws less than half. It ran on CPU0 alone with SODI, as in daily use
   on battery after two idle minutes.
-- **Asleep:** Gemian draws about 10 mA less. This system unloads Wi-Fi; whether Gemian keeps it powered asleep was not checked. Both use
+- **Asleep:** Gemian draws about 10 mA less. This system unloads Wi-Fi; Gemian keeps its connectivity block's power domain on
+  ([how deep each sleep program gets](#how-deep-each-sleep-program-gets-2026-12-16-gemian-31841-against-boot-ad53d8d4)). Both use
   the SPM suspend program. What the 10 mA are is open.
 - **Not compared:** how soon each one goes to sleep by itself, other brightness levels, and work of any kind.
 
@@ -1178,3 +1179,38 @@ loop over each regulator's `name`, `state`, `microvolts` and `num_users`.
 
 No supply that is on here explains 10 mA by itself [I]. What is left needs the sleep-control bits (a
 read-only module) or a comparison of how deep each system's sleep program gets.
+
+### How deep each sleep program gets (2026-12-16, Gemian 3.18.41+ against boot `ad53d8d4`)
+
+One suspend on Gemian, on battery, lid open, Wi-Fi joined, read from its kernel log afterwards [O]. Both
+systems run `pcm_suspend_v20`. The program sets one `SPM_SW_DEBUG` bit per handler it runs, and the kernel
+reports it as `debug_flag`.
+
+| Field | Gemian | This system (v2.1.0) |
+| --- | --- | --- |
+| `debug_flag` | `0x1fff` | `0x10ff` |
+| Flags (`SPM_SW_FLAG`) | `0x150030` | `0x0d02b0` |
+| `r13` | `0x10060104` | `0x00060000` |
+| `r12_ext` | `0xa0a0` | `0x20a0` |
+| `raw_ext_sta` | `0x6aaa9` | `0x2aaaa` |
+| `wake_misc` | `0x10000` | `0` |
+| `idle_sta`, `event_reg`, `isr` | `0x1f7`, `0x90100000`, `0x18` | the same |
+
+- **Handlers [O, names from the vendor's kernel]:** both run CPU power-down (bit 12) and the 26 MHz,
+  infra, APSRC and VRF18 sleep and wake handlers (bits 0-7). Only Gemian runs DDREN sleep and wake
+  (bits 8-9) and the NFC clock-buffer off and on (bits 10-11).
+- **Flags [O]:** Gemian sets `EN_NFC_CLOCK_BUF_CTRL` (bit 20); we don't, which accounts for bits 10-11
+  missing [I]. We set three it doesn't: `DIS_MD_INFRA_PDN` (7), `DIS_VPROC_VSRAM_DVS` (9, which keeps
+  the program away from the A72 buck on I2C6, on purpose) and bit 19, which the vendor marks unused.
+- **DDREN [I]:** its sleep event is armed in both, so in ours the DRAM-enable request never dropped. Which
+  source holds it is not known.
+- **Gemian keeps more on [O]:** its kernel warned `SYS_CONN is on` and reported `SYS_MD1: on` at the
+  suspend. So the power domains of its connectivity block (Wi-Fi, Bluetooth, GPS) and of its modem stay
+  on asleep, and it still draws about 10 mA less. That points the gap at the sleep program's setup, not at
+  the radios [I].
+- **Limits:** one suspend on each side. Gemian's woke after a few seconds on a PMIC interrupt (a key and
+  charger-detect report at resume, with the cable out), not on its 120 s alarm, so it did not show its
+  draw. The handlers had all run before that wake [O].
+
+Next, from the running station: one suspend with flag 20 set, read `debug_flag` and the draw; then find
+what holds DDREN.
