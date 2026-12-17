@@ -1306,3 +1306,11 @@ wake, while debounced EINTs (0 to 15) latch during the sleep [I, not shown].
 
 Either way, a timer wake sees a fired alarm: `r12` is then more than the timer, so `timer_resleep` does not
 send it back to sleep [O]. Ending the PCM period at the armed RTC alarm would make alarms wake a suspend [I].
+
+**The fix: wake at the armed alarm (boot `3b1fc094`, [1054](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1054-soc-mediatek-mt6797-spm-sleep-wake-at-an-armed-RTC-a.patch)).**
+In `.prepare`, after the alarm timers have set the RTC, the module reads the earliest armed RTC timer. It
+ends the PCM period a second after it. With the default settings (`timer_resleep` on, battery estimate
+149,246 s) and a 60 s alarm set through `wakealarm`, the module logged "RTC alarm in 57 s". The suspend
+returned by itself after 57.0 s (`timer_out` `0x001c8089`) with `r12=0x41` and EINT 176 latched. It woke
+fully (`pm_wakeup_irq` 191, the PMIC's EINT), and the RTC interrupt counted once [O]. One run; alarms set
+through systemd timers (`WakeSystem=`) go through the same RTC timer list but are untested.
