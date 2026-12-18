@@ -1373,8 +1373,8 @@ sleep.
 
 **The alarm wake in the v2.1.1 trial (2026-12-18, boot `9043ecb6`).** The boot image of
 [trial build 50304380519](https://github.com/ixoo/gemini-pda-arch/actions/runs/50304380519) (gemini-boot
-7.3.8-3, image `54e0b231`, kernel commit d964300), with its own sleep module and default options, on battery
-[O]:
+7.3.8-3, image `54e0b231`, kernel commit d964300), with its own sleep module and default options, on
+battery [O]:
 
 | Sleep | Alarm set by | Ended |
 | --- | --- | --- |
