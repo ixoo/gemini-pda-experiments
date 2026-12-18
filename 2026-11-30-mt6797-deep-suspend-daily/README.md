@@ -1370,3 +1370,14 @@ With it off the gauge ran the whole time, so the 47 to 50 mA figures measured th
 ran only for the few seconds awake around the sleep. Those seconds cost about 0.36 mAh, so the sleep alone
 with it off is about 45 mA [I]. The same reading on Gemian would show whether its 38 mA counts the whole
 sleep.
+
+**The alarm wake in the v2.1.1 trial (2026-12-18, boot `9043ecb6`).** The boot image of
+[trial build 50304380519](https://github.com/ixoo/gemini-pda-arch/actions/runs/50304380519) (gemini-boot
+7.3.8-3, image `54e0b231`, kernel commit d964300), with its own sleep module and default options, on battery
+[O]:
+
+| Sleep | Alarm set by | Ended |
+| --- | --- | --- |
+| 08:47:36 | `wakealarm` in sysfs, 60 s | by itself, 08:48:35 |
+| 08:49:54 | a systemd timer with `WakeSystem=` | by a key, 40 s early; no result |
+| 08:52:00 | the same | by itself, 08:52:59; the timer's job ran at 08:53:00 |
