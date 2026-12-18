@@ -1329,3 +1329,29 @@ With it on the counter stops for the sleep, and `charge_now` jumps at the wake b
 [O]. So letting the PMIC follow SRCLKEN does put it to sleep, its fuel gauge with it [I]. This gauge can't
 measure that sleep's draw. The saving needs a long run read from `charge_now` after rest, or an external
 meter.
+
+**Overnight with `srclken_hw` on (2026-12-17 to 18, boot `3b1fc094`).** One sleep of 38,126 s (10.59 h), ended
+by a key, cable out, no alarm set [O]:
+
+| | `charge_now` | `charge_counter` |
+| --- | --- | --- |
+| Before, after a minute with the screen off | 3,376,162 uAh | -85,146 |
+| At the wake | 3,002,199 uAh | -85,344 |
+| 301 s later, awake at about 290 mA | 3,016,111 uAh | -109,918 |
+
+- **The counter stopped again:** it moved 198 uAh in the whole night [O].
+- **The draw is 32 to 35 mA by voltage [I]:** the fall to the wake gives 35.3 mA. The later reading, with the
+  24.6 mAh counted since added back, gives 31.7 mA. At the 46.8 mA counted with `srclken_hw` off, the night
+  would have used 496 mAh, not 336 to 374.
+- **How good that is:** with the counter stopped, the driver takes the charge from the battery voltage, in whole
+  percents (36 mAh, 3.4 mA over this night). The three such readings on this boot were off by about 40 mAh from what was
+  expected, so the night's figure is good to perhaps 6 mA. A saving is likely, its size is not settled.
+
+**Gemian's 38 mA has a doubt of its own.** It is 13 mAh of whole-mAh counter steps over two sleeps of 524 s
+and 688 s, which include about 12 s awake each. The vendor's kernel sets the same SRCLKEN bits at boot, and
+here they stop the counter. Gemian's counter did move [O], so it did not stop for the whole sleep, but nobody
+checked that it ran all the time. If it paused, Gemian draws more than 38 mA and the gap is smaller [I].
+
+**An alarm seems to wake Gemian on time.** Its second sleep was set to end 676 s ahead and ended after about
+675 s [O, from the script's log]. So the missed alarm is probably not a hardware limit of EINT 176, and the
+debounce explanation above is weaker for it [I]. 1054 works around the cause, it does not remove it.
