@@ -1314,3 +1314,18 @@ ends the PCM period a second after it. With the default settings (`timer_resleep
 returned by itself after 57.0 s (`timer_out` `0x001c8089`) with `r12=0x41` and EINT 176 latched. It woke
 fully (`pm_wakeup_irq` 191, the PMIC's EINT), and the RTC interrupt counted once [O]. One run; alarms set
 through systemd timers (`WakeSystem=`) go through the same RTC timer list but are untested.
+
+**`srclken_hw` against the fuel gauge (boot `3b1fc094`, 1054 loaded, on battery at 95-97%).** Three 1,200 s
+sleeps through the usual script, each ended by the armed alarm with no key (1,198, 1,199 and 1,203 s) [O]:
+
+| `srclken_hw` | `charge_now` over the sleep | `charge_counter` over the sleep |
+| --- | --- | --- |
+| on | rose 23 mAh (read as −65 mA) | not logged |
+| on | fell 63 mAh (read as 190 mA) | 197 uAh in 1,203 s (0.6 mA) |
+| off | fell 15.6 mAh (49.9 mA over the run) | 15,627 uAh in 1,203 s (46.8 mA) |
+
+With it off the MT6351's coulomb counter runs through a deep suspend, and `charge_now` agrees with it.
+With it on the counter stops for the sleep, and `charge_now` jumps at the wake by tens of mAh either way
+[O]. So letting the PMIC follow SRCLKEN does put it to sleep, its fuel gauge with it [I]. This gauge can't
+measure that sleep's draw. The saving needs a long run read from `charge_now` after rest, or an external
+meter.
