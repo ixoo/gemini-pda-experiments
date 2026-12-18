@@ -1355,3 +1355,18 @@ checked that it ran all the time. If it paused, Gemian draws more than 38 mA and
 **An alarm seems to wake Gemian on time.** Its second sleep was set to end 676 s ahead and ended after about
 675 s [O, from the script's log]. So the missed alarm is probably not a hardware limit of EINT 176, and the
 debounce explanation above is weaker for it [I]. 1054 works around the cause, it does not remove it.
+
+**The gauge's own clock over a suspend (2026-12-18, boot `3b1fc094`).** The MT6351 gauge counts its running
+time next to the charge (`FG_NTER`, `0x0cac` to `0x0cb0`), at 16 ticks a second awake. Read with
+[1050](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1050-soc-mediatek-add-a-read-only-MT6351-register-reader.patch)
+around two alarm-ended suspends of 300 s, on battery [O]:
+
+| `srclken_hw` | Elapsed | Gauge clock | Charge counter |
+| --- | --- | --- | --- |
+| off | 301.9 s | 4,826 ticks, 301.6 s | 4,085 uAh, 48.7 mA |
+| on | 301.7 s | 56 ticks, 3.5 s | 358 uAh |
+
+With it off the gauge ran the whole time, so the 47 to 50 mA figures measured that way stand. With it on it
+ran only for the few seconds awake around the sleep. Those seconds cost about 0.36 mAh, so the sleep alone
+with it off is about 45 mA [I]. The same reading on Gemian would show whether its 38 mA counts the whole
+sleep.
