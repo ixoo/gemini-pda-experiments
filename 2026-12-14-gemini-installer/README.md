@@ -218,6 +218,18 @@ Tag `v2.1.0` is gemini-pda-arch commit `495da7d`, built by [this run](https://gi
 
 So v2.1.0 works as published on one Wi-Fi Gemini. `boot3` and the 4G model are untried.
 
+## The installer of 2026-12-18
+
+Its files have new names (`flash-boot`). A trial build (workflow run 50444830614: `gemini-base` 96-1, `gemini-boot` 7.3.8-8,
+boot image SHA-256 `9938e5129290...`), signed with trial keys, ran from the package server in a virtual Gemian:
+
+- The whole installation ended with 0, in about 6 minutes. `boot2` then held that image; `boot`, `boot3` and two other
+  partitions were unchanged.
+- `restore` put `boot2` back byte for byte. Run again, it said that there was nothing to put back.
+- In the emulated Gemini, the card went through the first start to the desktop, and started again after switching off, with no
+  failed unit. One unexpected kernel line: `mt6797-consys: start stopped (-16)`, in both starts. The emulator has no Wi-Fi chip;
+  the author's Gemini does not print it with the same image.
+
 ## Limits and next step
 
 One Gemini, and one run of most tests. A power cut while `pacman` replaces itself or the C library may still

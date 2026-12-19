@@ -603,6 +603,8 @@ take DRAM into self-refresh. It honours the GPU's request in `SPM_SRC2_MASK`, bu
 - No job timed out in this run: the longest, 506 ms, is timed by the program. That the three timeouts had this cause is an
   inference from the state they came in.
 - Patch 1056 refuses SODI while the MFG domain is on. With the GPU idle, CPU0 still spent 35.5 of 40 s in SODI.
+- Again with the patch built in, kernel 7.3.8-3, boot `d9ace76d`, 60 s each way: 1200 jobs with SODI on and 1203 off, mean
+  28 ms, longest 42 ms. Idle: 36.9 of 40 s in SODI.
 - **Not explained:** why the request in `SPM_SRC2_MASK` does not prevent it, and why the resets failed on 17 December. Run 24's
   timeouts came with the screen lit, where SODI is refused, so they have another cause.
 
