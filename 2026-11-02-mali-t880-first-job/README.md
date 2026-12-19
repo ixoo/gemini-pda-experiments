@@ -583,6 +583,29 @@ eight cores:
 shows which process sent the slow jobs, for how long and at which rate. It was proved on the last test above, where it named
 the browser's GPU thread and a job at 508 ms, and is armed for the next call. Nothing in the driver was changed.
 
+### Run 25, 2026-12-18, kernel 7.3.8-2, boots `b4b20a24` and `a09b06af`: SODI stalls running jobs
+
+Three job timeouts (17 December 18:06, 18 December 23:00 and 23:09) all came on battery with the screen dark and CPU0 alone,
+each `status=0x8`. After the first, the GPU's soft and hard resets failed too. Only in that state may CPU0 enter SODI, which can
+take DRAM into self-refresh. It honours the GPU's request in `SPM_SRC2_MASK`, but had no check of its own for the GPU.
+
+[`gpu-sodi.c`](gpu-sodi.c) repeats a 1024x1024 job with gaps of up to 40 ms and counts the SODI entries during each;
+[`gpu-sodi.sh`](gpu-sodi.sh) blanks the screen, leaves CPU0 alone and switches SODI on and off in turn, 60 s each, four times:
+
+| Kernel module | SODI | Jobs | Mean per round | Longest job | Over 300 ms | SODI entries in jobs |
+| --- | --- | --- | --- | --- | --- | --- |
+| as built | on | 2061 | 85 to 104 ms | 506 ms | 115 | 3109 |
+| as built | off | 4806 | 27 to 28 ms | 42 ms | 0 | 0 |
+| with patch 1056 | on | 4816 | 27 to 28 ms | 43 ms | 0 | 0 |
+| with patch 1056 | off | 4816 | 27 to 28 ms | 43 ms | 0 | 0 |
+
+- **SODI stalls a running job until CPU0 wakes** (confirmed), and Panfrost kills a job at 500 ms. No pixel was wrong.
+- No job timed out in this run: the longest, 506 ms, is timed by the program. That the three timeouts had this cause is an
+  inference from the state they came in.
+- Patch 1056 refuses SODI while the MFG domain is on. With the GPU idle, CPU0 still spent 35.5 of 40 s in SODI.
+- **Not explained:** why the request in `SPM_SRC2_MASK` does not prevent it, and why the resets failed on 17 December. Run 24's
+  timeouts came with the screen lit, where SODI is refused, so they have another cause.
+
 ## Analysis
 
 The hypothesis held at 26 MHz: modules alone bring up the GPU with the vendor's power order, it
