@@ -5,7 +5,7 @@
 | Field | Value |
 | --- | --- |
 | ID | `2026-12-26-gemini-gnss-kept-orbits` |
-| Status | `running` (offline result in; the outdoor comparison waits for the owner) |
+| Status | `completed` (offline and one outdoor comparison; release pending) |
 | Subsystem | GNSS host daemon `gnss-mt6797d` |
 | Device variant | Project Gemini, one unit |
 | Date(s) | 2026-12-26 |
@@ -88,9 +88,31 @@ This replays the same bytes, so the satellites were found at the same times; a r
 restart can find them later or sooner. Without a download, a start more than 2 h after
 the last is cold: older ephemerides are dropped.
 
-## Outdoor comparison
+## Outdoor comparison (2026-12-26)
 
-Waiting for the owner.
+Boot `0c8342b6`, kernel `7.3.8-5-gemini-a53-release`, `gnss-mt6797d` 4-1 (trial run
+52003268547), `GNSS_ASSIST=on`. The owner put the Gemini outdoors under open sky, on
+home Wi-Fi, battery at 91 %. The custodian started `ttff-compare 3` over SSH as a
+transient unit under `systemd-inhibit --what=sleep:idle:handle-lid-switch`, which ended
+with it. 20:38 to 20:45 UTC, one place, the device still. Times are the daemon's
+"first fix after", counted from the setup frames.
+
+| Round | No orbits | Kept orbits | Downloaded orbits |
+| --- | --- | --- | --- |
+| 1 | 49 s | 23 s (4 kept) | 14 s (32 downloaded) |
+| 2 | 44 s | 24 s (4 kept) | 21 s (32 downloaded) |
+| 3 | 49 s | 48 s (4 kept) | 20 s (32 downloaded) |
+| Median | 49 s | 24 s | 20 s |
+
+Every start fixed; each download succeeded. The kept file held only 4 orbits, those the
+cold start before it had completed in under a minute, so round 3's kept start waited for
+a fifth satellite's orbit as a cold start would. Downloaded orbits cover every
+satellite, and were the fastest and steadiest.
+
+The cold starts took 44 to 49 s here, against 192 s on 2026-12-13 at night with fewer
+satellites tracked early: the sky, not the code, made that difference; both runs are one
+place and one unit each. The setup frames and DSP boot before the count add about 1 s.
+Positions were not read or kept.
 
 ## Not shown
 
