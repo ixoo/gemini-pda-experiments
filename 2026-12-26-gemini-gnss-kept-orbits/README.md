@@ -109,9 +109,9 @@ cold start before it had completed in under a minute, so round 3's kept start wa
 a fifth satellite's orbit as a cold start would. Downloaded orbits cover every
 satellite, and were the fastest and steadiest.
 
-The cold starts took 44 to 49 s here, against 192 s on 2026-12-13 at night with fewer
-satellites tracked early: the sky, not the code, made that difference; both runs are one
-place and one unit each. The setup frames and DSP boot before the count add about 1 s.
+The cold starts took 44 to 49 s here, against 192 s on 2026-12-13 with the same cold-start
+code, so conditions at each place and time made that difference, not this change; each
+run is one place and one unit. The setup frames and DSP boot before the count add about 1 s.
 Positions were not read or kept.
 
 ## Not shown
