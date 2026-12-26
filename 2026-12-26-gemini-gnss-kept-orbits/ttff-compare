@@ -1,0 +1,43 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Time to first fix with and without the orbits gnss-mt6797d keeps, on the same sky.
+# Alternates a start without kept orbits (the file deleted) and a start right after it with
+# them, PAIRS times (3 by default), each until the daemon's first fix or LIMIT seconds.
+# Run outdoors under open sky, as root: sudo sh ttff-compare [PAIRS]
+# Switches the GPS radio on and off. Prints and keeps times only, never a position.
+set -eu
+pairs=${1:-3}
+limit=300
+orbits=/var/lib/gnss-mt6797/orbits.json
+out=${SUDO_USER:+/home/$SUDO_USER/}ttff-$(date +%Y%m%dT%H%M%S).txt
+[ "$(id -u)" = 0 ] || { echo "run it with sudo" >&2; exit 2; }
+systemctl stop gnss-mt6797
+trap 'systemctl stop gnss-mt6797' EXIT INT TERM
+
+one() {
+	[ "$1" = without ] && rm -f "$orbits"
+	since=$(date +%s)
+	systemctl start gnss-mt6797
+	result=none
+	while [ $(($(date +%s) - since)) -lt "$limit" ]; do
+		line=$(journalctl -q -u gnss-mt6797 --since "@$since" -o cat | grep -m1 'first fix after' || true)
+		if [ -n "$line" ]; then
+			result=$(echo "$line" | sed 's/.*first fix after \([0-9]*\) s.*/\1/')
+			break
+		fi
+		sleep 2
+	done
+	kept=$(journalctl -q -u gnss-mt6797 --since "@$since" -o cat | sed -n 's/^\([0-9]*\) orbits kept.*/\1/p' | head -1)
+	systemctl stop gnss-mt6797
+	echo "$(date -u +%H:%M:%SZ) $1 orbits, ${kept:-?} kept: first fix ${result} s" | tee -a "$out"
+	sleep 10
+}
+
+echo "Comparing $pairs pairs, up to $limit s each; keep the Gemini still, under open sky." | tee "$out"
+i=0
+while [ "$i" -lt "$pairs" ]; do
+	one without
+	one with
+	i=$((i + 1))
+done
+echo "Saved in $out"
