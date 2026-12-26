@@ -287,8 +287,11 @@ discoverable device; a default `find` is refused with "Not Supported", as
 expected with LE hidden (patch 0700). Bluetooth was left powered off. Values
 compared on the device and never printed.
 
-**Not shown.** Pairing and audio with the new address (devices paired with the
-placeholder must pair again), and the installer path on a fresh card. Cards
+**Owner's test, same boot.** The owner re-paired the headset (paired before
+under the placeholder) and played audio over Bluetooth: it worked, by the
+owner's report.
+
+**Not shown.** The installer path on a fresh card, and a second unit. Cards
 installed before this change get no record from an update.
 
 ## Consequences for mainline (no changes applied here)
