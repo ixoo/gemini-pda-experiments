@@ -45,15 +45,15 @@ for a start after any pause, when the Gemini is online (the owner chose this,
 The daemon writes one file, `/var/lib/gnss-mt6797/orbits.json` (systemd
 `StateDirectory`), holding satellite ephemerides only: the satellites' public broadcast,
 no position, time of a fix or device identity. A missing, stale or unreadable file means
-a cold start, as before.
+a cold start, as before. The comparison switches the GPS radio on and off; it is the
+owner's request and runs only when started.
 
 The download is off unless `/etc/conf.d/gnss-mt6797` says `GNSS_ASSIST=on`. The source
 is BKG's merged broadcast file from the IGS real-time streams,
 `igs.bkg.bund.de/root_ftp/IGS/BRDC/YYYY/DDD/BRDC00WRD_S_YYYYDDD0000_01D_MN.rnx.gz`,
 renewed every 15 minutes, public, no account, about 1.1 MB. BKG sees the device's
 address and when its GPS starts, nothing about position. It runs in the background; any
-failure is logged and the start goes on without it. The comparison switches the GPS radio on and off; it is the
-owner's request and runs only when started.
+failure is logged and the start goes on without it.
 
 ## Associated code
 
@@ -62,7 +62,7 @@ owner's request and runs only when started.
   `N orbits kept from the last run`, `N orbits downloaded, M used` and `first fix after S s`,
   counted from the setup frames.
 - [`test-offline.py`](https://github.com/ixoo/gemini-pda-arch/blob/main/packages/gnss-mt6797d/test-offline.py):
-  two new checks, below.
+  three new checks, below.
 - [`ttff-compare`](ttff-compare): the outdoor comparison, `sudo sh ttff-compare [ROUNDS]`.
   Each round starts the GPS three ways: no orbits (file deleted, no download), right
   after with the orbits that start kept, and file deleted with a download. Each runs to
@@ -72,7 +72,7 @@ owner's request and runs only when started.
 ## Offline result (2026-12-26)
 
 - `test-offline.py` with the retained T4 host capture and step 6's outdoor capture: all
-  13 checks pass. New: 7 orbits kept and fresh at the capture's start, none 3 h later;
+  14 checks pass. New: 7 orbits kept and fresh at the capture's start, none 3 h later;
   the replayed first fix came at read 106 with them, 158 without.
 - The 2026-12-13 run replayed twice: cold, first fix at 192 s; with the orbits that run
   ended with, at 110 s. Fix times agree with the capture's clock within 0.6 s both ways.
@@ -85,8 +85,8 @@ owner's request and runs only when started.
   RINEX round trip of the decoded orbits is a new `test-offline.py` check.
 
 This replays the same bytes, so the satellites were found at the same times; a real
-restart can find them later or sooner. Next-day starts are not helped: ephemerides
-older than 2 h are dropped.
+restart can find them later or sooner. Without a download, a start more than 2 h after
+the last is cold: older ephemerides are dropped.
 
 ## Outdoor comparison
 
