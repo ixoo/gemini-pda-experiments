@@ -1,0 +1,920 @@
+{
+ "allmap": {
+  "entries": 1022,
+  "file_bytes": 1947576,
+  "header_bytes": 52,
+  "live_vs_backup": {
+   "differ": 0,
+   "identical": 1022,
+   "missing": 0
+  },
+  "map_bytes": 143132,
+  "per_directory": {
+   "APCFG/APRDCL": 6,
+   "APCFG/APRDEB": 4,
+   "md/NVRAM/CALIBRAT": 917,
+   "md/NVRAM/NVD_IMEI": 1,
+   "md3/NVRAM/CALIBRAT": 91,
+   "md3/NVRAM/NVD_IMEI": 3
+  },
+  "sizes_sum_to_AllFile": true
+ },
+ "ap_files": [
+  {
+   "default": null,
+   "entries": 77,
+   "file": "APCFG/APRDCL/FILE_VER",
+   "format": "version list, 74-byte entries",
+   "lid": 0,
+   "present": true,
+   "record_count": 936,
+   "record_size": 4,
+   "size": 5698,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "envelope": true,
+   "file": "APCFG/APRDEB/BT_Addr",
+   "lid": 1,
+   "no_default": {
+    "at": [
+     "0x1-0x6",
+     "0x8-0x9",
+     "0xc-0xd",
+     "0xf-0x16",
+     "0x18-0x19",
+     "0x1b-0x1d"
+    ],
+    "nonzero_bytes": 23
+   },
+   "present": true,
+   "record_count": 1,
+   "record_size": 64,
+   "size": 66,
+   "ver": "001"
+  },
+  {
+   "default": "stADCDefualt",
+   "envelope": true,
+   "file": "APCFG/APRDCL/AUXADC",
+   "lid": 2,
+   "present": true,
+   "record_count": 1,
+   "record_size": 76,
+   "size": 78,
+   "ver": "000",
+   "vs_default": "identical"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_Para",
+   "lid": 3,
+   "present": false,
+   "record_count": 3,
+   "record_size": 163840,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_3A",
+   "lid": 4,
+   "present": false,
+   "record_count": 3,
+   "record_size": 31744,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_SHADING",
+   "lid": 5,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_DEFECT",
+   "lid": 6,
+   "present": false,
+   "record_count": 3,
+   "record_size": 5120,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_SENSOR",
+   "lid": 7,
+   "present": false,
+   "record_count": 3,
+   "record_size": 4096,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_LENS",
+   "lid": 8,
+   "present": false,
+   "record_count": 3,
+   "record_size": 22528,
+   "ver": "000"
+  },
+  {
+   "default": "stUARTConfigDefault",
+   "file": "APCFG/APRDCL/UART",
+   "lid": 9,
+   "present": false,
+   "record_count": 1,
+   "record_size": 4,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "APCFG/APRDCL/FACTORY",
+   "lid": 10,
+   "present": false,
+   "record_count": 1,
+   "record_size": 4,
+   "ver": "000"
+  },
+  {
+   "default": "stBWCSConfigDefault",
+   "file": "APCFG/APRDCL/BWCS",
+   "lid": 11,
+   "present": false,
+   "record_count": 1,
+   "record_size": 80,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "envelope": true,
+   "file": "APCFG/APRDCL/HWMON_ACC",
+   "lid": 12,
+   "no_default": "all zero",
+   "present": true,
+   "record_count": 1,
+   "record_size": 12,
+   "size": 14,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "envelope": true,
+   "file": "APCFG/APRDCL/HWMON_GYRO",
+   "lid": 13,
+   "no_default": "all zero",
+   "present": true,
+   "record_count": 1,
+   "record_size": 12,
+   "size": 14,
+   "ver": "000"
+  },
+  {
+   "default": "stOMADMUSBDefualt",
+   "envelope": true,
+   "file": "APCFG/APRDEB/OMADM_USB",
+   "lid": 14,
+   "present": true,
+   "record_count": 1,
+   "record_size": 16,
+   "size": 18,
+   "ver": "000",
+   "vs_default": "identical"
+  },
+  {
+   "default": "Voice_Recognize_Par_default",
+   "envelope": true,
+   "file": "media/Voice_Recognize_Param",
+   "lid": 15,
+   "present": true,
+   "record_count": 1,
+   "record_size": 1546,
+   "size": 1548,
+   "ver": "000",
+   "vs_default": "identical"
+  },
+  {
+   "default": "AUDENH_Control_Option_Par_default",
+   "envelope": true,
+   "file": "media/Audio_AudEnh_Control_Opt",
+   "lid": 16,
+   "present": true,
+   "record_count": 1,
+   "record_size": 4,
+   "size": 6,
+   "ver": "000",
+   "vs_default": "identical"
+  },
+  {
+   "default": "Audio_VOIP_Par_default",
+   "envelope": true,
+   "file": "media/Audio_VOIP_Param",
+   "lid": 17,
+   "present": true,
+   "record_count": 1,
+   "record_size": 1592,
+   "size": 1594,
+   "ver": "000",
+   "vs_default": "identical"
+  },
+  {
+   "default": null,
+   "envelope": true,
+   "file": "APCFG/APRDCL/HWMON_PS",
+   "lid": 18,
+   "no_default": "all zero",
+   "present": true,
+   "record_count": 1,
+   "record_size": 12,
+   "size": 14,
+   "ver": "000"
+  },
+  {
+   "default": "stMDTypeDefault",
+   "file": "APCFG/APRDCL/MD_Type",
+   "lid": 19,
+   "present": false,
+   "record_count": 1,
+   "record_size": 4,
+   "ver": "000"
+  },
+  {
+   "default": "stEXTMDTypeDefault",
+   "file": "APCFG/APRDCL/EXT_MD_Type",
+   "lid": 20,
+   "present": false,
+   "record_count": 1,
+   "record_size": 8,
+   "ver": "000"
+  },
+  {
+   "default": "stSDIOConfigDefault",
+   "file": "APCFG/APRDCL/SDIO",
+   "lid": 21,
+   "present": false,
+   "record_count": 1,
+   "record_size": 4096,
+   "ver": "001"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_VERSION",
+   "lid": 22,
+   "present": false,
+   "record_count": 1,
+   "record_size": 80,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_FEATURE",
+   "lid": 23,
+   "present": false,
+   "record_count": 3,
+   "record_size": 37184,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_GEOMETRY",
+   "lid": 24,
+   "present": false,
+   "record_count": 3,
+   "record_size": 54000,
+   "ver": "000"
+  },
+  {
+   "default": "stMDSBPConfigDefault",
+   "envelope": true,
+   "file": "APCFG/APRDCL/MD_SBP",
+   "lid": 25,
+   "present": true,
+   "record_count": 1,
+   "record_size": 24,
+   "size": 26,
+   "ver": "001",
+   "vs_default": "identical"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_SHADING2",
+   "lid": 26,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_SHADING3",
+   "lid": 27,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_SHADING4",
+   "lid": 28,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_SHADING5",
+   "lid": 29,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_SHADING6",
+   "lid": 30,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_SHADING7",
+   "lid": 31,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_SHADING8",
+   "lid": 32,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_SHADING9",
+   "lid": 33,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_SHADING10",
+   "lid": 34,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_SHADING11",
+   "lid": 35,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_SHADING12",
+   "lid": 36,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_PLINE",
+   "lid": 37,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_PLINE2",
+   "lid": 38,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_PLINE3",
+   "lid": 39,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_PLINE4",
+   "lid": 40,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_PLINE5",
+   "lid": 41,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_PLINE6",
+   "lid": 42,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_PLINE7",
+   "lid": 43,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_PLINE8",
+   "lid": 44,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_PLINE9",
+   "lid": 45,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_PLINE10",
+   "lid": 46,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_PLINE11",
+   "lid": 47,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_PLINE12",
+   "lid": 48,
+   "present": false,
+   "record_count": 3,
+   "record_size": 90000,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_AF",
+   "lid": 49,
+   "present": false,
+   "record_count": 3,
+   "record_size": 4096,
+   "ver": "000"
+  },
+  {
+   "default": null,
+   "file": "media/CAMERA_FLASH_CALIBRATION",
+   "lid": 50,
+   "present": false,
+   "record_count": 3,
+   "record_size": 12800,
+   "ver": "000"
+  },
+  {
+   "default": "speech_custom_default",
+   "file": "media/Audio_Sph",
+   "lid": 51,
+   "present": false,
+   "record_count": 1,
+   "record_size": 1444,
+   "ver": "001"
+  },
+  {
+   "default": "stGPSConfigDefault",
+   "envelope": true,
+   "file": "APCFG/APRDEB/GPS",
+   "lid": 52,
+   "present": true,
+   "record_count": 1,
+   "record_size": 52,
+   "size": 54,
+   "ver": "000",
+   "vs_default": "identical"
+  },
+  {
+   "default": "audio_custom_default",
+   "file": "media/Audio_CompFlt",
+   "lid": 53,
+   "present": false,
+   "record_count": 1,
+   "record_size": 1260,
+   "ver": "001"
+  },
+  {
+   "default": "audio_effect_custom_default",
+   "file": "media/Audio_Effect",
+   "lid": 54,
+   "present": false,
+   "record_count": 1,
+   "record_size": 164,
+   "ver": "001"
+  },
+  {
+   "default": "stWifiCfgDefault",
+   "envelope": true,
+   "file": "APCFG/APRDEB/WIFI",
+   "lid": 55,
+   "present": true,
+   "record_count": 1,
+   "record_size": 512,
+   "size": 514,
+   "ver": "000",
+   "vs_default": {
+    "at": [
+     "0x5-0x9"
+    ],
+    "bytes": 5
+   }
+  },
+  {
+   "default": "stWifiCustomDefault",
+   "envelope": true,
+   "file": "APCFG/APRDEB/WIFI_CUSTOM",
+   "lid": 56,
+   "present": true,
+   "record_count": 1,
+   "record_size": 4,
+   "size": 6,
+   "ver": "000",
+   "vs_default": "identical"
+  },
+  {
+   "default": "audio_param_med_default",
+   "file": "media/Audio_Sph_Med",
+   "lid": 57,
+   "present": false,
+   "record_count": 1,
+   "record_size": 5328,
+   "ver": "001"
+  },
+  {
+   "default": "audio_volume_custom_default",
+   "file": "media/Audio_Vol_custom",
+   "lid": 58,
+   "present": false,
+   "record_count": 1,
+   "record_size": 168,
+   "ver": "001"
+  },
+  {
+   "default": "dual_mic_custom_default",
+   "envelope": true,
+   "file": "media/Sph_Dual_Mic",
+   "lid": 59,
+   "present": true,
+   "record_count": 1,
+   "record_size": 936,
+   "size": 938,
+   "ver": "002",
+   "vs_default": "identical"
+  },
+  {
+   "default": "wb_speech_custom_default",
+   "file": "media/Audio_Wb_Sph",
+   "lid": 60,
+   "present": false,
+   "record_count": 1,
+   "record_size": 2416,
+   "ver": "001"
+  },
+  {
+   "default": "stPRODUCT_INFOConfigDefault",
+   "file": "APCFG/APRDEB/PRODUCT_INFO",
+   "lid": 61,
+   "present": false,
+   "record_count": 1,
+   "record_size": 1024,
+   "ver": "000"
+  },
+  {
+   "default": "audio_hcf_custom_default",
+   "file": "media/Headphone_CompFlt",
+   "lid": 62,
+   "present": false,
+   "record_count": 1,
+   "record_size": 1260,
+   "ver": "001"
+  },
+  {
+   "default": "Gain_control_table_default",
+   "file": "media/Audio_gain_table",
+   "lid": 63,
+   "present": false,
+   "record_count": 1,
+   "record_size": 3192,
+   "ver": "001"
+  },
+  {
+   "default": "audio_ver1_custom_default",
+   "envelope": true,
+   "file": "media/Audio_ver1_Vol_custom",
+   "lid": 64,
+   "present": true,
+   "record_count": 1,
+   "record_size": 581,
+   "size": 583,
+   "ver": "001",
+   "vs_default": "identical"
+  },
+  {
+   "default": "Hd_Recrod_Par_default",
+   "envelope": true,
+   "file": "media/Audio_Hd_Record_Param",
+   "lid": 65,
+   "present": true,
+   "record_count": 1,
+   "record_size": 4054,
+   "size": 4056,
+   "ver": "001",
+   "vs_default": "identical"
+  },
+  {
+   "default": "Hd_Recrod_Scene_Table_default",
+   "envelope": true,
+   "file": "media/Audio_Hd_Record_Scene_Table",
+   "lid": 66,
+   "present": true,
+   "record_count": 1,
+   "record_size": 135,
+   "size": 137,
+   "ver": "001",
+   "vs_default": "identical"
+  },
+  {
+   "default": "Audio_Buffer_DC_Calibration_Par_default",
+   "file": "media/Audio_Buffer_DC_Calibration_Param",
+   "lid": 67,
+   "present": false,
+   "record_count": 1,
+   "record_size": 8,
+   "ver": "000"
+  },
+  {
+   "default": "audio_vibspk_custom_default",
+   "envelope": true,
+   "file": "media/VibSpk_CompFlt",
+   "lid": 68,
+   "present": true,
+   "record_count": 1,
+   "record_size": 1260,
+   "size": 1262,
+   "ver": "001",
+   "vs_default": {
+    "at": [
+     "0x0-0x7",
+     "0xa-0x1f",
+     "0x22-0x2b",
+     "0x2e-0x43",
+     "0x46-0x4f",
+     "0x51-0x5b",
+     "0x5e-0x67",
+     "0x6a-0x74",
+     "0x76-0x8b",
+     "0x8e-0x8f",
+     "0xa0-0xa1",
+     "0xa4-0xa5",
+     "0xa8-0xa9",
+     "0xc1",
+     "0xc5-0xc7",
+     "0xc9",
+     "0xe4-0xe5",
+     "0xe8",
+     "0x4e8-0x4e9"
+    ],
+    "bytes": 144
+   }
+  },
+  {
+   "default": "audio_musicdrc_custom_default",
+   "file": "media/MusicDRC_CompFlt",
+   "lid": 69,
+   "present": false,
+   "record_count": 1,
+   "record_size": 1260,
+   "ver": "000"
+  },
+  {
+   "default": "audio_ringtonedrc_custom_default",
+   "file": "media/RingToneDRC_CompFlt",
+   "lid": 70,
+   "present": false,
+   "record_count": 1,
+   "record_size": 1260,
+   "ver": "000"
+  },
+  {
+   "default": "speech_magi_conference_custom_default",
+   "file": "media/Audio_MAGI_CONFERENCE",
+   "lid": 71,
+   "present": false,
+   "record_count": 1,
+   "record_size": 64,
+   "ver": "000"
+  },
+  {
+   "default": "speech_hac_param_custom_default",
+   "file": "media/Audio_HAC_Param",
+   "lid": 72,
+   "present": false,
+   "record_count": 1,
+   "record_size": 650,
+   "ver": "000"
+  },
+  {
+   "default": "speech_lpbk_param_custom_default",
+   "file": "media/Audio_Sph_Lpbk",
+   "lid": 73,
+   "present": false,
+   "record_count": 1,
+   "record_size": 96,
+   "ver": "000"
+  },
+  {
+   "default": "bt_gain_control_default",
+   "file": "media/Audio_BT_Gain",
+   "lid": 74,
+   "present": false,
+   "record_count": 1,
+   "record_size": 116,
+   "ver": "000"
+  },
+  {
+   "default": "audio_func_swtich_param_custom_default",
+   "envelope": true,
+   "file": "media/AUDIO_FUNC_SWITCH_Param",
+   "lid": 75,
+   "present": true,
+   "record_count": 1,
+   "record_size": 6,
+   "size": 8,
+   "ver": "000",
+   "vs_default": "identical"
+  }
+ ],
+ "backup_to_binregion": [
+  {
+   "lid": 0,
+   "name": "FILE_VER"
+  },
+  {
+   "lid": 1,
+   "name": "BT_Addr"
+  },
+  {
+   "lid": 55,
+   "name": "WIFI"
+  },
+  {
+   "lid": 2,
+   "name": "AUXADC"
+  },
+  {
+   "lid": 10,
+   "name": "FACTORY"
+  },
+  {
+   "lid": 12,
+   "name": "HWMON_ACC"
+  },
+  {
+   "lid": 13,
+   "name": "HWMON_GYRO"
+  },
+  {
+   "lid": 18,
+   "name": "HWMON_PS"
+  },
+  {
+   "lid": 56,
+   "name": "WIFI_CUSTOM"
+  },
+  {
+   "lid": 52,
+   "name": "GPS"
+  },
+  {
+   "lid": 21,
+   "name": "SDIO"
+  },
+  {
+   "lid": 25,
+   "name": "MD_SBP"
+  },
+  {
+   "lid": 49,
+   "name": "CAMERA_AF"
+  },
+  {
+   "lid": 50,
+   "name": "CAMERA_FLASH_CALIBRATION"
+  }
+ ],
+ "binregion": {
+  "AllFile_identical": true,
+  "AllFile_offset": "0x40000",
+  "AllMap_at_0xc_identical": true,
+  "header": {
+   "file_size_matches": true,
+   "map_size_matches": true,
+   "third_word_all_ones": true
+  },
+  "partition_bytes": 5242880,
+  "tail_blocks": {
+   "end-1x128KiB": {
+    "magic_7b7b5a5a": true,
+    "offset": "0x4e0000"
+   },
+   "end-2x128KiB": {
+    "magic_7b7b5a5a": true,
+    "offset": "0x4c0000"
+   }
+  }
+ },
+ "file_ver": {
+  "entries": 76,
+  "header": "NVRAM_VER_INFO",
+  "matches_library_table": true
+ },
+ "library": {
+  "g_Backup_File_Count": 14,
+  "g_Performance_File_Count": 32,
+  "g_i4CFG_File_Count": 51,
+  "g_i4CFG_File_Custom_Count": 25,
+  "iFileAuxADCLID": 2,
+  "iFileBTAddrLID": 1,
+  "iFileCustomWIFILID": 56,
+  "iFilePRODUCT_INFOLID": 61,
+  "iFileWIFILID": 55,
+  "iNvRamFileMaxLID": 76,
+  "nvram_check_exist_block_offset": 1,
+  "nvram_misc_log_block_offset": 2
+ },
+ "proinfo": {
+  "product_info_nonzero": [
+   "0x0-0x3e",
+   "0x40-0x47"
+  ]
+ },
+ "record_caller": [
+  {
+   "lid": 1,
+   "name": "Barcode"
+  },
+  {
+   "lid": 2,
+   "name": "IMEI"
+  }
+ ]
+}
