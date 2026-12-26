@@ -261,6 +261,36 @@ a fresh owner approval. Nothing here writes a partition.
    traced. Test: a Gemian read of `/proc/cmdline`, compared privately with the
    barcode. Low value for mainline.
 
+## H1 result: the unit's own address (2026-12-26)
+
+**Change.** [Patch 1058](https://github.com/ixoo/gemini-pda-linux/blob/main/patches/v7.3.8/1058-Bluetooth-btmt6797-take-the-address-from-the-unit-s-.patch)
+(gemini-pda-linux `f2846c8`): at each setup `btmt6797` loads
+`mediatek/mt6797/BT_Addr.storage` (nvdata's `BT_Addr`, 66 bytes), checks the
+`0xaa`/check trailer, refuses zero, group and the two placeholder addresses, and
+sends bytes 0–5, reversed into `bdaddr_t`, with `0xFC1A`. Without a usable record
+the controller keeps its placeholder. gemini-pda-arch `796bf74`: the installer
+copies the record beside `WIFI.storage`; linux-gemini 7.3.8-5 and gemini-boot
+7.3.8-10 carry the kernel (trial run 51991925886, not released).
+
+**Deployment.** On the owner's card, before: kernel `7.3.8-4-gemini-a53-release`,
+`hci0` answered with the placeholder. The record was copied once from `nvdata`
+(`p6`, already read-only, mounted `ro,noload`, unmounted after; 66 bytes, mode
+0600). `gemini-boot` 7.3.8-10 was installed with `pacman -U`; its hook wrote
+boot2 through `flash-boot` with a verified readback. Clean power-off; the owner
+selected boot2.
+
+**Observation.** Boot `0c8342b6`, kernel `7.3.8-5-gemini-a53-release`. The
+controller's address equals record bytes 0–5 in stored (display) order, before
+and after power-on; its OUI equals the Wi-Fi MAC's. No record warning in the
+kernel log. A 12 s classic inquiry (`btmgmt find -b`) started and found no
+discoverable device; a default `find` is refused with "Not Supported", as
+expected with LE hidden (patch 0700). Bluetooth was left powered off. Values
+compared on the device and never printed.
+
+**Not shown.** Pairing and audio with the new address (devices paired with the
+placeholder must pair again), and the installer path on a fresh card. Cards
+installed before this change get no record from an update.
+
 ## Consequences for mainline (no changes applied here)
 
 - Keep `nvdata` read-only. The BinRegion (F7) can restore the backed-up AP
