@@ -45,7 +45,7 @@ that preceded this table is preserved at
 | Date | Record | Status | Title |
 | --- | --- | --- | --- |
 | 2026-12-26 | [gemini-nvdata-map](2026-12-26-gemini-nvdata-map/README.md) | `completed` | the nvdata store, what it holds and who reads it |
-| 2026-12-26 | [gemini-gnss-kept-orbits](2026-12-26-gemini-gnss-kept-orbits/README.md) | `running` | faster GPS fixes from kept orbits |
+| 2026-12-26 | [gemini-gnss-kept-orbits](2026-12-26-gemini-gnss-kept-orbits/README.md) | `running` | faster GPS fixes from kept and downloaded orbits |
 | 2026-12-14 | [gemini-installer](2026-12-14-gemini-installer/README.md) | `completed` | the public installer, from Gemian to the desktop |
 | 2026-12-13 | [gemini-wasm](2026-12-13-gemini-wasm/README.md) | `running` | the emulated Gemini in a web page |
 | 2026-12-12 | [gemini-qemu](2026-12-12-gemini-qemu/README.md) | `running` | a QEMU model of the Gemini PDA |
