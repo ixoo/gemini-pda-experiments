@@ -214,9 +214,12 @@ segmentation fault), and a repeat without changes passed. The device tree nodes 
 the schema checks were not run. **No 7.4 kernel with these patches has been booted.**
 
 On gemini-pda-linux main the modem patches are 1081 to 1103: the Wi-Fi fixes 1087 and 1089 came in first as 1079
-and 1080, and 1088 was left out because 1066 renews the group key already. Patch 1104 then binds the modem's
-drivers only where the bootloader handed over `ccci,modem_info_v2` with MD1 loaded, so a Gemini without a modem
-never probes them; what a Wi-Fi-only Gemini's bootloader hands over is still to be read.
+and 1080, and 1088 was left out because 1066 renews the group key already. A Wi-Fi-only Gemini's bootloader
+hands over the same `ccci,modem_info_v2` as the 4G's, MD1 loaded with flags 5 and no error (read on one with
+7.4.0-3, 2026-12-28), so the kernel can't tell the models apart. Patch 1104 leaves the modem's device tree nodes
+disabled, and gemini-pda-arch gives a Gemini 4G a boot image that turns them on, chosen by `/etc/gemini/model`.
+A Wi-Fi-only Gemini also has `md/` trees in nvdata, so without that the calibration service would have tried
+to start its modem.
 
 ## Analysis
 
