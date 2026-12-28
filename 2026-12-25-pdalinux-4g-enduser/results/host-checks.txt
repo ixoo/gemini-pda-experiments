@@ -1,0 +1,80 @@
+2026-12-25 PDALinux 4G end-user integration host checks
+
+gemini-pda-linux:
+  ./scripts/validate-manifest-series
+    validation=manifest-series-invariant
+    profiles_checked=10
+    canonical_series=patches/series
+  ./scripts/test-manifest-series-invariant
+    exit 0
+
+gemini-pda-arch:
+  python3 -m py_compile packages/gemini-base/mt6797-modem.py
+    pass
+  bash -n packages/gemini-base/gemini-modem-calibration
+    pass
+  bash -n packages/gemini-base/gemini-modem-sleep
+    pass
+  sh -n modem-connect / modem-disconnect / modem-status
+    pass
+  python AT parser / profile mode / status password-redaction test
+    modem-helper-tests=pass
+  PKGBUILD source/sha256sums array length
+    source=97 sha=97
+  ./check: ShellCheck not installed in this environment; not complete
+  gemini-base PKGBUILD makepkg test (x86_64 Arch container, test only):
+    makepkg_rc=0, gemini-base-98-1-x86_64.pkg.tar.zst built
+    contains modem-calibration/helpers/services/cmd wrappers/sleep hook and wants symlinks
+    (caught and fixed sha256sums alignment during this check)
+
+release kernel managed build:
+  KERNEL_PROFILE=mt6797-a53-release BUILD_MODULES=1 ./scripts/kernel build
+  build_rc=0
+  package: ~/artifacts/gemini-pda/linux-7.3.8-gemini-1073bb801ebefda914ddb35056c49afa2b26703bc689c4c79473d3273aeaa294
+  kernel_release=7.3.8-gemini-a53-release, modules_built=true, repository_dirty=true
+  Image sha256 f265581d7ecaa2c6f30da002f2a2776c8b09e7268f74908958bb2841569edd3f
+  Image.gz sha256 7debd183e27924402d35c4b12b9aca9915b55b0377e9fc366595d0148e2cf809
+  station-m4u DTB sha256 da75da6f11a7c574c1ca0fb7dd623fe06b710028f633748909605df0e8beb647
+  CONFIG_LOCALVERSION="-gemini-a53-release"; CONFIG_CMDLINE contains requested_radio_policy=10
+  CONFIG_WWAN=y CONFIG_IPV6=y CONFIG_MTK_MT6797_CCCI=y CONFIG_MTK_MT6797_MD1_COLD_OWNER=y
+  CONFIG_MTK_MT6797_MD1_FS_PROVIDER=y CONFIG_MTK_MT6797_MD1_SUPPORT=12 CONFIG_MT6797_SPM_SLEEP=m
+
+blocked package-build prerequisites in this environment:
+  card/build-packages.sh requires aarch64 host and root (host is x86_64, no sudo)
+  linux-gemini PKGBUILD fetches a committed/pushed _commit (not updated yet)
+
+gemini-pda-experiments:
+  update-index / check run after adding this record.
+
+release profile config merge (prepared source, temporary O= dir):
+  make defconfig + merge_config.sh -m (release fragments) + olddefconfig
+  CONFIG_LOCALVERSION="-gemini-a53-release"
+  CONFIG_CMDLINE contains mtk_mt6797_ccci.requested_radio_policy=10
+  CONFIG_CMDLINE_FORCE=y
+  CONFIG_WWAN=y CONFIG_IPV6=y
+  CONFIG_MTK_MT6797_MD1_COLD_OWNER=y
+  CONFIG_MTK_MT6797_MD1_FS_PROVIDER=y
+  CONFIG_MTK_MT6797_CCCI=y
+  CONFIG_MTK_MT6797_MD1_SUPPORT=12
+  CONFIG_MT6797_SPM_SLEEP=m
+
+cross-build container environment (x86_64 rootless Docker + buildx):
+  card/build-packages-container.sh /tmp/opencode/arch-build-cache /tmp/opencode/arch-build-out-test gemini-base
+  container_build_rc=0
+  repo/gemini-base-98-1-aarch64.pkg.tar.xz sha256 2ed34424fc81cbb561cd0fec9122407c68d1d78d4d96c13d6a14a1fb3652b2af
+  setup-progress: ELF 64-bit LSB pie executable, ARM aarch64
+  new modem helpers/services/cmd wrappers/sleep hook verified in package
+  changes needed for rootless container: private binfmt_misc OCF with literal \x escapes,
+  /dev bind-mount fallback when mknod is EPERM, local linux repo git insteadOf rewrite
+
+prebuilt linux-gemini packaging + full subset container build:
+  PREBUILT_LINUX=~/artifacts/gemini-pda/linux-7.3.8-gemini-1073bb801ebefda914ddb35056c49afa2b26703bc689c4c79473d3273aeaa294
+  card/build-packages-container.sh /tmp/opencode/arch-build-cache /tmp/opencode/arch-build-out-full linux-gemini gemini-boot gemini-base
+  container_full_build_rc=0
+  linux-gemini-7.3.8-5-aarch64.pkg.tar.xz sha256 9f4a9374e4ab3f668121740a6dc191de1d6ea4046624d3533ea44567e0710983
+  gemini-boot-7.3.8-10-any.pkg.tar.xz sha256 b51453ffc1d0b7c90f47c68610d7f883cca00dd9a07203a86939a715cfeec540
+  gemini-base-98-1-aarch64.pkg.tar.xz sha256 fb165503c65aaf8692b559a76284b5d2f3de6cee1d6e5fc4db57faeef1fa2759
+  boot2-padded.img sha256 23c04d5aefcaef6373cfa4fb5b3735acaef542bf1776306475ba0d91f4951cf9
+  image.log/station.json generated; compose public modem config assertions passed
+  rootless container fixes: /dev/null bind-mount fallback in build-parent.sh,
+  empty-sources SHA256SUMS fix, PREBUILT_LINUX handling, literal \x binfmt register
